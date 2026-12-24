@@ -45,14 +45,17 @@ const moving = page => page.evaluate(async () => {
 
 try {
   const rain = { precipitation: 6, cloud_cover: 100, weather_code: 63, wind_speed: 35 };
-  const languages = [["en", { width: 1220, height: 800 }, "On"], ["ko", { width: 390, height: 844 }, "라이트"], ["ja", { width: 390, height: 844 }, "ライト"]].map(async ([lang, viewport, defaultLevel]) => {
+  const languages = [["en", { width: 1220, height: 800 }], ["ko", { width: 390, height: 844 }], ["ja", { width: 390, height: 844 }]].map(async ([lang, viewport]) => {
+    const mobile = viewport.width <= 720;
+    const tab = async i => { if (mobile) await page.getByRole("tab").nth(i).click(); };
     const { page, state } = await open({ viewport }, `lang=${lang}&sun=2021-04-08-1200`, { cloud_cover: 0 });
     const fx = page.locator(".sunlight-fx button");
     const canvas = page.locator("canvas.weather-fx");
     await page.locator(".sunlight-weather").waitFor();
     await page.waitForFunction(id => !!window.__map.getLayer(id), layer);
     assert.equal(await page.evaluate(() => window.__map.getPitch()), 0, "weather works in 2D");
-    assert.equal(await page.locator(".sunlight-fx [aria-pressed=true]").textContent(), defaultLevel);
+    if (mobile) assert.equal(await fx.count(), 0);
+    else assert.equal(await page.locator(".sunlight-fx [aria-pressed=true]").textContent(), "On");
     assert.equal(await page.locator(".sunlight-day input").inputValue(), "2021-04-08");
     assert.equal(await moving(page), false, "calm and dry stays still");
     const clear = await relief(page);
@@ -89,21 +92,27 @@ try {
     await idle(page);
     await page.screenshot({ path: `${out}/${lang}-3d-rain.png` });
 
-    await fx.last().click();
-    await canvas.waitFor({ state: "detached" });
-    await fx.nth(1).click();
-    await canvas.waitFor();
+    if (!mobile) {
+      await fx.last().click();
+      await canvas.waitFor({ state: "detached" });
+      await fx.nth(1).click();
+      await canvas.waitFor();
+    }
 
     // Live, then back to a fixed day by moving the clock.
     await page.locator(".sunlight-live").click();
     await page.waitForURL("**sun=live*");
+    await tab(1);
     await page.locator("#sunlight-slider").fill("600");
     await page.waitForURL(/sun=\d{4}-\d{2}-\d{2}-1000/);
+    await tab(0);
     assert.equal(await page.locator(".sunlight-live").getAttribute("aria-pressed"), "false");
 
     // Season presets have no year, so no weather.
+    await tab(1);
     await page.locator(".sunlight-card input[type=radio]").first().check();
     await canvas.waitFor({ state: "detached" });
+    await tab(0);
     assert.equal(await page.locator(".sunlight-weather").count(), 0);
     await page.waitForFunction(([id, clear]) => window.__map.getPaintProperty(id, "hillshade-exaggeration") > clear / 2, [layer, clear], { timeout: 5000 });
 
@@ -157,8 +166,8 @@ try {
   await retry.close();
 
   // Credit goes to whoever the hour came from.
-  const phone = { viewport: { width: 390, height: 844 } };
-  const { page: days, state: day } = await open(phone, "lang=en&sun=2021-04-08-1200", rain);
+  const desktop = { viewport: { width: 1220, height: 800 } };
+  const { page: days, state: day } = await open(desktop, "lang=en&sun=2021-04-08-1200", rain);
   const credit = days.locator(".sunlight-weather .sunlight-credit");
   assert.equal(await credit.innerText(), "NASA POWER · CC BY 4.0");
   day.values = { ...rain, source: "met" };

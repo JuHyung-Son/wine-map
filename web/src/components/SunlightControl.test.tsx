@@ -1,8 +1,9 @@
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "../locale";
 import { defaultSunlight } from "../map/sunlight";
-import { SunlightControl, WeatherToggle } from "./SunlightControl";
+import { onMapTap, SunlightControl, WeatherSheet, WeatherToggle } from "./SunlightControl";
 import type { Weather } from "./useWeather";
 
 afterEach(() => {
@@ -20,7 +21,7 @@ function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra:
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
   const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
   return renderToStaticMarkup(<SunlightControl map={null} state={state} view={state} weather={{ status: "none" }} fx="lite" now={NOW} windStatus="far"
-    onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow {...extra} />);
+    onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow={false} {...extra} />);
 }
 
 it("keeps the date and slider out of the tab order while disabled", () => {
@@ -147,4 +148,82 @@ it.each([
   setLocale(locale);
   const state = { ...defaultSunlight(-34), on: true, date: "2021-04-08", minutes: 720, wind: true } as const;
   expect(render(true, false, 720, 0, { state, view: state, windStatus: "missing" })).toContain(note);
+});
+
+const SHEET = [
+  ["fr", "Météo", "Soleil", "Fermer"], ["it", "Meteo", "Sole", "Chiudi"], ["es", "Tiempo", "Sol", "Cerrar"],
+  ["en", "Weather", "Sunlight", "Close"], ["ja", "天気", "日照", "閉じる"], ["ko", "날씨", "태양광", "닫기"],
+] as const;
+
+/** Every button in the sheet's own markup, in order. */
+function buttons(node: ReactNode): ReactElement<{ onClick: () => void; "aria-selected"?: boolean }>[] {
+  return Children.toArray(node).flatMap(child => !isValidElement<{ children?: ReactNode }>(child) ? []
+    : [...(child.type === "button" ? [child as never] : []), ...buttons(child.props.children)]);
+}
+const sheet = (tab: "weather" | "sun", onTab = vi.fn(), onClose = vi.fn()) =>
+  ({ onTab, onClose, node: WeatherSheet({ tab, onTab, onClose, readout: "W · 47°", children: null }) });
+
+it.each(SHEET)("labels the phone sheet's tabs and close button in %s", async (locale, weather, sun, close) => {
+  await setLocale(locale);
+  const html = render(true, false, 720, 0, { narrow: true });
+  expect([...html.matchAll(/role="tab"[^>]*aria-selected="(\w+)"[^>]*>([^<]*)</g)].map(m => [m[1], m[2]]))
+    .toEqual([["true", weather], ["false", sun]]);
+  expect(html).toContain(`class="sunlight-close" aria-label="${close}"`);
+});
+
+it("switches the phone sheet between its tabs and closes it with ×", () => {
+  const { node, onTab, onClose } = sheet("weather");
+  const [weather, sun, close] = buttons(node);
+  expect([weather.props["aria-selected"], sun.props["aria-selected"]]).toEqual([true, false]);
+  sun.props.onClick();
+  expect(onTab).toHaveBeenLastCalledWith("sun");
+  weather.props.onClick();
+  expect(onTab).toHaveBeenLastCalledWith("weather");
+  expect(onClose).not.toHaveBeenCalled();
+  close.props.onClick();
+  expect(onClose).toHaveBeenCalledOnce();
+});
+
+it("shows the sun's position only on the sunlight tab", () => {
+  expect(renderToStaticMarkup(sheet("weather").node)).not.toContain("W · 47°");
+  expect(renderToStaticMarkup(sheet("sun").node)).toContain("W · 47°");
+});
+
+it("closes on a map tap until released, but not while a pin is being placed", () => {
+  const listeners = new Set<() => void>();
+  const map = {
+    on: (type: string, run: () => void) => { expect(type).toBe("click"); listeners.add(run); },
+    off: (_: string, run: () => void) => { listeners.delete(run); },
+  } as unknown as Parameters<typeof onMapTap>[0];
+  const close = vi.fn();
+  let editor: object | null = null;
+  vi.stubGlobal("document", { querySelector: () => editor });
+  const release = onMapTap(map, close);
+  editor = {};
+  listeners.forEach(run => run());
+  expect(close).not.toHaveBeenCalled();
+  editor = null;
+  listeners.forEach(run => run());
+  expect(close).toHaveBeenCalledOnce();
+  release();
+  expect(listeners.size).toBe(0);
+});
+
+it("always shows a date or a prompt in the phone sheet's date field", () => {
+  setLocale("en");
+  const field = (html: string) => html.match(/class="sunlight-date".*?<span aria-hidden="true">([^<]*)</)![1];
+  expect(field(render(true, false, 720, 0, { narrow: true }))).toBe("Pick a date");
+  const view = { ...defaultSunlight(47), on: true, date: "2026-12-24", minutes: 720 } as const;
+  expect(field(render(true, false, 720, 0, { narrow: true, state: { ...view, date: "live" }, view }))).toBe("2026-12-24");
+});
+
+it("sums the weather up on one line in the phone sheet, still crediting the source", () => {
+  setLocale("en");
+  const html = render(true, false, 720, 0, { narrow: true, weather: ready("2003-08-12T12:00:00Z") });
+  const line = html.match(/<p class="sunlight-line">(.*?)<\/p>/)![1].replace(/<[^>]*>/g, "|");
+  for (const part of ["31.3°C", "Rain", "1.2 mm", "W 12 km/h"]) expect(line).toContain(part);
+  expect(html).toContain("NASA POWER");
+  expect(html).toContain("14:00");
+  expect(html).not.toContain("Weather effects");
+  expect(html).not.toContain("Wind flow");
 });

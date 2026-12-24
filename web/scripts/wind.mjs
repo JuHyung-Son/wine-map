@@ -48,7 +48,7 @@ const painted = page => page.waitForFunction(() => {
 }, null, { timeout: 15000 });
 
 try {
-  const cases = [["en", { width: 1220, height: 800 }], ["ko", { width: 390, height: 844 }], ["ja", { width: 390, height: 844 }]].map(async ([lang, viewport]) => {
+  const cases = [["en", { width: 1220, height: 800 }], ["ko", { width: 900, height: 844 }], ["ja", { width: 900, height: 844 }]].map(async ([lang, viewport]) => {
     const { page, state } = await open({ viewport }, `lang=${lang}&region=hunter&sun=2023-02-13-1000`);
     const wind = page.locator(".sunlight-flow button");
     await wind.waitFor();

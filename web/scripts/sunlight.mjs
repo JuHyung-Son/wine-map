@@ -38,6 +38,7 @@ try {
     let requests = 0;
     page.on("request", r => { if (/\/tiles\/[^/]*terrain/.test(r.url())) requests++; });
     await toggle.click();
+    if (mobile) await page.getByRole("tab").last().click();
     await page.waitForURL("**&sun=" + date + "-1500");
     assert.equal(await slider.getAttribute("aria-valuetext"), "15:00");
     assert.equal(await page.getByRole("radiogroup").locator("input[type=radio]").count(), 4);
@@ -57,9 +58,11 @@ try {
     await idle();
     for (const plan of [false, true]) {
       if (plan) {
+        if (mobile) await toggle.click(); // the sheet covers the layers button
         await page.locator(".layer-tile").click();
         await page.locator(".layer-card .layer-group").first().getByRole("radio").last().click();
         if (await page.locator(".layers.open").count()) await page.locator(".layer-tile").click();
+        if (mobile) await toggle.click();
         await page.waitForFunction(id => {
           const m = window.__map;
           return m.getLayer(id) && m.getLayer("hillshade") && m.getLayoutProperty("hillshade", "visibility") === "none";
