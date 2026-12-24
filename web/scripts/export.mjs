@@ -89,4 +89,19 @@ try {
  await page.locator('.export-ctrl button').click();
  await page.locator('.map-export [role=alert]').waitFor();assert.equal(await page.locator('.export-preview canvas').count(),0);await page.close();
  console.log('PASS load-error guard');
+ // Opened during a flight, the picture still carries the legend of the place it shows.
+ const flight=await browser.newPage({viewport:{width:1440,height:900}});await flight.goto(`${base}/?debug&lang=en`);await idle(flight);
+ const jump=center=>flight.evaluate(center=>window.__map.jumpTo({center,zoom:11}),center);
+ const legend=async()=>{ // the first row of the caption, once the picture is there
+  await flight.locator('.crop-stage').waitFor({timeout:60000});await flight.waitForFunction(()=>!!document.querySelector('.export-preview canvas'));
+  const row=await flight.locator('.export-preview canvas').evaluate(c=>{const s=Math.max(12,Math.min(22,Math.round(c.width/100))),o=document.createElement('canvas');o.width=c.width;o.height=Math.round(s*3.6);o.getContext('2d').drawImage(c,0,0);return o.toDataURL();});
+  await flight.keyboard.press('Escape');return row;
+ };
+ await jump([4.955,47.165]);await idle(flight);await flight.waitForTimeout(500);
+ await flight.locator('.export-ctrl button').click();const origin=await legend();
+ await flight.evaluate(()=>{window.__map.easeTo({center:[-122.4,38.44],zoom:11,duration:2000});document.querySelector('.export-ctrl button').click();});
+ const opened=await legend();await idle(flight);await flight.waitForTimeout(500);
+ await flight.locator('.export-ctrl button').click();const rested=await legend();
+ assert.ok(rested!==origin,'the two places have different legends');assert.ok(opened===rested,'legend of the captured view');
+ await flight.close();console.log('PASS legend after a flight');
 } finally {await browser.close();}
