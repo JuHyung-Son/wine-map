@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const b=await launch(), p=await b.newPage({viewport:{width:1440,height:1000}});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -25,14 +25,14 @@ try {
  await wine.getByRole('button',{name:'Durell Vineyard',exact:true}).click();
  await panel.getByRole('heading',{name:'Durell Vineyard',exact:true}).waitFor();
  assert.equal(await p.evaluate(()=>!!window.__map.getSource('world-imagery')),originalImagery,'unlocated wine must not switch geographic basemap');
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  assert.doesNotMatch(await p.getByLabel('Vineyard area details').innerText(),/[가-힣]/);
  await p.screenshot({path:'.tmp/shots/us-content-en.png'});
  await p.setViewportSize({width:390,height:844});
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/us-content-mobile.png'});
  await p.setViewportSize({width:1440,height:1000});
- await p.reload();await p.getByRole('button',{name:'English',exact:true}).waitFor();
+ await p.reload();await p.locator('.language-toggle [lang="en"]').waitFor();
  assert.equal(await p.evaluate(()=>document.documentElement.lang),'en');
  assert.deepEqual(errors,[]);console.log('PASS: US wine/vineyard/AVA joins, detail round trip, facts, unlocated guard, EN, mobile, refresh');
 }finally{await b.close();}

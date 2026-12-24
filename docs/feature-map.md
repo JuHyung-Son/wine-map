@@ -46,7 +46,7 @@ npm --prefix web run verify -- --only map,region:burgundy,search
 | `lr-basin` | `/?lang=en&region=languedoc&debug` | `.legend`, `lr-basin-geography-outline` | 별도 분지 라벨 없이 줌 10 미만은 랑그도크·루시용 산지명, 10부터 AOC명. 범례에 Languedoc-Roussillon basin (renamed Sud de France) 행이 있고, 금색 실선은 줌 10 미만에서 숨기고 줌 10부터 2px |
 | `terrain` | 부르고뉴 3D 버튼 | `.terrain-ctrl button` | 클릭 후 pitch가 10도를 넘고, 2D로 돌아오면 5도 미만 |
 | `explorer` | Open explorer | `.drawer.open`, `.sidebar` | 클리마 트리가 보이고 Close explorer로 닫힌다 |
-| `language` | `.language-switcher` | 한국어 / English / 日本語 | 日本語로 검색 라벨이 바뀌고 English로 돌아온다 |
+| `language` | `.language-toggle` (모바일 서랍은 `.language-switcher`) | Français / Italiano / Español / English / 日本語 / 한국어 | 日本語로 검색 라벨이 바뀌고 English로 돌아온다 |
 | `guide-pages` | `/{fr\|it\|es\|en\|ja\|ko}/regions/{slug}`, 생산자는 `/{lang}/producers/{slug}` | `h1`, `.region-map-link`, `main#content` | 200, 제목·meta description·canonical·og:title·og:description·og:url, canonical은 `https://winegis.com` + 경로 |
 | `info-pages` | `/business`는 영어, `/ko/business`는 한국어(다른 언어 없음). 영어는 `/guide`처럼 접두어 없음. 나머지 언어는 `/fr/guide`, `/ja/about`처럼 언어 접두어를 붙인다 | `h1`, 문의는 `form.contact-form` | 위와 같은 head. 폼은 제출하지 않는다 |
 | `mobile` | 390×844, `/?lang=en&region=burgundy&debug` | `.region-explore`, `.drawer.open .drawer-regions` | 지역 탐색 버튼이 공통 드로어를 열고 지도 캔버스가 남는다 |

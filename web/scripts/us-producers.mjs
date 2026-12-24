@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const manifest=JSON.parse(fs.readFileSync(new URL('../../docs/us-producers-2026-10-19.json',import.meta.url)));
 const current=JSON.parse(fs.readFileSync(new URL('../../content/producers.json',import.meta.url)));
@@ -29,7 +29,7 @@ try {
  }
  await page.waitForFunction(()=>!!window.__map);
  await page.screenshot({path:'.tmp/shots/us-producers-ko.png'});
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  await page.getByRole('heading',{name:'Penner-Ash Wine Cellars',exact:true}).waitFor();
  await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:'.tmp/shots/us-producers-mobile.png'});

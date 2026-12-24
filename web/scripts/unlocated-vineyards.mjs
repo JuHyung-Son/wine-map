@@ -1,7 +1,7 @@
 // Regress the original unlocated cohort, not refinement of already located estimates.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 const audit=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-unlocated-66-2026-10-20.json',import.meta.url)));
 const gps=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-official-points-2026-10-20.json',import.meta.url))).vineyards;
@@ -39,7 +39,7 @@ try{
   }
  }
  await p.screenshot({path:'.tmp/shots/unlocated-new-vineyard.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  const en=p.getByLabel('Vineyard area details');assert.doesNotMatch(await en.innerText(),/[가-힣]/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/unlocated-new-vineyard-mobile.png'});

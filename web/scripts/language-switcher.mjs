@@ -34,6 +34,42 @@ const check = (label, { names, problems, size }) => {
   failures.push(...problems.map(p => `${label}: ${p}`));
 };
 
+/** Business link, language and help: one 36px row in the corner, clear of the search box and chips. */
+async function row(page, label) {
+  const problems = await page.evaluate(() => {
+    const parts = ['.business-pill', '.language-toggle', '.help-btn'].map(s => document.querySelector(s).getBoundingClientRect());
+    const found = parts.flatMap((r, i) => [
+      Math.round(r.top) === 12 && Math.round(r.height) === 36 ? '' : `part ${i} at ${r.top}, ${r.height}px tall`,
+      i && r.left - parts[i - 1].right < 4 ? `part ${i} touches its neighbour` : '',
+    ]).filter(Boolean);
+    if (Math.round(innerWidth - parts[2].right) !== 12) found.push('not in the corner');
+    const a = document.querySelector('.top-right').getBoundingClientRect();
+    for (const el of document.querySelectorAll('.search, .story-entry, .region-chips')) {
+      const b = el.getBoundingClientRect();
+      if (b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) found.push(`covers ${el.className}`);
+    }
+    return found;
+  });
+  console.log(label, problems.join('; ') || 'ok');
+  failures.push(...problems.map(p => `${label}: ${p}`));
+}
+
+async function keyboard(page, width) {
+  const toggle = page.locator('.language-toggle'), focused = () => page.evaluate(() => document.activeElement.lang);
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(await focused(), 'fr', 'focus starts on the current language');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await focused(), 'ko');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await focused(), 'it');
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'language-toggle', `${width}: Escape returns focus`);
+}
+
 async function run([width, height]) {
   const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
@@ -43,14 +79,26 @@ async function run([width, height]) {
   await page.goto(base + '/?lang=fr&debug', { timeout: 30000 });
   await page.waitForFunction(() => !!window.__map, null, { timeout: 30000 });
   if (mobile) await page.locator('.region-explore').click();
-  const box = mobile ? '.drawer.open .language-switcher' : '.language-switcher';
-  await page.locator(box).waitFor();
+  const box = mobile ? '.drawer.open .language-switcher' : '.language-list';
+  if (!mobile) await keyboard(page, width);
   for (const [i, lang] of LANGS.entries()) {
-    await page.locator(box).getByRole('button', { name: NAMES[i], exact: true }).click();
+    if (!mobile) await page.locator('.language-toggle').click();
+    await page.locator(`${box} [lang="${lang}"]`).click();
     await page.waitForFunction(value => document.documentElement.lang === value, lang);
-    assert.equal(await page.locator(`${box} button[aria-pressed="true"]`).innerText(), NAMES[i]);
-    check(`${width} map ${lang}`, await inspect(page, box, mobile ? [] : ['.search', '.region-chips', '.help', '.maplibregl-ctrl', '.business-pill']));
+    if (!mobile) {
+      assert.equal(await page.locator('.language-toggle').innerText(), NAMES[i]);
+      assert.equal(await page.locator(box).count(), 0, 'choosing closes the menu');
+      await row(page, `${width} row ${lang}`);
+      await page.screenshot({ path: `${out}/${width}-row-${lang}.png` });
+      await page.locator('.language-toggle').click();
+    }
+    assert.equal(await page.locator(`${box} [${mobile ? 'aria-pressed' : 'aria-checked'}="true"]`).innerText(), NAMES[i]);
+    check(`${width} map ${lang}`, await inspect(page, box, mobile ? [] : ['.search', '.language-toggle', '.help', '.maplibregl-ctrl', '.business-pill']));
     await page.screenshot({ path: `${out}/${width}-map-${lang}.png` });
+    if (!mobile) {
+      await page.mouse.click(width / 2, height / 2);
+      assert.equal(await page.locator(box).count(), 0, 'an outside click closes the menu');
+    }
   }
   for (const path of ['/fr/guide', '/it/regions/burgundy', '/es/about']) {
     await page.goto(base + path);
@@ -61,7 +109,7 @@ async function run([width, height]) {
   await context.close();
 }
 try {
-  await Promise.all([[1440, 900], [1024, 768], [768, 1024], [390, 844], [320, 640]].map(run));
+  await Promise.all([[1440, 900], [1241, 800], [1240, 800], [1024, 768], [900, 1100], [768, 1024], [721, 900], [390, 844], [320, 640]].map(run));
   assert.deepEqual(failures, []);
   console.log('PASS: six languages in order, unclipped, desktop and mobile');
 } finally { await browser.close(); }

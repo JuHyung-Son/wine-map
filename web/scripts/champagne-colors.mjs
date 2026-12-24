@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const browser=await launch();
 try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
@@ -20,7 +20,7 @@ try {
  assert.equal(result.count,307);
  assert.deepEqual(result.fill,['get','color']);
  await page.screenshot({path:'.tmp/shots/champagne-colors.png'});
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  await page.waitForFunction(()=>window.__map.isStyleLoaded());
  assert.doesNotMatch(await page.locator('.legends').innerText(),/[가-힣]/);
  assert.deepEqual(errors,[]);

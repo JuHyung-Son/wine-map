@@ -1,13 +1,10 @@
 .sunlight {
   --wine: #6b1d36;
   position: absolute;
+  /* Beside the map toolbar, above the scale bar. */
   right: calc(60px + env(safe-area-inset-right));
-  bottom: calc(100px + env(safe-area-inset-bottom));
+  bottom: calc(56px + env(safe-area-inset-bottom));
   z-index: 3;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-  gap: 6px;
   font-size: 13px;
   pointer-events: none;
 }
@@ -17,14 +14,13 @@
   box-shadow: var(--float-shadow);
   border-radius: var(--radius);
 }
-.sunlight-toggle { display: flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 38px; font-weight: 600; }
 .sunlight-icon-sun { stroke: var(--gold); }
-.sunlight-toggle[aria-pressed="true"], .sunlight-card label:has(:checked) {
+.sunlight-card label:has(:checked) {
   color: white;
   background: var(--wine);
 }
-.sunlight-toggle[aria-pressed="true"] .sunlight-icon-sun { stroke: #ffda8c; }
-.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(640px, calc(100dvh - 240px)); overflow-y: auto; }
+.sunlight-toggle[aria-pressed="true"] .sunlight-icon-sun { stroke: currentColor; }
+.sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(640px, calc(100dvh - 176px)); overflow-y: auto; }
 .sunlight-card h2, .sunlight-card h3 { margin: 0; font: inherit; font-weight: 600; }
 .sunlight-card h2 { margin-bottom: 6px; font-size: 15px; }
 .sunlight-card [role="radiogroup"] { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper-2); border-radius: 8px; }
@@ -80,13 +76,19 @@
 .sunlight-flow button { width: 100%; min-height: 34px; border-radius: 17px; background: var(--paper-2); color: var(--ink); font: inherit; }
 .sunlight-flow p { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
 .sunlight-sun { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-.sunlight.narrow { font-size: 12px; }
+.sunlight.narrow { right: calc(54px + env(safe-area-inset-right)); bottom: calc(100px + env(safe-area-inset-bottom)); font-size: 12px; }
 .sunlight.narrow .sunlight-card { padding: 6px; max-height: min(500px, calc(100dvh - 220px)); }
-.app.with-panel .sunlight.narrow { bottom: calc(var(--sheet-h) + 12px); }
-/* Room above the sheet, minus the toggle and the search bar; the card scrolls inside it. */
-.app.with-panel .sunlight.narrow .sunlight-card { max-height: calc(100dvh - var(--sheet-h) - 150px); }
+.app.with-panel .sunlight.narrow { bottom: calc(var(--sheet-h) + 64px); }
+/* Room between the legend button above the sheet and the search and region rows; the card scrolls inside it. */
+.app.with-panel .sunlight.narrow .sunlight-card { max-height: calc(100dvh - var(--sheet-h) - 164px); }
 .app:has(.story-card) .sunlight.narrow { bottom: calc(40vh + 24px); }
-.app:has(.story-card) .sunlight.narrow .sunlight-card { max-height: calc(60dvh - 162px); }
+.app:has(.story-card) .sunlight.narrow .sunlight-card { max-height: calc(60dvh - 124px); }
+/* Above the elevation profile, which spans the bottom of the map. */
+.app.with-profile .sunlight:not(.narrow) { bottom: 266px; }
+.app.with-profile .sunlight:not(.narrow) .sunlight-card { max-height: min(640px, calc(100dvh - 386px)); }
+.app.with-profile .sunlight.narrow { bottom: calc(45dvh + 72px + env(safe-area-inset-bottom)); }
+.app.with-profile .sunlight.narrow .sunlight-card { max-height: calc(55dvh - 172px); }
 .app:has(.layers.open, .mobile-legend[open], .annotation-panel) .sunlight.narrow { visibility: hidden; }
 /* Embeds hang the card from the top; keep it clear of the buttons on the right edge. */
-.app.is-embed .sunlight-card { margin-right: 46px; max-height: calc(100dvh - 76px); }
+.app.is-embed .sunlight { top: 14px; bottom: auto; }
+.app.is-embed .sunlight-card { max-height: calc(100dvh - 76px); }

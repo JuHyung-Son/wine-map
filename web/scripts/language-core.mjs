@@ -1,7 +1,7 @@
 // English UI, live switching without losing selection, mobile, static pages.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
-import { launch } from "./browser.mjs";
+import { chooseLanguage, launch } from "./browser.mjs";
 const base=process.argv[2]??"http://127.0.0.1:8090";
 assert.ok(['127.0.0.1','localhost'].includes(new URL(base).hostname),'Use a local server');
 const browser=await launch();
@@ -27,10 +27,10 @@ try {
  await page.waitForFunction(()=>!window.__map.isMoving());
  const before=await page.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom()}));
  const title=await page.locator('.place h2').innerText();
- await page.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(page, 'ko');
  await page.locator('html[lang=ko]').waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'ko');
- await page.getByRole('button',{name:'English',exact:true}).click();await english();
+ await chooseLanguage(page, 'en');await english();
  assert.equal(await page.locator('.place h2').innerText(),title);
  const after=await page.evaluate(()=>({center:window.__map.getCenter().toArray(),zoom:window.__map.getZoom()}));
  assert.deepEqual(after,before,'language switch changed map camera');
@@ -50,8 +50,8 @@ try {
  await mobile.goto(base+'/?debug');await mobile.waitForFunction(()=>!!window.__map);
  assert.equal(await mobile.locator('html').getAttribute('lang'),'en');
  await mobile.locator('.region-explore').click();
- await mobile.getByRole('button',{name:'한국어',exact:true}).click();
- await mobile.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(mobile, 'ko');
+ await chooseLanguage(mobile, 'en');
  await english(mobile);
  await mobile.keyboard.press('Escape');
  assert.ok(await mobile.locator('.maplibregl-ctrl-zoom-in').isVisible());

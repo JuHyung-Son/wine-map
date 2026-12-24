@@ -2,7 +2,7 @@
 import { selectRegion } from './region-navigation.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { launch } from './browser.mjs';
+import { chooseLanguage, launch } from './browser.mjs';
 const base=process.argv[2] ?? 'http://127.0.0.1:8092';
 const browser=await launch();
 let page=await browser.newPage({viewport:{width:1440,height:1000}});
@@ -58,7 +58,7 @@ try {
  assert.ok(!(await page.getByLabel('상파뉴 필지 정보').innerText()).includes(hit.id));
  await page.waitForFunction(id=>window.__map.getFilter('cp-pick')[2][1][0]===id,hit.id);
  await page.screenshot({path:'.tmp/shots/champagne-ko.png'});
- await page.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(page, 'en');
  await page.getByLabel('Champagne parcel details').waitFor();
  const en=await page.getByLabel('Champagne parcel details').innerText();
  assert.ok(!en.includes(hit.id));assert.doesNotMatch(en,/[가-힣]/);
@@ -67,7 +67,7 @@ try {
  await page.screenshot({path:'.tmp/shots/champagne-en.png'});
  // Rebuild the basemap and preserve both parcel data and selection.
  // Selection must survive language changes without reloading the parcel source.
- await page.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(page, 'ko');
  await page.getByRole('button',{name:'레이어',exact:true}).click();
  await page.getByRole('radio',{name:'아틀라스',exact:true}).click();
  await page.waitForFunction(id=>!window.__map.getLayer('world-imagery') && window.__map.isStyleLoaded() && window.__map.getFilter('cp-pick')[2][1][0]===id,hit.id);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18094';
 const catalog=JSON.parse(readFileSync(new URL('../../content/producers.json',import.meta.url)));
 const us=catalog.filter(p=>['napa','sonoma','willamette'].includes(p.region));
@@ -47,7 +47,7 @@ try{
  assert.equal(await p.getByLabel('와이너리 정보').locator('.cuvees li').count(),hirsch.wines.length);
  await p.getByLabel('와이너리 정보').getByRole('button').filter({hasText:/^San Andreas Fault Pinot Noir$/}).click();
  await p.getByLabel('뀌베 정보').getByRole('heading',{name:'San Andreas Fault Pinot Noir',exact:true}).waitFor();
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  assert.doesNotMatch(await p.locator('.place').innerText(),/[가-힣]/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/us-producer-details-mobile.png'});

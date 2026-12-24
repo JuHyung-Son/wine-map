@@ -284,13 +284,15 @@ Artifacts: artifacts/verify/ (screenshots, summary.json, optional walkthrough.we
       await page.locator(spec.selectors.switcher).waitFor();
       const english = spec.english_label;
       await page.waitForFunction((label) => document.querySelector("input[type='search']")?.getAttribute("aria-label") === label, english);
-      await page.locator(spec.selectors.switcher).getByRole("button", { name: "日本語" }).click();
+      await page.locator(spec.selectors.switcher).click();
+      await page.getByRole("menuitemradio", { name: "日本語" }).click();
       await page.waitForFunction((label) => {
         const value = document.querySelector("input[type='search']")?.getAttribute("aria-label");
         return Boolean(value && value !== label);
       }, english);
       await screenshot(page, opts.out, "language-ja");
-      await page.locator(spec.selectors.switcher).getByRole("button", { name: "English" }).click();
+      await page.locator(spec.selectors.switcher).click();
+      await page.getByRole("menuitemradio", { name: "English" }).click();
       await page.waitForFunction((label) => document.querySelector("input[type='search']")?.getAttribute("aria-label") === label, english);
       assertClean(state, await mapErrors(page));
     },

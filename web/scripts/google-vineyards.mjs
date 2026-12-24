@@ -1,7 +1,7 @@
 // Google place markers are third-party vineyard locations, not winery/GPS surveys.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:8090';
 const rows=JSON.parse(readFileSync(new URL('../../docs/us-vineyard-registration-2026-10-20.json',import.meta.url))).vineyards.filter(v=>v.source==='google-maps');
 const catalog=JSON.parse(readFileSync(new URL('../../content/us-vineyards.json',import.meta.url)));
@@ -41,7 +41,7 @@ try{
  }
  assert.match(await p.evaluate(()=>JSON.stringify(window.__map.getLayoutProperty('vineyard-label','text-field'))),/google-maps/);
  await p.screenshot({path:'.tmp/shots/google-vineyard.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  const en=p.getByLabel('Vineyard area details');assert.match(await en.innerText(),/Google Maps place marker/);assert.doesNotMatch(await en.innerText(),/[가-힣]/);
  await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:'.tmp/shots/google-vineyard-mobile.png'});

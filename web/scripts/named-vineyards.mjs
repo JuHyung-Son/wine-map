@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const browser=await launch(),p=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -23,9 +23,9 @@ try {
  assert.equal(await panel.getByRole('button',{name:'⌖ 확대'}).count(),0);
  assert.deepEqual(await p.evaluate(()=>({center:window.__map.getCenter().toArray(),imagery:!!window.__map.getSource('world-imagery')})),before);
  await p.screenshot({path:'.tmp/shots/named-vineyard-unlocated.png'});
- await p.getByRole('button',{name:'English',exact:true}).click();
+ await chooseLanguage(p, 'en');
  assert.doesNotMatch(await p.getByLabel('Vineyard area details').innerText(),/[가-힣]/);
- await p.getByRole('button',{name:'한국어',exact:true}).click();
+ await chooseLanguage(p, 'ko');
  await search.fill('Shea');
  const option=p.getByRole('option',{name:/^Shea Vineyard 포도밭/});
  await option.waitFor();assert.equal(await option.count(),1);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { launch } from './browser.mjs';
+import { chooseLanguage, launch } from './browser.mjs';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:8090';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Use a local server');
@@ -10,9 +10,9 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   for (const [lang, saved] of [['fr', 'it'], ['it', 'es'], ['es', 'en'], ['en', 'ja'], ['ja', 'ko'], ['ko', 'fr']]) {
     await page.goto(base + '/?lang=' + saved);
-    await page.locator('.language-switcher button[lang="' + saved + '"]').click();
+    await chooseLanguage(page, saved);
     await page.goto(base + '/');
-    await page.locator('.language-switcher button[aria-pressed="true"]').waitFor();
+    await page.locator('.language-toggle').waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), saved);
 
     for (const path of ['regions/burgundy', 'producers/chateau-talbot']) {
@@ -36,7 +36,7 @@ try {
     // Ordinary explicit links set a preference; an immutable shared scene must not.
     const scene = new URL(page.url());
     await page.goto(base + '/?lang=' + saved);
-    await page.locator('.language-switcher button[lang="' + saved + '"][aria-pressed="true"]').waitFor();
+    await page.locator('.language-toggle [lang="' + saved + '"]').waitFor();
     scene.searchParams.set('debug', '');
     scene.searchParams.set('view', '-0.75,45.15,11,0,0');
     scene.searchParams.set('scene', JSON.stringify({
@@ -48,7 +48,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
     assert.equal(await page.getByRole('alert').count(), 0, 'the shared scene must be valid');
     await page.goto(base + '/');
-    await page.locator('.language-switcher button[lang="' + saved + '"][aria-pressed="true"]').waitFor();
+    await page.locator('.language-toggle [lang="' + saved + '"]').waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), saved, 'shared map link must not change the visitor preference');
   }
   assert.deepEqual(errors, []);

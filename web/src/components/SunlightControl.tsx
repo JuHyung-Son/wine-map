@@ -1,4 +1,6 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import type { Map as MLMap } from "maplibre-gl";
+import { createPortal } from "react-dom";
 import { translate, useLocale } from "../locale";
 import {
   FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
@@ -11,6 +13,8 @@ import type { WindStatus } from "./WindFlow";
 import "./SunlightControl.css";
 
 interface Props {
+  /** The button lives in this map's toolbar; the card opens beside it. */
+  map: MLMap | null;
   state: SunlightState;
   view: SunView;
   onChange: Dispatch<SetStateAction<SunlightState>>;
@@ -33,7 +37,7 @@ const WIND_NOTES: Record<WindStatus, string> = {
   far: "지도를 확대하면 바람이 표시됩니다.",
 };
 
-export function SunlightControl({ state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, windStatus }: Props) {
+export function SunlightControl({ map, state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, windStatus }: Props) {
   const locale = useLocale();
   const [playing, setPlaying] = useState(false);
   // Holds a half-typed date; the map keeps the last valid one.
@@ -65,13 +69,10 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
   const pick = (next: Partial<SunlightState>) => { setPlaying(false); onChange({ ...state, ...next }); };
   // Moving the clock leaves Live and stays on the day shown.
   const setTime = (minutes: number) => onChange({ ...state, date: view.date, minutes });
+  const slot = map?.getContainer().querySelector(".weather-ctrl");
   return (
     <div className={narrow ? "sunlight narrow" : "sunlight"}>
-      <button type="button" className="sunlight-toggle" aria-pressed={state.on}
-        title={translate("날씨와 태양 방향에 따른 경사면 음영")}
-        onClick={() => pick({ on: !state.on })}>
-        <WeatherIcon /> {translate("날씨")}
-      </button>
+      {slot && createPortal(<WeatherToggle on={state.on} onToggle={() => pick({ on: !state.on })} />, slot)}
       {state.on && (
         <div className="sunlight-card" role="region" aria-labelledby="sunlight-title">
           <h2 id="sunlight-title">{translate("날씨")}</h2>
@@ -156,6 +157,15 @@ export function SunlightControl({ state, view, onChange, weather, fx, now, beari
         </div>
       )}
     </div>
+  );
+}
+
+export function WeatherToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" className="sunlight-toggle" aria-pressed={on} aria-label={translate("날씨")}
+      aria-description={translate("날씨와 태양 방향에 따른 경사면 음영")} onClick={onToggle}>
+      <WeatherIcon />
+    </button>
   );
 }
 

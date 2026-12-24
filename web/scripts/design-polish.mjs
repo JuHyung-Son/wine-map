@@ -32,7 +32,7 @@ try {
   await idle();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   if(width===1440) {
-   const nav=await page.locator('.region-chips').boundingBox(), language=await page.locator('.language-switcher').boundingBox();
+   const nav=await page.locator('.region-chips').boundingBox(), language=await page.locator('.top-right').boundingBox();
    assert(nav&&language&&nav.x+nav.width+8<=language.x,'region strip must not cover language controls');
    await page.locator('.region-chips').evaluate(el=>{el.scrollLeft=el.scrollWidth;});
    assert(await page.locator('.region-chips').evaluate(el=>el.scrollLeft>0),'remaining regions are reachable');
@@ -52,7 +52,7 @@ try {
    const toggle=page.locator('.creation-toggle');
    const tools=page.locator('#creation-actions');
    assert.equal(await tools.isVisible(),false);
-   for(const selector of ['.creation-toggle','.profile-ctrl button','.terrain-ctrl button','.maplibregl-ctrl-zoom-in','.maplibregl-ctrl-zoom-out','.maplibregl-ctrl-compass']) {
+   for(const selector of ['.creation-toggle','.profile-ctrl button','.weather-ctrl button','.terrain-ctrl button','.maplibregl-ctrl-zoom-in','.maplibregl-ctrl-zoom-out','.maplibregl-ctrl-compass']) {
     const box=await page.locator(selector).boundingBox();
     assert(box && box.width===36 && box.height===36,selector);
    }

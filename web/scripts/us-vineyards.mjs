@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {launch} from './browser.mjs';
+import {chooseLanguage,launch} from './browser.mjs';
 const base=process.argv[2]??'http://127.0.0.1:18093';
 const browser=await launch(),p=await browser.newPage({viewport:{width:1440,height:1000}});
 let last;
@@ -31,11 +31,11 @@ try {
   await panel.getByRole('link',{name:'경계 데이터 내려받기'}).waitFor();
   assert.ok((await panel.innerText()).includes(chosen.properties.source==='napa-county'?'소유 경계와 다를':'소유 경계가 아닙니다'));
   await p.screenshot({path:'.tmp/shots/vineyard-'+region+'.png'});
-  await p.getByRole('button',{name:'English',exact:true}).click();
+  await chooseLanguage(p, 'en');
   const en=p.getByLabel('Vineyard area details');
   assert.doesNotMatch(await en.innerText(),/[가-힣]/);
   await en.getByRole('button',{name:'Close',exact:true}).click();
-  await p.getByRole('button',{name:'한국어',exact:true}).click();
+  await chooseLanguage(p, 'ko');
   await p.locator('.terrain-ctrl button').click();
   await p.waitForFunction(()=>window.__map.getTerrain()&&window.__map.getPitch()>40);
   await p.waitForFunction(()=>window.__map.queryRenderedFeatures({layers:['vineyard-line']}).length>0);

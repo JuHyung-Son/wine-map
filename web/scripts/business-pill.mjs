@@ -30,7 +30,7 @@ async function check(lang, width, region) {
       const a = el.getBoundingClientRect();
       const range = document.createRange();
       range.selectNodeContents(el);
-      const controls = [...document.querySelectorAll("button, a, input, select, .search, .region-chips, .language-switcher, .maplibregl-ctrl")];
+      const controls = [...document.querySelectorAll("button, a, input, select, .search, .region-chips, .language-toggle, .maplibregl-ctrl")];
       return {
         box: [a.left, a.top, a.right, a.bottom].map(Math.round), viewport: innerWidth,
         lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size,
@@ -47,7 +47,7 @@ async function check(lang, width, region) {
     assert.equal(await pill.textContent(), narrow ? short : wide);
     assert.equal(await pill.getAttribute("href"), href);
     assert.equal(found.lines, 1, "label wraps");
-    assert.ok(found.box[2] <= width && width - found.box[2] <= 12, "pill leaves the right edge");
+    assert.ok(found.box[2] <= width && (narrow ? width - found.box[2] <= 12 : found.box[1] === 12), "pill leaves the top-right row");
     assert.deepEqual(found.hits, [], "pill overlaps map controls");
   } catch (error) {
     failures.push(`${id}: ${error.message}`);
