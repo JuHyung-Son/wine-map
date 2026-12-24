@@ -7,9 +7,9 @@ import { launch } from "./browser.mjs";
 const base = process.argv[2] ?? "http://127.0.0.1:8090";
 const shots = process.argv[3] ?? ".tmp/shots/business-pill";
 const LABELS = {
-  en: ["For Wineries & Importers", "For Wineries", "/business"],
-  ko: ["와이너리 · 수입사", "와이너리 · 수입사", "/ko/business"],
-  ja: ["ワイナリー・輸入元", "ワイナリー・輸入元", "/ja/business"],
+  en: ["For Wineries", "/business"],
+  ko: ["와이너리", "/ko/business"],
+  ja: ["ワイナリーの方へ", "/ja/business"],
 };
 // Long region names push the mobile region button to its widest.
 const REGIONS = ["", "margaret-river", "chianti-classico"];
@@ -25,7 +25,7 @@ async function check(lang, width, region) {
     await page.waitForFunction(() => window.__map?.isStyleLoaded(), null, { timeout: 40000 });
     await page.locator(".region-chips, .region-explore").first().waitFor({ state: "attached" });
     const pill = page.locator(".business-pill");
-    const narrow = width <= 720, [wide, short, href] = LABELS[lang];
+    const narrow = width <= 720, [label, href] = LABELS[lang];
     const found = await pill.evaluate((el) => {
       const a = el.getBoundingClientRect();
       const range = document.createRange();
@@ -44,7 +44,7 @@ async function check(lang, width, region) {
     console.log(id, JSON.stringify(found));
     if (!region) await page.waitForFunction(() => window.__map.areTilesLoaded(), null, { timeout: 15000 }).catch(() => console.log(id, "tiles still loading"));
     await page.screenshot({ path: `${shots}/${id}.png` });
-    assert.equal(await pill.textContent(), narrow ? short : wide);
+    assert.equal(await pill.textContent(), label);
     assert.equal(await pill.getAttribute("href"), href);
     assert.equal(found.lines, 1, "label wraps");
     assert.ok(found.box[2] <= width && (narrow ? width - found.box[2] <= 12 : found.box[1] === 12), "pill leaves the top-right row");
