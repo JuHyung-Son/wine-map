@@ -233,6 +233,9 @@ func (s *Server) loadExtras(dataDir string) error {
 		"portugal-vineyard-parcels":   "IFAP iSIP 2026 (CC BY 4.0)",
 		"california-vineyard-parcels": "California DWR Statewide Crop Mapping 2023 · Land IQ",
 		"slope":                       "IGN RGE ALTI", "aspect": "IGN RGE ALTI",
+		// Boundary files that the web app otherwise loads whole (web/public/data, BOUNDARY_TILES in tileOrigin.ts).
+		"niederoesterreich-rieden": "Land Niederösterreich", "burgenland-rieden": "Land Burgenland",
+		"bordeaux-appellations": "INAO", "tasmania": "Wine Australia", "adelaide-hills-geology": "SARIG",
 	} {
 		p := filepath.Join(dataDir, name+".pmtiles")
 		if _, err := os.Stat(p); err != nil {

@@ -15,7 +15,7 @@ func TestGeographyHTTP(t *testing.T) {
 	if err := os.WriteFile(src, []byte(raw), 0600); err != nil {
 		t.Fatal(err)
 	}
-	if err := geography.Build(src, filepath.Join(dir, "geography", "etna-contrada-reference.pmtiles")); err != nil {
+	if err := geography.Build(src, filepath.Join(dir, "geography", "etna-contrada-reference.pmtiles"), 7); err != nil {
 		t.Fatal(err)
 	}
 	s := &Server{}
