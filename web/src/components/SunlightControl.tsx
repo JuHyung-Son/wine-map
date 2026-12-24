@@ -3,11 +3,10 @@ import type { Map as MLMap } from "maplibre-gl";
 import { createPortal } from "react-dom";
 import { translate, useLocale } from "../locale";
 import {
-  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, FX_LEVELS, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
+  FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, isIsoDate, isSeasonDate, lastWeatherDate, SEASON_DATES,
   solarClock, solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, type SunlightState, type SunView,
 } from "../map/sunlight";
 import { vintagePresets, weatherCondition } from "../map/weather";
-import type { FxLevel } from "../map/weatherParticles";
 import type { Weather } from "./useWeather";
 import type { WindStatus } from "./WindFlow";
 import "./SunlightControl.css";
@@ -19,7 +18,6 @@ interface Props {
   view: SunView;
   onChange: Dispatch<SetStateAction<SunlightState>>;
   weather: Weather;
-  fx: FxLevel;
   now: number;
   bearing: number;
   lat: number;
@@ -28,16 +26,15 @@ interface Props {
   windStatus: WindStatus;
 }
 
-const FX_LABELS: Record<FxLevel, string> = { on: "켬", lite: "라이트", off: "끔" };
 const WIND_NOTES: Record<WindStatus, string> = {
   loading: "바람 불러오는 중…",
-  ready: "넓은 격자의 바람을 이어 그린 흐름입니다. 골짜기 바람은 나타나지 않습니다.",
+  ready: "비와 눈은 와인 산지에만 표시합니다. 바람은 넓은 격자의 자료라 골짜기 바람은 나타나지 않습니다.",
   missing: "이 시각의 바람 자료는 아직 없습니다.",
   error: "바람을 불러올 수 없습니다.",
   far: "지도를 확대하면 바람이 표시됩니다.",
 };
 
-export function SunlightControl({ map, state, view, onChange, weather, fx, now, bearing, lat, lng, narrow, windStatus }: Props) {
+export function SunlightControl({ map, state, view, onChange, weather, now, bearing, lat, lng, narrow, windStatus }: Props) {
   const locale = useLocale();
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState<SheetTab>("weather");
@@ -181,22 +178,7 @@ export function SunlightControl({ map, state, view, onChange, weather, fx, now, 
           </div>
           {presets}
           <WeatherSummary weather={weather} now={now} />
-          {weather.status === "ready" && (
-            <div className="sunlight-fx" role="group" aria-label={translate("날씨 효과")}>
-              <span>{translate("날씨 효과")}</span>
-              {FX_LEVELS.map(level => (
-                <button key={level} type="button" aria-pressed={fx === level}
-                  onClick={() => onChange({ ...state, fx: level })}>{translate(FX_LABELS[level])}</button>
-              ))}
-            </div>
-          )}
-          {!isSeasonDate(view.date) && (
-            <div className="sunlight-flow">
-              <button type="button" aria-pressed={!!state.wind}
-                onClick={() => onChange({ ...state, wind: !state.wind })}>{translate("바람 흐름")}</button>
-              {state.wind && <p role="status">{translate(WIND_NOTES[windStatus])}</p>}
-            </div>
-          )}
+          {!isSeasonDate(view.date) && <p className="sunlight-note" role="status">{translate(WIND_NOTES[windStatus])}</p>}
           <section className="sunlight-sun" aria-labelledby="sunlight-sun-title">
             <div className="sunlight-sun-head">
               <h3 id="sunlight-sun-title">{translate("태양 위치와 음영")}</h3>

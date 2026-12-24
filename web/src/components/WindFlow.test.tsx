@@ -1,9 +1,14 @@
 import type { Map as MLMap } from "maplibre-gl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { rainCells, type RainField } from "../map/regionRain";
+import { windAt, type GroundWind } from "../map/windField";
 import { mountWindFlow, WindFlow, type WindMap, type WindStatus } from "./WindFlow";
 
 const NOON = Date.UTC(2026, 8, 20, 12), HOUR = 3_600_000;
+
+const RAIN: RainField = rainCells().filter(({ box: [w, s, e, n] }) => w < 4.62 && e > 4.62 && s < 46.62 && n > 46.62)
+  .map(cell => ({ ...cell, effect: { rain: 0.5, snow: 0, mist: 0, cloud: 1, windSpeed: 20, windToward: 90 } }));
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -69,10 +74,11 @@ function browser({ reduced = false, context = true, from = 270 } = {}) {
   const fire = (type: string) => { for (const run of [...events.get(type) ?? []]) run(); };
   const canvas = { clientWidth: 800, clientHeight: 600, width: 300, height: 150, getContext: () => context ? ctx : null };
   const statuses: WindStatus[] = [];
+  const wind: { current: GroundWind | undefined } = { current: undefined };
   let clock = 0;
   return {
-    canvas, paint, server, statuses, fire,
-    flow: mountWindFlow(canvas as unknown as HTMLCanvasElement, map as unknown as WindMap, status => statuses.push(status)),
+    canvas, paint, server, statuses, fire, wind,
+    flow: mountWindFlow(canvas as unknown as HTMLCanvasElement, map as unknown as WindMap, status => statuses.push(status), wind),
     frame(ms = 1000 / 60) { clock += ms; const due = frames; frames = new Map(); for (const run of due.values()) run(clock); },
     pending: () => frames.size,
     held: () => observed + visibility.size + motionChange.size + frames.size + vi.getTimerCount()
@@ -95,7 +101,7 @@ async function flowing(options?: Parameters<typeof browser>[0], camera?: object)
 const run = (b: ReturnType<typeof browser>, frames: number) => { for (let i = 0; i < frames; i++) b.frame(); };
 
 it("renders one decorative canvas", () => {
-  const html = renderToStaticMarkup(<WindFlow map={{} as MLMap} instant={NOON} level="on" onStatus={() => {}} />);
+  const html = renderToStaticMarkup(<WindFlow map={{} as MLMap} instant={NOON} level="on" rain={[]} wind={{ current: undefined }} onStatus={() => {}} />);
   expect(html).toBe('<canvas class="wind-flow" aria-hidden="true"></canvas>');
 });
 
@@ -109,14 +115,14 @@ it("asks once after the debounce and then draws trails along a west wind", async
   run(b, 30);
   expect(b.paint.lines.length).toBeGreaterThan(100);
   // Lines run from the newer end to the older one.
-  for (const [x1, y1, x2, y2] of b.paint.lines) { expect(x1).toBeGreaterThan(x2); expect(y1).toBeCloseTo(y2, 1); }
+  for (const [x1, y1, x2, y2] of b.paint.lines) { expect(x1).toBeGreaterThan(x2); expect(Math.abs(y1 - y2)).toBeLessThan(0.21 * (x1 - x2) + 0.01); }
 });
 
 it("turns with the map: the same wind goes up the screen when east is up", async () => {
   const b = await flowing({}, { bearing: 90 });
   run(b, 30);
   expect(b.paint.lines.length).toBeGreaterThan(100);
-  for (const [x1, y1, x2, y2] of b.paint.lines) { expect(y1).toBeLessThan(y2); expect(x1).toBeCloseTo(x2, 1); }
+  for (const [x1, y1, x2, y2] of b.paint.lines) { expect(y1).toBeLessThan(y2); expect(Math.abs(x1 - x2)).toBeLessThan(0.21 * (y2 - y1) + 0.01); }
 });
 
 it("clears during a camera move and resumes without a request after a small pan", async () => {
@@ -251,7 +257,8 @@ it("pauses in a hidden tab and resumes without a jump", async () => {
 it("draws still arrows under reduced motion, only when something changes", async () => {
   const b = await flowing({ reduced: true });
   expect(b.pending()).toBe(0);
-  // 12 by 9 arrows of a shaft and two barbs.
+  // 12 by 9 arrows of a shaft and two barbs, also where it rains: nothing falls under reduced motion.
+  b.flow.update(NOON, "on", RAIN);
   expect(b.paint.lines).toHaveLength(12 * 9 * 3);
   const [x1, y1, x2, y2] = b.paint.lines[0];
   expect(x2).toBeGreaterThan(x1);
@@ -291,6 +298,25 @@ it.each(["unmount", "map removal"])("lets go of everything on %s, even mid-reque
   expect(b.held()).toBe(0);
   expect(b.statuses).toEqual(["loading"]);
   b.flow.destroy();
+});
+
+it("leaves the wind to the slanted rain where it rains, and keeps it over dry land", async () => {
+  const b = await flowing();
+  run(b, 30);
+  expect(b.paint.lines.length).toBeGreaterThan(100);
+  b.flow.update(NOON, "on", RAIN);
+  run(b, 180); // the ribbons that were there run out
+  expect(b.paint.lines).toEqual([]);
+  b.flow.update(NOON, "on", []);
+  run(b, 60);
+  expect(b.paint.lines.length).toBeGreaterThan(100);
+});
+
+it("shares the wind on the ground with the rain until it ends", async () => {
+  const b = await flowing();
+  expect(windAt(b.wind.current!, 4.62, 46.62)).toEqual({ u: expect.closeTo(20), v: expect.closeTo(0) });
+  b.flow.destroy();
+  expect(b.wind.current).toBeUndefined();
 });
 
 it("reports an error without a 2D context", () => {

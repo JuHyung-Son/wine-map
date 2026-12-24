@@ -2,11 +2,13 @@ import { overviewPoints } from "./map/overviewPoints";
 import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./map/legendFilters";
 import { SunlightControl } from "./components/SunlightControl";
 import { useWeather } from "./components/useWeather";
-import { WeatherFx } from "./components/WeatherFx";
+import { useRegionRain } from "./components/useRegionRain";
+import { RainFx, WeatherHaze } from "./components/WeatherFx";
 import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
-import { windInstant } from "./map/windField";
-import { defaultSunlight, readSkyParam, readSunlightParam, isSeasonDate, resolveSun, solarInstant, solarPosition, writeSkyParam, writeSunlightParam, type SunlightState } from "./map/sunlight";
+import { rainCells } from "./map/regionRain";
+import { windInstant, type GroundWind } from "./map/windField";
+import { defaultSunlight, readSunlightParam, isSeasonDate, resolveSun, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -210,8 +212,7 @@ export function App({incomingScene, portfolio}: {
   });
   const [analysis, setAnalysis] = useState<Analysis>(initialScene?.analysis ?? "none");
   const [initialSun] = useState(() => {
-    const params = new URLSearchParams(location.search), sun = readSunlightParam(params.get("sun"));
-    return sun ? { ...sun, ...readSkyParam(params.get("sky")) } : initialScene?.sunlight;
+    return readSunlightParam(new URLSearchParams(location.search).get("sun")) ?? initialScene?.sunlight;
   });
   const [terrainRequested, setTerrain] = useState(initialScene?.terrain ?? shared?.terrain ?? (!!destination || !!deepLink.terrain));
   const [focus, setFocus] = useState<FocusRequest | null>(null);
@@ -287,7 +288,9 @@ export function App({incomingScene, portfolio}: {
   const weather = useWeather(sunlight.on && !filming, sunView, live, sunCenter.lat, sunCenter.lng);
   // Season presets have no year, so nothing that needs an actual moment.
   const sunInstant = sunlight.on && !filming && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
-  const windOn = sunInstant !== null && !!sunlight.wind;
+  const rainAreas = useMemo(() => rainCells(avas?.entries.filter(ava => ava.region === "us-ava").map(ava => ava.bbox)), [avas]);
+  const rain = useRegionRain({ map: annotationMap, cells: rainAreas, date: sunView.date, instant: sunInstant, live, weather, center: sunCenter });
+  const groundWind = useRef<GroundWind>(undefined);
   const [windStatus, setWindStatus] = useState<WindStatus>("loading");
   const lastSunWrite = useRef(0);
   useEffect(() => {
@@ -300,13 +303,9 @@ export function App({incomingScene, portfolio}: {
         if (terrainMode) url.searchParams.set("terrain", "1");
         else url.searchParams.delete("terrain");
         url.searchParams.set("sun", writeSunlightParam(sunlight));
-        const sky = writeSkyParam(sunlight);
-        if (sky) url.searchParams.set("sky", sky);
-        else url.searchParams.delete("sky");
       } else {
         if (!url.searchParams.has("sun")) return;
         url.searchParams.delete("sun");
-        url.searchParams.delete("sky");
         if (!terrainMode) url.searchParams.delete("terrain");
       }
       if (url.href !== location.href) {
@@ -360,7 +359,7 @@ export function App({incomingScene, portfolio}: {
   const [profileState, setProfileState] = useState<{ loading: boolean; error: string | null }>({ loading: false, error: null });
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 720px)").matches);
-  const fx = sunlight.fx ?? (narrow ? "lite" : "on");
+  const fxLevel = narrow ? "lite" : "on";
   // Choose one introduction before the tour consumes ?guide or the map changes the URL.
   const searchInput = useRef<HTMLInputElement>(null);
   const [initialHint, setHint] = useState<"label" | "regions" | null>(() => {
@@ -1228,8 +1227,7 @@ export function App({incomingScene, portfolio}: {
       camera:{center:m.getCenter().toArray() as [number,number],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()},
       region, basemap, analysis, layers:{...layers}, terrain, lang:locale, item, annotations:pins,
       legend: hidden.length || boundary !== 'fill' || !parents ? legendFilters : undefined,
-      sunlight: sunlight.on ? { date: sunView.date, minutes: sunView.minutes, ...(sunlight.fx ? { fx: sunlight.fx } : {}),
-        ...(sunlight.wind ? { wind: true } : {}) } : undefined,
+      sunlight: sunlight.on ? { date: sunView.date, minutes: sunView.minutes } : undefined,
     };
   };
   const settleStyle = async (signal:AbortSignal) => {
@@ -1682,15 +1680,16 @@ export function App({incomingScene, portfolio}: {
       </div>
 
       {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
-      {weather.status === "ready" && fx !== "off" && !webglFallback && (
-        <WeatherFx effect={weatherEffect(weather.sample, windOn)} level={fx} {...sunCamera}
+      {weather.status === "ready" && !webglFallback && (
+        <WeatherHaze effect={weatherEffect(weather.sample)} pitch={sunCamera.pitch}
           night={solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes).elevation <= 0} />
       )}
-      {windOn && annotationMap && !webglFallback && (
-        <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fx === "on" ? "on" : "lite"} onStatus={setWindStatus} />
-      )}
+      {sunInstant !== null && annotationMap && !webglFallback && <>
+        <RainFx map={annotationMap} rain={rain} wind={groundWind} level={fxLevel} />
+        <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fxLevel} rain={rain} wind={groundWind} onStatus={setWindStatus} />
+      </>}
       {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
-        <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} fx={fx} now={now}
+        <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} now={now}
           map={annotationMap} narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
       )}
 

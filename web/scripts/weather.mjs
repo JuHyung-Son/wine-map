@@ -29,19 +29,31 @@ async function open(options, query, values = {}) {
     return state.fail ? route.fulfill({ status: 503, json: { error: "weather_busy" } })
       : route.fulfill({ json: hours(route.request().url(), state.values) });
   });
+  await page.route("**/api/wind?*", route => {
+    const q = new URL(route.request().url()).searchParams, start = Date.parse(q.get("date")) / 1000;
+    const time = Array.from({ length: 24 }, (_, i) => start + i * 3600), all = v => Array.from({ length: q.get("cols") * q.get("rows") }, () => time.map(() => v));
+    return route.fulfill({ json: { time, speed: all(20), direction: all(270) } });
+  });
   await page.goto(`${base}/?debug&region=burgundy&${query}`);
   await page.waitForFunction(() => window.__map?.loaded(), null, { timeout: 60000 });
   return { page, state };
 }
 const idle = page => page.waitForFunction(() => window.__map.loaded() && window.__map.areTilesLoaded() && !window.__map.isMoving(), null, { timeout: 60000 });
 const relief = page => page.evaluate(id => window.__map.getPaintProperty(id, "hillshade-exaggeration"), layer);
-// Whether the overlay changes between two moments.
-const moving = page => page.evaluate(async () => {
-  const canvas = document.querySelector("canvas.weather-fx");
-  const before = canvas.toDataURL();
-  await new Promise(resolve => setTimeout(resolve, 400));
-  return canvas.toDataURL() !== before;
-});
+// Whether drops fall: rain asks for a new frame after every frame, a dry map rests once it is loaded.
+const moving = async page => {
+  await idle(page);
+  await page.waitForTimeout(1200);
+  return page.evaluate(async () => {
+    let frames = 0;
+    const count = () => { frames++; };
+    window.__map.on("render", count);
+    await new Promise(resolve => setTimeout(resolve, 600));
+    window.__map.off("render", count);
+    return frames > 5;
+  });
+};
+const hasRain = page => page.evaluate(() => !!window.__map.getLayer("weather-rain"));
 
 try {
   const rain = { precipitation: 6, cloud_cover: 100, weather_code: 63, wind_speed: 35 };
@@ -49,13 +61,11 @@ try {
     const mobile = viewport.width <= 720;
     const tab = async i => { if (mobile) await page.getByRole("tab").nth(i).click(); };
     const { page, state } = await open({ viewport }, `lang=${lang}&sun=2021-04-08-1200`, { cloud_cover: 0 });
-    const fx = page.locator(".sunlight-fx button");
-    const canvas = page.locator("canvas.weather-fx");
+    const haze = page.locator(".weather-haze");
     await page.locator(".sunlight-weather").waitFor();
     await page.waitForFunction(id => !!window.__map.getLayer(id), layer);
     assert.equal(await page.evaluate(() => window.__map.getPitch()), 0, "weather works in 2D");
-    if (mobile) assert.equal(await fx.count(), 0);
-    else assert.equal(await page.locator(".sunlight-fx [aria-pressed=true]").textContent(), "On");
+    assert.equal(await page.locator(".sunlight-fx, .sunlight-flow").count(), 0, "no switches for parts of the weather");
     assert.equal(await page.locator(".sunlight-day input").inputValue(), "2021-04-08");
     assert.equal(await moving(page), false, "calm and dry stays still");
     const clear = await relief(page);
@@ -87,17 +97,19 @@ try {
     // 3D, with the separate Aspect layer untouched.
     await page.locator(".terrain-ctrl button").click();
     await page.waitForFunction(() => window.__map.getPitch() > 40 && !window.__map.isMoving());
-    await page.waitForFunction(() => document.querySelector("canvas.weather-fx"));
     assert.equal(await moving(page), true, "rain falls in 3D");
     await idle(page);
     await page.screenshot({ path: `${out}/${lang}-3d-rain.png` });
 
-    if (!mobile) {
-      await fx.last().click();
-      await canvas.waitFor({ state: "detached" });
-      await fx.nth(1).click();
-      await canvas.waitFor();
-    }
+    // Switching the weather off takes everything with it, and on brings everything back.
+    await page.locator(".sunlight-toggle").click();
+    await haze.waitFor({ state: "detached" });
+    assert.equal(await hasRain(page), false);
+    assert.equal(await page.locator("canvas.wind-flow").count(), 0);
+    await page.locator(".sunlight-toggle").click();
+    await haze.waitFor();
+    await page.locator("canvas.wind-flow").waitFor();
+    assert.equal(await hasRain(page), true);
 
     // Live, then back to a fixed day by moving the clock.
     await page.locator(".sunlight-live").click();
@@ -111,7 +123,8 @@ try {
     // Season presets have no year, so no weather.
     await tab(1);
     await page.locator(".sunlight-card input[type=radio]").first().check();
-    await canvas.waitFor({ state: "detached" });
+    await haze.waitFor({ state: "detached" });
+    assert.equal(await hasRain(page), false);
     await tab(0);
     assert.equal(await page.locator(".sunlight-weather").count(), 0);
     await page.waitForFunction(([id, clear]) => window.__map.getPaintProperty(id, "hillshade-exaggeration") > clear / 2, [layer, clear], { timeout: 5000 });
@@ -119,7 +132,7 @@ try {
     state.fail = true;
     await page.locator(".sunlight-events button").first().click();
     await page.waitForFunction(() => document.querySelector(".sunlight-weather-note")?.textContent.match(/unavailable|없습니다|ません/));
-    assert.equal(await canvas.count(), 0);
+    assert.equal(await haze.count(), 0);
     assert.ok(state.requests.every(url => /lat=-?\d+\.\d&lon=-?\d+\.\d&date=/.test(url)), "only a rounded position is sent");
     await page.close();
     console.log(lang, "passed");
@@ -127,7 +140,7 @@ try {
 
   const effects = (async () => {
   const snow = await open({ viewport: { width: 1220, height: 800 } }, "lang=en&terrain=1&sun=2021-01-10-1200", { snowfall: 1.4, precipitation: 2, cloud_cover: 90, weather_code: 73, temperature: -2 });
-  await snow.page.locator("canvas.weather-fx").waitFor();
+  await snow.page.locator(".weather-haze").waitFor();
   await snow.page.locator(".layer-tile").click();
   await snow.page.getByRole("radio", { name: "Aspect" }).click();
   await snow.page.waitForFunction(id => window.__map.getLayer(id) && window.__map.getStyle().layers.some(l => /aspect/.test(l.id + l.source) && l.layout?.visibility !== "none"), layer);
@@ -136,20 +149,21 @@ try {
   await snow.page.close();
 
   const still = await open({ reducedMotion: "reduce" }, "lang=en&sun=2003-08-12-1200", rain);
-  await still.page.locator("canvas.weather-fx").waitFor();
+  await still.page.locator(".weather-haze").waitFor();
   assert.equal(await moving(still.page), false, "reduced motion stays still");
   await still.page.close();
 
   // Panning to a neighbouring cell keeps the rain falling until the new weather arrives.
   const pan = await open({ viewport: { width: 1220, height: 800 } }, "lang=en&sun=2003-08-12-1200", rain);
-  await pan.page.locator("canvas.weather-fx").evaluate(canvas => { canvas.dataset.kept = "1"; });
+  await pan.page.locator(".weather-haze").waitFor();
+  assert.equal(await moving(pan.page), true);
   pan.state.delay = 1000;
   pan.state.values = { ...rain, precipitation: 3 };
   await pan.page.evaluate(() => { const c = window.__map.getCenter(); window.__map.jumpTo({ center: [c.lng + 0.3, c.lat] }); });
   await pan.page.waitForTimeout(700);
-  assert.equal(await pan.page.locator("canvas.weather-fx").getAttribute("data-kept"), "1");
+  assert.equal(await moving(pan.page), true, "rain goes on after a pan");
   await pan.page.waitForFunction(() => /3\.0 mm/.test(document.querySelector(".sunlight-weather").textContent));
-  assert.equal(await pan.page.locator("canvas.weather-fx").getAttribute("data-kept"), "1");
+  assert.equal(await moving(pan.page), true, "rain goes on after a pan");
   await pan.page.close();
 
   // A failed request is retried without user action.
@@ -178,7 +192,7 @@ try {
   day.values = { source: null };
   await days.locator(".sunlight-day input").fill("2021-05-20");
   await days.getByText("No observations for this time yet.").waitFor();
-  assert.equal(await days.locator("canvas.weather-fx").count(), 0);
+  assert.equal(await days.locator(".weather-haze").count(), 0);
   assert.equal(await days.locator(".sunlight-weather").count(), 0);
   await days.screenshot({ path: `${out}/en-gap.png` });
 
@@ -187,7 +201,7 @@ try {
   await days.locator(".sunlight-day input").fill("1985-07-14");
   await days.getByText("Only daily averages and totals are available").waitFor();
   assert.match(await days.locator(".sunlight-weather-head").innerText(), /Jul 14$/);
-  await days.locator("canvas.weather-fx").waitFor();
+  await days.locator(".weather-haze").waitFor();
   await days.screenshot({ path: `${out}/en-daily.png` });
   await days.close();
 
@@ -197,7 +211,7 @@ try {
   await embed.page.locator(".terrain-ctrl button").click();
   await embed.page.waitForFunction(() => window.__map.getPitch() === 0);
   await embed.page.locator(".sunlight-toggle").click();
-  await embed.page.locator("canvas.weather-fx").waitFor({ state: "detached" });
+  await embed.page.locator(".weather-haze").waitFor({ state: "detached" });
   await embed.page.close();
 
   // With a detail sheet open on a phone, the whole card stays reachable.

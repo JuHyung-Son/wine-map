@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import {
   createWindParticles, eachTrail, fetchWind, gridCovers, groundView, groundWind, sampleScreen, screenWind, stepWind,
-  TRAIL, trailAlpha, utcDate, viewBounds, windGrid,
-  type Camera, type GroundView, type ScreenWind, type WindGrid, type WindHours,
+  TRAIL, trailShape, utcDate, viewBounds, windGrid,
+  type Camera, type GroundView, type GroundWind, type ScreenWind, type WindGrid, type WindHours,
 } from "../map/windField";
+import { rainAt, type RainField } from "../map/regionRain";
 import "./WindFlow.css";
 
 /** "missing": loaded, but nobody has wind for this moment yet. */
@@ -16,26 +17,33 @@ const DEBOUNCE = 400, RETRY = 20_000;
 const KEPT = 4;
 // The 4 ms slack keeps display jitter from skipping every other frame.
 const FRAME_MS = { on: 1000 / 60 - 4, lite: 1000 / 30 - 4 };
-const PARTICLES = { on: { most: 700, area: 1850 }, lite: { most: 220, area: 3000 } };
-// A dark rim around a light core shows up on satellite, cream and night maps alike.
-const RIM = "rgba(24,40,64,0.42)";
+const PARTICLES = { on: { most: 300, area: 4300 }, lite: { most: 110, area: 6000 } };
+// Warm, where rain is blue. A dark rim around a light core shows up on satellite, cream and night maps alike.
+const RIM = "rgba(62,46,24,0.42)";
+/** Widest part of a ribbon in pixels, and how much wider its rim is. */
+const RIBBON = 2.8, RIM_EXTRA = 1.6;
 /** Core colour per speed band, slow to fast. */
-const CORES = ["rgba(244,248,255,0.85)", "rgba(206,240,255,0.9)", "rgba(255,226,160,0.95)"];
+const CORES = ["rgba(226,243,212,0.8)", "rgba(255,246,218,0.88)", "rgba(255,226,164,0.92)"];
 const ARROW_GAP = 64;
 
 export type WindMap = Camera & Pick<MLMap, "isMoving" | "on" | "off">;
+const DRY: RainField = [];
 interface Wind { grid: WindGrid; date: string; hours: WindHours }
 
-/** Drives one canvas and its wind requests until destroy() or until the map is removed. */
-export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus: (status: WindStatus) => void) {
+/**
+ * Drives one canvas and its wind requests until destroy() or until the map is removed. `current` always holds the
+ * wind on the ground at the shown moment, for the rain to fall along.
+ */
+export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus: (status: WindStatus) => void,
+  current: { current: GroundWind | undefined } = { current: undefined }) {
   const ctx = canvas.getContext("2d");
   if (!ctx) {
     onStatus("error");
-    return { update: (_instant: number, _level: Level) => {}, destroy: () => {} };
+    return { update: (_instant: number, _level: Level, _rain?: RainField) => {}, destroy: () => {} };
   }
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let input: { instant: number; level: Level } | undefined;
+  let input: { instant: number; level: Level; rain: RainField } | undefined;
   let status: WindStatus | undefined;
   let kept: Wind[] = [];
   let shown: Wind | undefined;
@@ -63,17 +71,19 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
     clear();
     ctx.lineCap = "butt";
     // Every rim goes under every core, so crossing trails stay light.
-    ctx.lineWidth = 3;
     ctx.strokeStyle = RIM;
     for (let piece = TRAIL - 1; piece >= 0; piece--) {
-      ctx.globalAlpha = trailAlpha(particles, piece);
+      const { alpha, width } = trailShape(particles, piece);
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = RIBBON * width + RIM_EXTRA;
       ctx.beginPath();
       eachTrail(particles, piece, (x1, y1, x2, y2) => { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); });
       ctx.stroke();
     }
-    ctx.lineWidth = 1.3;
     for (let piece = TRAIL - 1; piece >= 0; piece--) {
-      ctx.globalAlpha = trailAlpha(particles, piece);
+      const { alpha, width } = trailShape(particles, piece);
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = RIBBON * width;
       CORES.forEach((core, band) => {
         ctx.beginPath();
         eachTrail(particles, piece, (x1, y1, x2, y2, own) => {
@@ -147,7 +157,10 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
     const wind = shown && input && groundWind(shown.grid, shown.hours, input.instant);
     // A request on its way or waiting to retry has reported its own status.
     if (wind && !request) report(wind.u.every(Number.isNaN) ? "missing" : "ready");
-    field = !moving && view && wind ? screenWind(view, wind) : undefined;
+    current.current = wind;
+    // Slanted rain shows the wind where it falls. Under reduced motion nothing falls, so the arrows stay.
+    const rain = motion.matches ? DRY : input?.rain ?? DRY;
+    field = !moving && view && wind ? screenWind(view, wind, (lng, lat) => rainAt(rain, lng, lat) !== null) : undefined;
     schedule();
   };
 
@@ -222,16 +235,17 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
   const observer = new ResizeObserver(settle);
   observer.observe(canvas);
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", schedule);
+  motion.addEventListener("change", rebuild);
 
   let destroyed = false;
   const destroy = () => {
     destroyed = true;
+    current.current = undefined;
     cancel();
     stop();
     observer.disconnect();
     document.removeEventListener("visibilitychange", schedule);
-    motion.removeEventListener("change", schedule);
+    motion.removeEventListener("change", rebuild);
     map.off("movestart", onMoveStart);
     map.off("moveend", onMoveEnd);
     map.off("terrain", settle);
@@ -244,12 +258,13 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
   map.on("remove", onRemove);
 
   return {
-    update: (instant: number, level: Level) => {
+    update: (instant: number, level: Level, rain: RainField = DRY) => {
       if (destroyed) return;
       const before = input;
-      input = { instant, level };
+      input = { instant, level, rain };
       if (before?.level !== level) settle();
       else if (before.instant !== instant) { choose(); rebuild(); }
+      else if (before.rain !== rain) rebuild();
     },
     destroy,
   };
@@ -260,18 +275,21 @@ interface Props {
   /** UTC, ms. */
   instant: number;
   level: Level;
+  /** Streamlines leave out the places where it rains. */
+  rain: RainField;
+  wind: RefObject<GroundWind | undefined>;
   onStatus: (status: WindStatus) => void;
 }
 
-export function WindFlow({ map, instant, level, onStatus }: Props) {
+export function WindFlow({ map, instant, level, rain, wind, onStatus }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const flow = useRef<ReturnType<typeof mountWindFlow>>(null);
   const report = useRef(onStatus);
   report.current = onStatus;
   useEffect(() => {
-    flow.current = mountWindFlow(canvas.current!, map, status => report.current(status));
+    flow.current = mountWindFlow(canvas.current!, map, status => report.current(status), wind);
     return () => flow.current?.destroy();
-  }, [map]);
-  useEffect(() => { flow.current?.update(instant, level); }, [map, instant, level]);
+  }, [map, wind]);
+  useEffect(() => { flow.current?.update(instant, level, rain); }, [map, wind, instant, level, rain]);
   return <canvas ref={canvas} className="wind-flow" aria-hidden="true" />;
 }

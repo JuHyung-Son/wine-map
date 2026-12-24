@@ -1,8 +1,16 @@
-.weather-fx {
+.weather-haze {
   position: absolute;
   inset: 0;
   z-index: 1;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
 }
+/* Mist: one tile further to the left than the screen, so the drift can loop. */
+.weather-haze > div {
+  position: absolute;
+  inset: 0 0 0 -900px;
+  background: radial-gradient(circle at 50% 35%, var(--puff), transparent 450px) 0 0 / 900px 100% repeat-x;
+  animation: weather-mist 60s linear infinite;
+}
+@keyframes weather-mist { to { transform: translateX(900px); } }
+@media (prefers-reduced-motion: reduce) { .weather-haze > div { animation: none; } }

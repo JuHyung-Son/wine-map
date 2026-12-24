@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createWindParticles, eachTrail, fetchWind, flowSpeed, gridCovers, groundView, groundWind, sampleScreen, screenToLngLat,
-  screenWind, stepWind, trailAlpha, utcDate, viewBounds, windAt, windGrid, windInstant, type Camera, type GroundView, type WindGrid, type WindHours,
+  screenWind, stepWind, TRAIL, trailShape, utcDate, viewBounds, windAt, windGrid, windInstant, type Camera, type GroundView, type WindGrid, type WindHours,
 } from "./windField";
 
 const box = (west: number, south: number, east: number, north: number) => ({ west, south, east, north });
@@ -195,9 +195,47 @@ describe("particles", () => {
       expect(x).toBeLessThan(size.width + 10);
       expect(y).toBeGreaterThanOrEqual(0);
     }
-    expect(trailAlpha(particles, 0)).toBeGreaterThan(0.8);
-    expect(trailAlpha(particles, 7)).toBeGreaterThanOrEqual(0);
-    expect(trailAlpha(particles, 7)).toBeLessThan(0.13);
+    const shapes = Array.from({ length: TRAIL }, (_, piece) => trailShape(particles, piece));
+    expect(shapes[0].alpha).toBeGreaterThan(0.9);
+    expect(shapes[TRAIL - 1].alpha).toBeGreaterThanOrEqual(0);
+    expect(shapes[TRAIL - 1].alpha).toBeLessThan(0.1);
+    // A slim tip, widest just behind it, then a taper to nothing.
+    const widths = shapes.map(({ width }) => width), widest = widths.indexOf(Math.max(...widths));
+    expect(widest).toBeGreaterThan(0);
+    expect(widest).toBeLessThan(TRAIL / 4);
+    for (let i = widest + 1; i < TRAIL; i++) expect(widths[i]).toBeLessThan(widths[i - 1]);
+    expect(widths[TRAIL - 1]).toBeLessThan(0.05);
+  });
+
+  it("curves long ribbons to both sides of the wind without turning it", () => {
+    const wind = field(Array(4).fill([26, 270])), particles = createWindParticles(1);
+    particles.life[0] = 10_000;
+    particles.path.fill(0);
+    for (let i = 0; i < particles.path.length; i += 2) { particles.path[i] = 100; particles.path[i + 1] = 300; }
+    const angles: number[] = [];
+    for (let i = 0; i < 310; i++) { // one full swing
+      const [x, y] = particles.path;
+      stepWind(particles, wind, size, 1 / 60);
+      angles.push(Math.atan2(particles.path[1] - y, particles.path[0] - x) * 180 / Math.PI);
+    }
+    expect(Math.max(...angles)).toBeGreaterThan(8);
+    expect(Math.min(...angles)).toBeLessThan(-8);
+    expect(Math.max(...angles.map(Math.abs))).toBeLessThan(12);
+    expect(Math.abs(angles.reduce((sum, a) => sum + a, 0) / angles.length)).toBeLessThan(2);
+    const { path } = particles;
+    expect(path[0] - path[TRAIL * 2]).toBeGreaterThan(120); // long
+  });
+
+  it("keeps the same density when only a corner of the screen has wind", () => {
+    const wind = groundWind(grid, everywhere(20, 270), DAY), view = groundView(camera(), 800, 600);
+    const flowing = (skip?: (lng: number, lat: number) => boolean) => {
+      const particles = createWindParticles(300), shown = screenWind(view, wind, skip);
+      for (let i = 0; i < 300; i++) stepWind(particles, shown, size, 1 / 60);
+      return heads(particles).length;
+    };
+    const all = flowing(), corner = flowing((lng, lat) => lng < 4.55 || lat < 46.52);
+    expect(corner).toBeGreaterThan(0);
+    expect(corner).toBeLessThan(all / 4);
   });
 
   it("never enters unknown air", () => {
