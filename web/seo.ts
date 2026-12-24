@@ -137,16 +137,16 @@ export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, cop
   return { "@context": "https://schema.org", "@graph": graph };
 }
 /** Monthly and annual price in USD; every plan has a $0 setup fee. */
-const BUSINESS_PLANS = [["Winery Standard", 39], ["Winery Pro", 79], ["Importer Portfolio", 99]] as const;
+const BUSINESS_PLANS = [["Winery Standard", 39], ["Winery Pro", 79]] as const;
 const OG_BUSINESS = `${origin}/og-business.png`;
-/** SoftwareApplication with the three subscription offers, plus the visible FAQ when the page has one. */
+/** SoftwareApplication with the two subscription offers, plus the visible FAQ when the page has one. */
 export function businessStructuredData(lang: BusinessLang) {
   const copy = BUSINESS_COPY[lang], url = origin + businessHref(lang);
   const price = (value: number, unitCode: "MON" | "ANN") => ({ "@type": "UnitPriceSpecification", price: value, priceCurrency: "USD", unitCode, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode } });
   const graph: Record<string, unknown>[] = [{
     "@type": "SoftwareApplication",
     "@id": `${url}#app`,
-    name: "WineGIS for Wineries and Importers",
+    name: "WineGIS for Wineries",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url,

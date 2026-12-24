@@ -8,35 +8,18 @@ import { LANGUAGES } from "../locale";
 export const BUSINESS_COPY = copies;
 export type BusinessCopy = (typeof copies)[BusinessLang];
 
-export const previewPaths = ["/w/demo", "/p/demo"];
+export const previewPath = "/w/demo";
 
 function LivePreview({copy}: {copy: BusinessCopy}) {
-  const [active, setActive] = useState(0);
-  const path = previewPaths[active];
-  // Only the winery demo is translated.
-  const lang = path === "/w/demo" && copy.lang !== "en" ? copy.lang : "";
-  const [caption, note, , title] = copy.previews[active];
+  const lang = copy.lang === "en" ? "" : copy.lang;
+  const [caption, note, title] = copy.preview;
   return <section id="live-map">
     <figure>
       <div className="business-frame">
         <h2>{copy.mapLabel}</h2>
-        <div role="tablist" aria-label={copy.tabsLabel}>
-          {copy.previews.map(([, , name], index) => <button key={name} role="tab" id={`service-${index}`}
-            aria-selected={index === active} aria-controls="service-preview" tabIndex={index === active ? 0 : -1}
-            onClick={() => setActive(index)}
-            onKeyDown={event => {
-              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-              event.preventDefault();
-              const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - index;
-              document.getElementById(`service-${next}`)?.focus();
-              setActive(next);
-            }}>{name}</button>)}
-        </div>
-        <a href={path + (lang && `?lang=${lang}`)} target="_blank" rel="noopener">{copy.openPreview}</a>
+        <a href={previewPath + (lang && `?lang=${lang}`)} target="_blank" rel="noopener">{copy.openPreview}</a>
       </div>
-      <div role="tabpanel" id="service-preview" aria-labelledby={`service-${active}`}>
-        <iframe key={path} src={path + "?embed=1" + (lang && `&lang=${lang}`)} loading="lazy" title={title} allowFullScreen />
-      </div>
+      <iframe src={previewPath + "?embed=1" + (lang && `&lang=${lang}`)} loading="lazy" title={title} allowFullScreen />
       <figcaption><span>{caption}</span><span>{note}</span></figcaption>
     </figure>
   </section>;
@@ -160,17 +143,14 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
       <section>
         <h2>{copy.placesHeading}</h2>
         <p>{copy.placesSubhead}</p>
-        <div className="business-columns">
+        <div className="business-columns business-places">
           {copy.places.map(([title, body], index) => {
-            const device = ["website", "tablet", "phone"][index];
+            const device = ["website", "tablet"][index];
             return <div key={title}>
               <div className="business-device">
                 <div className={device}>
                   <img src={`/images/business/${device}.webp`} alt="" loading="lazy" />
                 </div>
-                {device === "phone" && <a href="/p/demo">
-                  <img src="/images/business/portfolio.svg" width="88" height="88" alt={copy.portfolioAlt} loading="lazy" />
-                </a>}
               </div>
               <h3>{title}</h3><p>{body}</p>
             </div>;

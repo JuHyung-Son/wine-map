@@ -3,7 +3,7 @@ import type { BusinessCopy } from "./Business";
 import { support, type BusinessLang } from "./businessInquiry";
 import { loadCheckout, openOnboarding, type Cycle, type OpenCheckout, type Plan } from "./paddleCheckout";
 
-const planIds: Plan[] = ["standard", "pro", "importer"];
+const planIds: Plan[] = ["standard", "pro"];
 const cycles: Cycle[] = ["monthly", "yearly"];
 
 const reveal = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center" });
@@ -36,7 +36,7 @@ export function PlansView({copy, cycle, onCycle, openCheckout, completed}: Plans
       </button>)}
     </div>
     <div className="business-plans">
-      {copy.plans.slice(1).map((plan, index) => <article key={plan} style={{gridRow: `span ${copy.rows.length + 4}`}}>
+      {copy.plans.slice(1, 3).map((plan, index) => <article key={plan} style={{gridRow: `span ${copy.rows.length + 4}`}}>
         <h3>{plan}</h3>
         <dl className="business-prices">
           {chosenFirst.map(key => {

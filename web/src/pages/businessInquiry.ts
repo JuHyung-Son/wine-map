@@ -11,7 +11,7 @@ type Field = {
 
 /** Plan names with their monthly price, then the "not sure" choice. */
 const plans = (price: (dollars: number) => string, unsure: string) =>
-  [...[["Winery Standard", 39], ["Winery Pro", 79], ["Importer Portfolio", 99]].map(([name, dollars]) => `${name} (${price(dollars as number)})`), unsure];
+  [...[["Winery Standard", 39], ["Winery Pro", 79]].map(([name, dollars]) => `${name} (${price(dollars as number)})`), unsure];
 
 const allFields: Field[] = [
   { name: "name", type: "text", required: true,
@@ -19,7 +19,7 @@ const allFields: Field[] = [
   { name: "email", type: "email", required: true,
     label: { fr: "E-mail professionnel", it: "E-mail di lavoro", es: "Correo electrónico de trabajo", en: "Work email", ja: "業務用メールアドレス", ko: "업무용 이메일" } },
   { name: "company", type: "text", required: true,
-    label: { fr: "Nom du domaine ou de l’importateur", it: "Nome della cantina o dell’importatore", es: "Nombre de la bodega o del importador", en: "Winery or importer name", ja: "ワイナリーまたは輸入元の名称", ko: "와이너리 또는 수입사 이름" } },
+    label: { fr: "Nom du domaine", it: "Nome della cantina", es: "Nombre de la bodega", en: "Winery name", ja: "ワイナリー名", ko: "와이너리 이름" } },
   { name: "website", type: "url",
     label: { fr: "Adresse du site web", it: "Indirizzo del sito web", es: "Dirección del sitio web", en: "Website URL", ja: "ウェブサイトのURL", ko: "웹사이트 URL" } },
   { name: "plan", type: "select",
@@ -31,7 +31,7 @@ const allFields: Field[] = [
   { name: "region", type: "text", required: true,
     label: { fr: "Région viticole et pays", it: "Zona vinicola e Paese", es: "Región vinícola y país", en: "Wine region and country", ja: "ワイン産地と国", ko: "와인 산지와 국가" } },
   { name: "count", type: "select",
-    label: { fr: "Nombre approximatif de vignobles ou de producteurs", it: "Numero approssimativo di vigneti o produttori", es: "Número aproximado de viñedos o productores", en: "Approximate number of vineyards or producers", ja: "畑または生産者のおおよその数", ko: "대략적인 포도밭 또는 생산자 수" },
+    label: { fr: "Nombre approximatif de vignobles", it: "Numero approssimativo di vigneti", es: "Número aproximado de viñedos", en: "Approximate number of vineyards", ja: "畑のおおよその数", ko: "대략적인 포도밭 수" },
     options: {
       fr: ["1 à 5", "6 à 20", "21 à 50", "Plus de 50"], it: ["Da 1 a 5", "Da 6 a 20", "Da 21 a 50", "Più di 50"], es: ["De 1 a 5", "De 6 a 20", "De 21 a 50", "Más de 50"],
       en: ["1 to 5", "6 to 20", "21 to 50", "50+"], ja: ["1～5", "6～20", "21～50", "50以上"], ko: ["1~5곳", "6~20곳", "21~50곳", "50곳 이상"],

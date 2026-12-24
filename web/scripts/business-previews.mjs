@@ -25,11 +25,11 @@ try {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await page.goto(base + "/business");
-    const iframe = page.locator("#service-preview iframe");
+    const iframe = page.locator(".business iframe");
     await iframe.scrollIntoViewIfNeeded();
     assert.equal(await iframe.getAttribute("src"), "/w/demo?embed=1");
     assert.doesNotMatch(await page.locator("body").innerText(), /singlefile/i);
-    const estate = page.frameLocator("#service-preview iframe");
+    const estate = page.frameLocator(".business iframe");
     await estate.locator(".mode:enabled").waitFor();
     assert.equal(await estate.locator(".pin").count(), 4);
     const credits = estate.locator(".maplibregl-ctrl-attrib");
@@ -56,9 +56,8 @@ try {
     await estate.locator(".handle").click();
     assert.equal(await estate.locator("article").count(), 0);
 
-    await page.getByRole("tab", {name:"Importer Portfolio"}).click();
-    await page.locator('iframe[src="/p/demo?embed=1"]').waitFor();
-    assert.equal(await page.locator(".business-frame a").getAttribute("href"), "/p/demo");
+    assert.equal(await page.locator(".business-frame a").getAttribute("href"), "/w/demo");
+    assert.equal(await page.locator('.business [href^="/p/"], .business [src^="/p/"]').count(), 0);
     const frame = await (await iframe.elementHandle()).contentFrame();
     assert.ok(frame);
     await frame.goto(base + "/p/demo?embed=1&debug");
