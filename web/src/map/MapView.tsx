@@ -50,6 +50,7 @@ import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
 import { skipIdleSources } from "./idleSources";
+import { pairOverlappingTerrainTiles } from "./terrainTiles";
 import { bindViewportSources, fetchAVA, showDeferredLayers, type LoadedSources } from "./viewportSources";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
@@ -381,6 +382,7 @@ export function MapView(props: Props) {
     trackMapPerf(map, props.config.id);
     viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
     skipIdleSources(map);
+    pairOverlappingTerrainTiles(map);
     map.on("moveend", event => {
       const { config, filming, onManualRegion } = state.current;
       if (!event.originalEvent || filming || !onManualRegion) return;
