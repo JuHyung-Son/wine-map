@@ -3,7 +3,7 @@
 .onboarding section { border: 0; padding-block: clamp(32px, 5vw, 72px); }
 .onboarding h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.03em; }
 .onboarding h1:focus { outline: 0; }
-.onboarding .business-language { min-height: 44px; margin-left: auto; padding-inline: 16px; border-radius: 22px; color: var(--wine); }
+.onboarding .business-languages button { min-height: 44px; }
 .onboarding .btn { min-height: 48px; }
 .onboarding [aria-disabled="true"] { opacity: .6; cursor: default; }
 .onboarding-message { max-width: 720px; }
@@ -34,7 +34,6 @@
 .onboarding-links h2 { font-size: 30px; margin-bottom: 20px; }
 
 @media (max-width: 640px) {
-  .onboarding header { flex-wrap: nowrap; padding-block: 8px; }
   .onboarding-copy { grid-template-columns: minmax(0, 1fr); }
   .onboarding-copy .btn { justify-self: start; }
 }

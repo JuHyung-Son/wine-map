@@ -1,4 +1,5 @@
 import { placeSlug } from "../deeplink";
+import type { Locale } from "../locale";
 import type { RegionId } from "../regions";
 import type { Details, FieldErrors } from "./api";
 
@@ -30,9 +31,9 @@ export function findErrors(draft: Draft): FieldErrors {
 }
 
 export const liveURL = (slug: string) => `${SITE}/w/${slug}`;
-export const previewPath = (slug: string, lang: "en" | "ko") => `/w/${slug}?preview=1${lang === "ko" ? "&lang=ko" : ""}`;
-export const editPath = (token: string, lang: "en" | "ko") =>
-  "/business/onboarding?" + new URLSearchParams({ token, ...(lang === "ko" && { lang }) });
+export const previewPath = (slug: string, lang: Locale) => `/w/${slug}?preview=1${lang === "en" ? "" : `&lang=${lang}`}`;
+export const editPath = (token: string, lang: Locale) =>
+  "/business/onboarding?" + new URLSearchParams({ token, ...(lang !== "en" && { lang }) });
 
 // The same entities as Go's html.EscapeString, so the page and the welcome email show one snippet.
 const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&#34;", "'": "&#39;" };

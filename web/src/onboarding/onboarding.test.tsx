@@ -6,6 +6,8 @@ import { setLocale } from "../locale";
 import { readSite, showsBadge } from "../tenant/site";
 import { readAnswer, type Saved } from "./api";
 import { embedSnippet, findErrors, parseDomains, slugOf, type Draft } from "./details";
+import { onboardingCopy } from "../locales/onboarding";
+import { LANGUAGES, type Locale } from "../locale";
 import { PageView, type Page } from "./Onboarding";
 
 afterEach(() => setLocale("ko"));
@@ -66,20 +68,20 @@ describe("the setup page", () => {
   const done = (emailed: boolean, embeds: boolean): Page =>
     ({ at: "done", links: { slug: "domaine-valmont", manage_token: "secret-key", emailed }, name: "Domaine Valmont", email: "cellar@valmont.example", embeds });
 
-  it.each(["en", "ko"] as const)("shows the three links and says when one must be saved in %s", async lang => {
+  it.each(Object.keys(LANGUAGES) as Locale[])("shows the three links and says when one must be saved in %s", async lang => {
     await setLocale(lang, false);
     const html = render(done(true, true));
     expect(html).toContain("https://winegis.com/w/domaine-valmont</textarea>");
     expect(html).toContain("&lt;iframe src=&quot;https://winegis.com/w/domaine-valmont?embed=1&quot;");
-    expect(html).toContain(`https://winegis.com/business/onboarding?token=secret-key${lang === "ko" ? "&amp;lang=ko" : ""}</textarea>`);
-    expect(html).toContain(`href="/w/domaine-valmont?preview=1${lang === "ko" ? "&amp;lang=ko" : ""}"`);
+    expect(html).toContain(`https://winegis.com/business/onboarding?token=secret-key${lang === "en" ? "" : `&amp;lang=${lang}`}</textarea>`);
+    expect(html).toContain(`href="/w/domaine-valmont?preview=1${lang === "en" ? "" : `&amp;lang=${lang}`}"`);
     expect(html).toContain("cellar@valmont.example");
-    expect(html).toContain(lang === "ko" ? "48시간 안에" : "within 48 hours");
+    expect(html).toContain(onboardingCopy[lang].done.body);
     expect(html).not.toContain("onboarding-notice");
 
     const unsent = render(done(false, false));
-    expect(unsent).toContain(lang === "ko" ? "비공개 수정 링크를 지금 저장해 주세요" : "Save the private edit link now");
-    expect(unsent).toContain(`<a href="/business/onboarding?token=secret-key${lang === "ko" ? "&amp;lang=ko" : ""}">`);
+    expect(unsent).toContain(onboardingCopy[lang].done.notEmailed);
+    expect(unsent).toContain(`<a href="/business/onboarding?token=secret-key${lang === "en" ? "" : `&amp;lang=${lang}`}">`);
   });
 
   it("keeps the address read-only and explains custom maps when editing", async () => {

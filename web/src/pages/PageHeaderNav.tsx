@@ -5,7 +5,7 @@ import { businessHref } from "../brand";
 const LINKS: { id: InfoPage | "map" | "business"; label: string }[] = [
   { id: "map", label: "지도" },
   { id: "guide", label: "가이드" },
-  { id: "business", label: "For business" },
+  { id: "business", label: "비즈니스" },
   { id: "about", label: "소개" },
   { id: "releases", label: "업데이트 내역" },
   { id: "contact", label: "문의" },
@@ -18,7 +18,7 @@ export function PageHeaderNav({ current, mapHref }: { current?: InfoPage; mapHre
     <nav aria-label={translate("페이지")}>
       {LINKS.map(({ id, label }) => {
         if (id === "map") return <a key={id} href={mapHref ?? `/?lang=${lang}`}>{translate(label)}</a>;
-        if (id === "business") return <a key={id} href={businessHref(lang)} lang="en">{label}</a>;
+        if (id === "business") return <a key={id} href={businessHref(lang)}>{translate(label)}</a>;
         return <a key={id} href={infoPath(lang, id)} aria-current={id === current ? "page" : undefined}>{translate(label)}</a>;
       })}
     </nav>

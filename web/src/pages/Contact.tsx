@@ -47,7 +47,7 @@ export function Contact() {
         <p className="notice ok" role="status">{translate(" 보내 주셔서 고맙습니다. 확인한 뒤 ")}{text(reply ? "적어 주신 이메일로 답장드리겠습니다." : "반영하겠습니다.")}
         </p>
         <p className="cta">
-          <a className="btn primary" href="/">{translate(" 지도로 돌아가기 ")}</a>
+          <a className="btn primary" href={`/?lang=${locale}`}>{translate(" 지도로 돌아가기 ")}</a>
         </p>
       </>
     );

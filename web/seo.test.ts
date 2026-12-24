@@ -72,6 +72,7 @@ describe('multilingual static region guides',()=>{
 import {INFO_PATHS, LISTED_REGION_GUIDES, findInfoPage, infoPath} from './src/pages/regionGuides';
 import {SITEMAP_PATHS} from './seo';
 import {getLocale} from './src/locale';
+import {businessLang} from './src/brand';
 describe('crawlable guide and about pages (#1, #2, #12)',()=>{
  const shell='<html lang="ko"><head><link rel="stylesheet" href="/assets/site.css" /><!--seo:start--><!--seo:end--></head><body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>';
  const titles={
@@ -253,7 +254,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
  it('lists the sitemap as one URL per language for every guide without a hold',()=>{
   const listed=ALL_GUIDES.filter(g=>!g.hold);
   expect(SITEMAP_GUIDE_PATHS).toHaveLength(listed.length*GUIDE_LANGUAGES.length);
-  expect(SITEMAP_PATHS).toHaveLength(3+INFO_PATHS.length+listed.length*GUIDE_LANGUAGES.length);
+  expect(SITEMAP_PATHS).toHaveLength(1+GUIDE_LANGUAGES.length+INFO_PATHS.length+listed.length*GUIDE_LANGUAGES.length);
   for(const g of ALL_GUIDES.filter(g=>g.hold)) for(const l of GUIDE_LANGUAGES) expect(SITEMAP_PATHS).not.toContain(guidePath(l,g.slug));
   const xml=sitemapXML();
   for(const lang of GUIDE_LANGUAGES) expect(xml).toContain(`<loc>https://winegis.com/${lang}/regions/galicia</loc>`);
@@ -269,7 +270,7 @@ describe('every map region has a guide, and thin ones are held back (#12)',()=>{
    expect(fromSitemap,path).toEqual(fromPage);
    expect(fromPage.length,path).toBeGreaterThan(0);
    // hreflang is reciprocal: every alternate lists the same set, and the page itself is among them.
-   expect(fromPage).toContain(`${findGuide(path)?.lang??findInfoPage(path)?.lang??(path.startsWith('/ko/')?'ko':'en')} https://winegis.com${path}`);
+   expect(fromPage).toContain(`${findGuide(path)?.lang??findInfoPage(path)?.lang??businessLang(path)??'en'} https://winegis.com${path}`);
    for(const [,href] of alternatePaths(path)) expect(alternatePaths(href).map(([l,p])=>`${l} ${p}`)).toEqual(alternatePaths(path).map(([l,p])=>`${l} ${p}`));
   }
  });

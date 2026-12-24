@@ -286,6 +286,33 @@ func TestKoreanWelcome(t *testing.T) {
 	}
 }
 
+func TestWelcomeLanguages(t *testing.T) {
+	for lang, want := range map[string]string{
+		"fr": "Votre carte WineGIS est en ligne", "it": "La tua mappa WineGIS è online",
+		"es": "Su mapa de WineGIS ya está publicado", "ja": "WineGISの地図を公開しました", "de": "Your WineGIS map is live",
+	} {
+		s := newSite(t)
+		token := s.setUp(obj{"lang": lang})
+		m := s.mails("onboarding_welcome")[0]
+		if !strings.HasPrefix(m["subject"].(string), want) || !strings.HasSuffix(m["subject"].(string), "Domaine Valmont") {
+			t.Errorf("%s: subject %q", lang, m["subject"])
+		}
+		edit := "https://winegis.com/business/onboarding?token=" + token
+		if lang != "de" {
+			edit += "&lang=" + lang
+		}
+		body := m["message"].(string)
+		for _, part := range []string{"https://winegis.com/w/domaine-valmont\n", edit + "\n", `title="Domaine Valmont"`, "48", "support@winegis.com"} {
+			if !strings.Contains(body, part) {
+				t.Errorf("%s: lacks %q", lang, part)
+			}
+		}
+		if strings.Contains(body, "%!") {
+			t.Errorf("%s: bad format %q", lang, body)
+		}
+	}
+}
+
 func TestOnePagePerPaymentAndSubscription(t *testing.T) {
 	s := newSite(t)
 	token := s.setUp(nil)

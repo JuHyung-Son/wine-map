@@ -32,7 +32,7 @@ const listed = new Set(urls);
 for (const english of ["/business", "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases"]) {
   if (!listed.has(origin + english)) fail("/sitemap.xml", `missing English default ${english}`);
 }
-for (const retired of ["/en/guide", "/en/about", "/en/privacy", "/en/terms", "/en/refund", "/en/contact", "/en/releases"]) {
+for (const retired of ["/en/business", "/en/guide", "/en/about", "/en/privacy", "/en/terms", "/en/refund", "/en/contact", "/en/releases"]) {
   if (listed.has(origin + retired)) fail("/sitemap.xml", `lists retired ${retired}; English lives at ${retired.slice(3)}`);
   if (remote) {
     const { status } = await load(retired);
@@ -64,12 +64,7 @@ for (const url of urls) {
   const englishDefault = ["/business", "/guide", "/about", "/privacy", "/terms", "/refund", "/contact", "/releases"].includes(path);
   if (englishDefault ? lang !== "en" : !path.startsWith(`/${lang}/`)) fail(path, `html lang ${lang}`);
   const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  if (path === "/business" || path === "/ko/business") {
-    for (const [l, href] of [["en", "/business"], ["ko", "/ko/business"], ["x-default", "/business"]]) if (alternates[l] !== origin + href) fail(path, `hreflang ${l}`);
-    if (alternates.ja) fail(path, "unexpected Japanese business page");
-    continue;
-  }
-  for (const l of ["ko", "en", "ja", "x-default"]) if (!alternates[l]) fail(path, `missing hreflang ${l}`);
+  for (const l of ["fr", "it", "es", "en", "ja", "ko", "x-default"]) if (!alternates[l]) fail(path, `missing hreflang ${l}`);
   if (alternates[lang] !== url) fail(path, "hreflang does not include itself");
   for (const [l, href] of Object.entries(alternates)) if (!listed.has(href)) fail(path, `hreflang ${l} → ${href} not in sitemap`);
 }

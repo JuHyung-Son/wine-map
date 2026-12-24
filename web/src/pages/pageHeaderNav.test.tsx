@@ -20,35 +20,35 @@ const expected = {
   ko: {
     nav: "페이지", about: "/ko/about", privacy: "/ko/privacy", guide: "/ko/regions/burgundy", guideMap: "/?lang=ko&region=burgundy",
     links: [
-      ["지도", "/?lang=ko"], ["가이드", "/ko/guide"], ["For business", "/ko/business"],
+      ["지도", "/?lang=ko"], ["가이드", "/ko/guide"], ["비즈니스", "/ko/business"],
       ["소개", "/ko/about"], ["업데이트 내역", "/ko/releases"], ["문의", "/ko/contact"],
     ],
   },
   fr: {
     nav: "Pages", about: "/fr/about", privacy: "/fr/privacy", guide: "/fr/regions/burgundy", guideMap: "/?lang=fr&region=burgundy",
     links: [
-      ["Carte", "/?lang=fr"], ["Guide", "/fr/guide"], ["For business", "/business"],
+      ["Carte", "/?lang=fr"], ["Guide", "/fr/guide"], ["Professionnels", "/fr/business"],
       ["À propos", "/fr/about"], ["Nouveautés", "/fr/releases"], ["Contact", "/fr/contact"],
     ],
   },
   it: {
     nav: "Pagine", about: "/it/about", privacy: "/it/privacy", guide: "/it/regions/burgundy", guideMap: "/?lang=it&region=burgundy",
     links: [
-      ["Mappa", "/?lang=it"], ["Guida", "/it/guide"], ["For business", "/business"],
+      ["Mappa", "/?lang=it"], ["Guida", "/it/guide"], ["Per le aziende", "/it/business"],
       ["Informazioni", "/it/about"], ["Novità", "/it/releases"], ["Contatti", "/it/contact"],
     ],
   },
   es: {
     nav: "Páginas", about: "/es/about", privacy: "/es/privacy", guide: "/es/regions/burgundy", guideMap: "/?lang=es&region=burgundy",
     links: [
-      ["Mapa", "/?lang=es"], ["Guía", "/es/guide"], ["For business", "/business"],
+      ["Mapa", "/?lang=es"], ["Guía", "/es/guide"], ["Para empresas", "/es/business"],
       ["Acerca de", "/es/about"], ["Novedades", "/es/releases"], ["Contacto", "/es/contact"],
     ],
   },
   ja: {
     nav: "ページ", about: "/ja/about", privacy: "/ja/privacy", guide: "/ja/regions/burgundy", guideMap: "/?lang=ja&region=burgundy",
     links: [
-      ["地図", "/?lang=ja"], ["ガイド", "/ja/guide"], ["For business", "/business"],
+      ["地図", "/?lang=ja"], ["ガイド", "/ja/guide"], ["法人向け", "/ja/business"],
       ["このアプリについて", "/ja/about"], ["リリースノート", "/ja/releases"], ["連絡先", "/ja/contact"],
     ],
   },

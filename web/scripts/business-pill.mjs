@@ -9,7 +9,7 @@ const shots = process.argv[3] ?? ".tmp/shots/business-pill";
 const LABELS = {
   en: ["For Wineries & Importers", "For Wineries", "/business"],
   ko: ["와이너리 · 수입사", "와이너리 · 수입사", "/ko/business"],
-  ja: ["ワイナリー・輸入元", "ワイナリー・輸入元", "/business"],
+  ja: ["ワイナリー・輸入元", "ワイナリー・輸入元", "/ja/business"],
 };
 // Long region names push the mobile region button to its widest.
 const REGIONS = ["", "margaret-river", "chianti-classico"];

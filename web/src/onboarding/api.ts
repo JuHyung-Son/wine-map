@@ -1,3 +1,4 @@
+import type { Locale } from "../locale";
 import type { Plan } from "../pages/paddleCheckout";
 import type { RegionId } from "../regions";
 
@@ -52,5 +53,5 @@ export type Key = { txn: string } | { token: string };
 export type Found = Exclude<Answer, { at: "invalid" | "created" }>;
 
 export const lookUp = (key: Key, signal: AbortSignal) => ask("/api/onboarding?" + new URLSearchParams(key), { signal }) as Promise<Found>;
-export const create = (body: Details & { txn: string; slug: string; lang: "en" | "ko" }) => send("POST", body);
+export const create = (body: Details & { txn: string; slug: string; lang: Locale }) => send("POST", body);
 export const update = (body: Details & { token: string }) => send("PUT", body);

@@ -4,6 +4,7 @@ import { readScene, type Scene } from "./scenes";
 import { getLocale, setLocale, initializeLocale, translate } from "./locale";
 import { App } from "./App";
 import { readDeepLink } from "./deeplink";
+import { businessLang } from "./brand";
 import { PAGES } from "./pages/routes";
 import { findInfoPage } from "./pages/regionGuides";
 import { initAnalytics, track, pinCountBucket } from "./analytics";
@@ -48,9 +49,10 @@ function SharedApp() {
 }
 
 async function start() {
-  if (path === "/business" || path === "/ko/business") {
+  const business = businessLang(path);
+  if (business) {
     const { Business } = await import("./pages/Business");
-    hydrateRoot(document.getElementById("root")!, <Business lang={path === "/business" ? "en" : "ko"} />);
+    hydrateRoot(document.getElementById("root")!, <Business lang={business} />);
     return;
   }
   // /{lang}/regions/{slug}?focus=… serves the map (server), so the path language is explicit there.
