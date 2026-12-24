@@ -2,7 +2,7 @@
   "fr": {
     "eyebrow": "Every wine has a place.",
     "headline": "Montrez en 3D le terroir de vos vins",
-    "subhead": "Présentez votre domaine ou votre portefeuille d’importation sur une carte, sur votre site web comme sur l’iPad de votre salle de dégustation. Les offres pour domaines commencent à 39 $ par mois et comprennent une fiche “Verified by winery” sur WineGIS.",
+    "subhead": "Présentez votre domaine sur une carte, sur votre site web comme sur l’iPad de votre salle de dégustation. Les offres pour domaines commencent à 39 $ par mois et comprennent une fiche “Verified by winery” sur WineGIS.",
     "primary": "Demander un aperçu gratuit",
     "secondary": "Essayer la carte",
     "proof": [
@@ -34,10 +34,6 @@
       [
         "L’iPad de la salle de dégustation",
         "Ouvrez /w/votre-domaine en plein écran au comptoir. Servez un vin et montrez aussitôt le coteau dont il provient."
-      ],
-      [
-        "Salons et équipes commerciales",
-        "Partagez /p/votre-societe sur tablette ou par QR code. Filtrez jusqu’à 50 producteurs par région, cépage ou style sur un relief 3D prêt à l’emploi."
       ]
     ],
     "terrainHeading": "Une carte pensée pour les terroirs viticoles",
@@ -63,7 +59,7 @@
       ],
       [
         "2. Vérifiez l’aperçu privé",
-        "Contrôlez chaque parcelle, producteur et lien sur /w/ ou /p/."
+        "Contrôlez chaque parcelle, vin et lien sur /w/."
       ],
       [
         "3. Intégrez et actualisez",
@@ -82,50 +78,42 @@
       [
         "Idéal pour",
         "Un domaine situé dans une région couverte par WineGIS",
-        "Un domaine qui souhaite une carte à son image et des parcelles détaillées",
-        "Un importateur ou distributeur représentant jusqu’à 50 producteurs"
+        "Un domaine qui souhaite une carte à son image et des parcelles détaillées"
       ],
       [
         "Adresse dédiée",
         "/w/votre-domaine",
-        "/w/votre-domaine",
-        "/p/votre-portefeuille (réservée à vos contacts)"
+        "/w/votre-domaine"
       ],
       [
-        "Vignobles, vins ou producteurs",
+        "Vignobles et vins",
         "Jusqu’à 5 vignobles et 10 vins",
-        "Vignobles et vins illimités",
-        "Jusqu’à 50 producteurs (+49 $ par mois par tranche de 50 supplémentaires)"
+        "Vignobles et vins illimités"
       ],
       [
         "Intégration iframe au site web",
         "1 intégration liée à votre domaine internet, thème WineGIS par défaut (Powered by WineGIS)",
-        "Plusieurs intégrations aux couleurs de votre site, filigrane supprimable en option",
-        "Intégrations illimitées pour votre site et votre espace professionnel"
+        "Plusieurs intégrations aux couleurs de votre site, filigrane supprimable en option"
       ],
       [
         "Plein écran en salle de dégustation et sur tablette",
         "Inclus",
-        "Inclus",
-        "Inclus, avec filtres par région, cépage et style"
+        "Inclus"
       ],
       [
         "Carte publique WineGIS",
         "Badge Verified by winery et liens officiels",
-        "Badge Verified by winery, parcelles et vins mis en avant",
-        "Pages producteurs publiques et neutres, avec liens vers les importateurs partenaires de chaque région"
+        "Badge Verified by winery, parcelles et vins mis en avant"
       ],
       [
         "Mise à jour des vins et millésimes",
-        "En autonomie par Google Sheets ou CSV",
         "En autonomie par Google Sheets ou CSV",
         "En autonomie par Google Sheets ou CSV"
       ],
       [
         "Options cartographiques",
         "Relief 3D régional prêt à l’emploi, vues Atlas et satellite",
-        "Limites de parcelles sur mesure, bâtiments et arbres 3D haute densité, export PNG haute résolution",
-        "Rapport mensuel des vues et des clics, export PNG haute résolution"
+        "Limites de parcelles sur mesure, bâtiments et arbres 3D haute densité, export PNG haute résolution"
       ]
     ],
     "billing": {
@@ -137,20 +125,17 @@
         "monthly": [
           "Mensuel (résiliable à tout moment)",
           "39 $ / mois",
-          "79 $ / mois",
-          "99 $ / mois"
+          "79 $ / mois"
         ],
         "yearly": [
           "Annuel (2 mois offerts)",
           "390 $ / an",
-          "790 $ / an",
-          "990 $ / an"
+          "790 $ / an"
         ]
       },
       "savings": [
         "78 $ d’économie par an",
-        "158 $ d’économie par an",
-        "198 $ d’économie par an"
+        "158 $ d’économie par an"
       ],
       "subscribe": "S’abonner",
       "completed": {
@@ -172,12 +157,8 @@
         "Oui. Chaque offre pour domaine comprend une adresse dédiée /w/votre-domaine avec un mode plein écran pour les iPad et tablettes du caveau, sans application à installer ni compte à créer."
       ],
       [
-        "Comment fonctionne la carte de portefeuille pour importateurs ?",
-        "Importer Portfolio (99 $ par mois) offre à votre équipe commerciale une carte 3D privée /p/votre-societe pour 50 producteurs au maximum, avec des filtres par région, cépage et style, des QR codes pour vos dégustations professionnelles et des mises à jour autonomes par Google Sheets ou CSV."
-      ],
-      [
         "Y a-t-il des frais de mise en service ou un engagement minimal ?",
-        "Non. Les trois offres sont sans frais de mise en service (0 $). Choisissez une facturation mensuelle résiliable à tout moment ou une facturation annuelle avec deux mois offerts."
+        "Non. Les deux offres sont sans frais de mise en service (0 $). Choisissez une facturation mensuelle résiliable à tout moment ou une facturation annuelle avec deux mois offerts."
       ],
       [
         "La mention Verified by winery est-elle une publicité payante sur WineGIS ?",
@@ -185,12 +166,12 @@
       ]
     ],
     "formHeading": "Demandez un aperçu gratuit de votre terroir",
-    "formLead": "Indiquez-nous où se trouvent vos vignobles ou les producteurs de votre portefeuille. Nous vérifierons les données disponibles et vous répondrons depuis support@winegis.com sous deux jours ouvrés.",
+    "formLead": "Indiquez-nous où se trouvent vos vignobles. Nous vérifierons les données disponibles et vous répondrons depuis support@winegis.com sous deux jours ouvrés.",
     "lang": "fr",
-    "title": "Cartes 3D pour domaines viticoles et importateurs · WineGIS",
-    "description": "Intégrez une carte 3D interactive de vos vignobles à votre site ou à l’iPad de votre salle de dégustation, ou créez la carte privée de votre portefeuille. Dès 39 $ par mois.",
-    "ogTitle": "Cartes 3D pour domaines viticoles et importateurs · WineGIS",
-    "ogDescription": "Cartes 3D interactives pour Shopify, Commerce7 et l’iPad du caveau, et cartes de portefeuille privées pour importateurs. Dès 39 $ par mois, sans frais de mise en service.",
+    "title": "Cartes 3D pour domaines viticoles · WineGIS",
+    "description": "Intégrez une carte 3D interactive de vos vignobles à votre site ou à l’iPad de votre salle de dégustation. Dès 39 $ par mois, sans frais de mise en service.",
+    "ogTitle": "Cartes 3D pour domaines viticoles · WineGIS",
+    "ogDescription": "Cartes 3D interactives pour Shopify, Commerce7 et l’iPad du caveau. Dès 39 $ par mois, sans frais de mise en service.",
     "map": "Carte",
     "nav": [
       "Aperçu",
@@ -199,21 +180,11 @@
     ],
     "proofLine": "",
     "submit": "Demander un aperçu gratuit",
-    "tabsLabel": "Aperçu des services",
     "openPreview": "Ouvrir en plein écran",
-    "previews": [
-      [
-        "Sélectionnez une parcelle pour découvrir ses vins.",
-        "Domaine Valclair · Domaine fictif · Côte de Nuits, Bourgogne. Le domaine et ses vins sont imaginaires.",
-        "Offre domaine",
-        "Domaine Valclair · Domaine fictif"
-      ],
-      [
-        "Filtrez le portefeuille par région, cépage ou style.",
-        "Importer Portfolio · 99 $ par mois. Cet exemple public présente de vrais producteurs et vins, mais aucun accord de distribution réel.",
-        "Portefeuille importateur",
-        "Meridian Wine Imports · Portefeuille fictif"
-      ]
+    "preview": [
+      "Sélectionnez une parcelle pour découvrir ses vins.",
+      "Domaine Valclair · Domaine fictif · Côte de Nuits, Bourgogne. Le domaine et ses vins sont imaginaires.",
+      "Domaine Valclair · Domaine fictif"
     ],
     "mapViews": "Vues de la carte :",
     "mail": {
@@ -257,13 +228,12 @@
       "Vin",
       "Millésime"
     ],
-    "portfolioAlt": "Ouvrir la démonstration du portefeuille importateur",
-    "ogAlt": "Cartes 3D de vignobles et de portefeuilles · Dès 39 $ par mois, sans frais de mise en service"
+    "ogAlt": "Cartes 3D de vignobles · Dès 39 $ par mois, sans frais de mise en service"
   },
   "it": {
     "eyebrow": "Every wine has a place.",
     "headline": "Mostra in 3D la terra da cui nasce il tuo vino",
-    "subhead": "Porta la tua tenuta o il tuo portafoglio d’importazione su una mappa, sul sito web e sull’iPad della sala degustazione. I piani per cantine partono da 39 $ al mese e includono una scheda “Verified by winery” su WineGIS.",
+    "subhead": "Porta la tua tenuta su una mappa, sul sito web e sull’iPad della sala degustazione. I piani per cantine partono da 39 $ al mese e includono una scheda “Verified by winery” su WineGIS.",
     "primary": "Richiedi un’anteprima gratuita",
     "secondary": "Prova la mappa",
     "proof": [
@@ -295,10 +265,6 @@
       [
         "L’iPad della sala degustazione",
         "Apri /w/la-tua-cantina a schermo intero al banco. Versa un vino e mostra subito il pendio da cui proviene."
-      ],
-      [
-        "Degustazioni professionali e agenti",
-        "Condividi /p/la-tua-azienda su tablet o con un codice QR. Filtra fino a 50 produttori per zona, vitigno o stile su un rilievo 3D già pronto."
       ]
     ],
     "terrainHeading": "Una mappa pensata per i territori del vino",
@@ -324,7 +290,7 @@
       ],
       [
         "2. Controlla l’anteprima privata",
-        "Verifica ogni parcella, produttore e link su /w/ o /p/."
+        "Verifica ogni parcella, vino e link su /w/."
       ],
       [
         "3. Incorpora e aggiorna",
@@ -343,50 +309,42 @@
       [
         "Ideale per",
         "Una cantina in una zona coperta da WineGIS",
-        "Una tenuta che vuole una mappa in linea con il proprio sito e parcelle dettagliate",
-        "Un importatore o distributore con un massimo di 50 produttori"
+        "Una tenuta che vuole una mappa in linea con il proprio sito e parcelle dettagliate"
       ],
       [
         "Indirizzo dedicato",
         "/w/la-tua-cantina",
-        "/w/la-tua-cantina",
-        "/p/il-tuo-portafoglio (riservato ai tuoi contatti)"
+        "/w/la-tua-cantina"
       ],
       [
-        "Vigneti, vini o produttori",
+        "Vigneti e vini",
         "Fino a 5 vigneti e 10 vini",
-        "Vigneti e vini illimitati",
-        "Fino a 50 produttori (+49 $ al mese ogni 50 aggiuntivi)"
+        "Vigneti e vini illimitati"
       ],
       [
         "Iframe da incorporare nel sito",
         "1 mappa incorporata, vincolata al tuo dominio, con tema WineGIS predefinito (Powered by WineGIS)",
-        "Più mappe incorporate con lo stile del tuo sito e possibilità di rimuovere la filigrana",
-        "Mappe incorporate illimitate per il tuo sito e il portale professionale"
+        "Più mappe incorporate con lo stile del tuo sito e possibilità di rimuovere la filigrana"
       ],
       [
         "Schermo intero in sala degustazione e su tablet",
         "Incluso",
-        "Incluso",
-        "Incluso, con filtri per zona, vitigno e stile"
+        "Incluso"
       ],
       [
         "Mappa pubblica WineGIS",
         "Badge Verified by winery e link ufficiali",
-        "Badge Verified by winery, parcelle e vini in evidenza",
-        "Pagine pubbliche neutrali dei produttori, con link agli importatori partner di ogni area"
+        "Badge Verified by winery, parcelle e vini in evidenza"
       ],
       [
         "Aggiornamento di vini e annate",
-        "In autonomia con Google Sheets o CSV",
         "In autonomia con Google Sheets o CSV",
         "In autonomia con Google Sheets o CSV"
       ],
       [
         "Extra della mappa",
         "Rilievo 3D della zona già pronto, viste Atlas e satellite",
-        "Confini delle parcelle su misura, edifici e alberi 3D ad alta densità, esportazione PNG ad alta risoluzione",
-        "Report mensile di visualizzazioni e clic, esportazione PNG ad alta risoluzione"
+        "Confini delle parcelle su misura, edifici e alberi 3D ad alta densità, esportazione PNG ad alta risoluzione"
       ]
     ],
     "billing": {
@@ -398,20 +356,17 @@
         "monthly": [
           "Mensile (disdici quando vuoi)",
           "39 $ / mese",
-          "79 $ / mese",
-          "99 $ / mese"
+          "79 $ / mese"
         ],
         "yearly": [
           "Annuale (2 mesi gratis)",
           "390 $ / anno",
-          "790 $ / anno",
-          "990 $ / anno"
+          "790 $ / anno"
         ]
       },
       "savings": [
         "Risparmi 78 $ all’anno",
-        "Risparmi 158 $ all’anno",
-        "Risparmi 198 $ all’anno"
+        "Risparmi 158 $ all’anno"
       ],
       "subscribe": "Abbonati",
       "completed": {
@@ -433,12 +388,8 @@
         "Sì. Ogni piano per cantine include un indirizzo dedicato /w/la-tua-cantina con modalità a schermo intero per iPad e tablet, senza app da installare e senza accesso."
       ],
       [
-        "Come funziona la mappa del portafoglio per importatori?",
-        "Importer Portfolio (99 $ al mese) offre alla tua rete vendita una mappa 3D privata /p/la-tua-azienda con un massimo di 50 produttori, filtri per zona, vitigno e stile, codici QR per le degustazioni professionali e aggiornamenti in autonomia con Google Sheets o CSV."
-      ],
-      [
         "Ci sono costi di attivazione o una durata minima?",
-        "No. Tutti e tre i piani hanno 0 $ di costi di attivazione. Puoi scegliere la fatturazione mensile, con disdetta in qualsiasi momento, o quella annuale con due mesi gratis."
+        "No. Entrambi i piani hanno 0 $ di costi di attivazione. Puoi scegliere la fatturazione mensile, con disdetta in qualsiasi momento, o quella annuale con due mesi gratis."
       ],
       [
         "Verified by winery è pubblicità a pagamento su WineGIS?",
@@ -446,12 +397,12 @@
       ]
     ],
     "formHeading": "Richiedi un’anteprima gratuita del tuo territorio",
-    "formLead": "Raccontaci dove si trovano i tuoi vigneti o i produttori del tuo portafoglio. Verificheremo i dati disponibili e ti risponderemo da support@winegis.com entro due giorni lavorativi.",
+    "formLead": "Raccontaci dove si trovano i tuoi vigneti. Verificheremo i dati disponibili e ti risponderemo da support@winegis.com entro due giorni lavorativi.",
     "lang": "it",
-    "title": "Mappe 3D dei vigneti per cantine e importatori · WineGIS",
-    "description": "Inserisci una mappa 3D interattiva dei vigneti nel sito della cantina o sull’iPad della sala degustazione, o crea la mappa privata del tuo portafoglio. Da 39 $ al mese.",
-    "ogTitle": "Mappe 3D dei vigneti per cantine e importatori · WineGIS",
-    "ogDescription": "Mappe 3D interattive per Shopify, Commerce7 e l’iPad della sala degustazione, e mappe private del portafoglio per importatori. Da 39 $ al mese, senza costi di attivazione.",
+    "title": "Mappe 3D dei vigneti per cantine · WineGIS",
+    "description": "Inserisci una mappa 3D interattiva dei vigneti nel sito della cantina o sull’iPad della sala degustazione. Da 39 $ al mese, senza costi di attivazione.",
+    "ogTitle": "Mappe 3D dei vigneti per cantine · WineGIS",
+    "ogDescription": "Mappe 3D interattive per Shopify, Commerce7 e l’iPad della sala degustazione. Da 39 $ al mese, senza costi di attivazione.",
     "map": "Mappa",
     "nav": [
       "Anteprima",
@@ -460,21 +411,11 @@
     ],
     "proofLine": "",
     "submit": "Richiedi un’anteprima gratuita",
-    "tabsLabel": "Anteprima dei servizi",
     "openPreview": "Apri a schermo intero",
-    "previews": [
-      [
-        "Seleziona una parcella per scoprirne i vini.",
-        "Domaine Valclair · Cantina di esempio · Côte de Nuits, Borgogna. La tenuta e i vini sono immaginari.",
-        "Piano cantina",
-        "Domaine Valclair · Cantina di esempio"
-      ],
-      [
-        "Filtra il portafoglio per zona, vitigno o stile.",
-        "Importer Portfolio · 99 $ al mese. Questo esempio pubblico usa produttori e vini reali, ma non rappresenta accordi di distribuzione effettivi.",
-        "Portafoglio importatore",
-        "Meridian Wine Imports · Portafoglio di esempio"
-      ]
+    "preview": [
+      "Seleziona una parcella per scoprirne i vini.",
+      "Domaine Valclair · Cantina di esempio · Côte de Nuits, Borgogna. La tenuta e i vini sono immaginari.",
+      "Domaine Valclair · Cantina di esempio"
     ],
     "mapViews": "Viste della mappa:",
     "mail": {
@@ -518,13 +459,12 @@
       "Vino",
       "Annata"
     ],
-    "portfolioAlt": "Apri la demo del portafoglio importatore",
-    "ogAlt": "Mappe 3D di vigneti e portafogli · Da 39 $ al mese, senza costi di attivazione"
+    "ogAlt": "Mappe 3D di vigneti · Da 39 $ al mese, senza costi di attivazione"
   },
   "es": {
     "eyebrow": "Every wine has a place.",
     "headline": "Muestre en 3D la tierra que hay detrás de sus vinos",
-    "subhead": "Lleve su bodega o su catálogo de importación a un mapa, en su sitio web y en el iPad de la sala de catas. Los planes para bodegas empiezan en 39 $ al mes e incluyen una ficha “Verified by winery” en WineGIS.",
+    "subhead": "Lleve su bodega a un mapa, en su sitio web y en el iPad de la sala de catas. Los planes para bodegas empiezan en 39 $ al mes e incluyen una ficha “Verified by winery” en WineGIS.",
     "primary": "Solicitar una vista previa gratis",
     "secondary": "Probar el mapa",
     "proof": [
@@ -556,10 +496,6 @@
       [
         "El iPad de la sala de catas",
         "Abra /w/su-bodega a pantalla completa en la barra. Sirva un vino y muestre al momento la ladera de la que procede."
-      ],
-      [
-        "Catas profesionales y comerciales",
-        "Comparta /p/su-empresa en una tableta o con un código QR. Filtre hasta 50 productores por región, variedad o estilo sobre un relieve 3D ya preparado."
       ]
     ],
     "terrainHeading": "Un mapa pensado para el terreno del vino",
@@ -585,7 +521,7 @@
       ],
       [
         "2. Revise la vista previa privada",
-        "Compruebe cada parcela, productor y enlace en /w/ o /p/."
+        "Compruebe cada parcela, vino y enlace en /w/."
       ],
       [
         "3. Inserte y actualice",
@@ -604,50 +540,42 @@
       [
         "Ideal para",
         "Una bodega en una región cubierta por WineGIS",
-        "Una bodega que quiere un diseño propio y parcelas detalladas",
-        "Un importador o distribuidor con hasta 50 productores"
+        "Una bodega que quiere un diseño propio y parcelas detalladas"
       ],
       [
         "Dirección propia",
         "/w/su-bodega",
-        "/w/su-bodega",
-        "/p/su-catalogo (reservada a sus contactos)"
+        "/w/su-bodega"
       ],
       [
-        "Viñedos, vinos o productores",
+        "Viñedos y vinos",
         "Hasta 5 viñedos y 10 vinos",
-        "Viñedos y vinos ilimitados",
-        "Hasta 50 productores (+49 $ al mes por cada 50 adicionales)"
+        "Viñedos y vinos ilimitados"
       ],
       [
         "Inserción del mapa en su sitio (iframe)",
         "1 inserción vinculada a su dominio, con el tema predeterminado de WineGIS (Powered by WineGIS)",
-        "Varias inserciones con el estilo de su sitio y opción de quitar la marca de agua",
-        "Inserciones ilimitadas para su sitio y su portal profesional"
+        "Varias inserciones con el estilo de su sitio y opción de quitar la marca de agua"
       ],
       [
         "Pantalla completa en sala de catas y tableta",
         "Incluida",
-        "Incluida",
-        "Incluida, con filtros por región, variedad y estilo"
+        "Incluida"
       ],
       [
         "Mapa público de WineGIS",
         "Distintivo Verified by winery y enlaces oficiales",
-        "Distintivo Verified by winery, parcelas y vinos destacados",
-        "Páginas públicas y neutrales de productores, con enlaces a los importadores asociados de cada zona"
+        "Distintivo Verified by winery, parcelas y vinos destacados"
       ],
       [
         "Actualización de vinos y añadas",
-        "Por su cuenta con Google Sheets o CSV",
         "Por su cuenta con Google Sheets o CSV",
         "Por su cuenta con Google Sheets o CSV"
       ],
       [
         "Extras del mapa",
         "Relieve 3D de la región ya preparado, vistas Atlas y satélite",
-        "Límites de parcelas a medida, edificios y árboles 3D de alta densidad, exportación PNG de alta resolución",
-        "Informe mensual de visitas y clics, exportación PNG de alta resolución"
+        "Límites de parcelas a medida, edificios y árboles 3D de alta densidad, exportación PNG de alta resolución"
       ]
     ],
     "billing": {
@@ -659,20 +587,17 @@
         "monthly": [
           "Mensual (cancele cuando quiera)",
           "39 $ / mes",
-          "79 $ / mes",
-          "99 $ / mes"
+          "79 $ / mes"
         ],
         "yearly": [
           "Anual (2 meses gratis)",
           "390 $ / año",
-          "790 $ / año",
-          "990 $ / año"
+          "790 $ / año"
         ]
       },
       "savings": [
         "Ahorre 78 $ al año",
-        "Ahorre 158 $ al año",
-        "Ahorre 198 $ al año"
+        "Ahorre 158 $ al año"
       ],
       "subscribe": "Suscribirse",
       "completed": {
@@ -694,12 +619,8 @@
         "Sí. Todos los planes para bodegas incluyen una dirección propia /w/su-bodega con modo de pantalla completa para iPad y tabletas, sin instalar aplicaciones ni iniciar sesión."
       ],
       [
-        "¿Cómo funciona el mapa de catálogo para importadores?",
-        "Importer Portfolio (99 $ al mes) ofrece a su equipo comercial un mapa 3D privado /p/su-empresa con hasta 50 productores, filtros por región, variedad y estilo, códigos QR para catas profesionales y actualizaciones por su cuenta con Google Sheets o CSV."
-      ],
-      [
         "¿Hay cuota de alta o permanencia mínima?",
-        "No. Los tres planes tienen una cuota de alta de 0 $. Puede elegir la facturación mensual, que se cancela cuando quiera, o la anual con dos meses gratis."
+        "No. Ambos planes tienen una cuota de alta de 0 $. Puede elegir la facturación mensual, que se cancela cuando quiera, o la anual con dos meses gratis."
       ],
       [
         "¿Verified by winery es publicidad de pago en WineGIS?",
@@ -707,12 +628,12 @@
       ]
     ],
     "formHeading": "Solicite una vista previa gratis de su tierra",
-    "formLead": "Cuéntenos dónde están sus viñedos o los productores de su catálogo. Comprobaremos los datos disponibles y le responderemos desde support@winegis.com en un plazo de dos días laborables.",
+    "formLead": "Cuéntenos dónde están sus viñedos. Comprobaremos los datos disponibles y le responderemos desde support@winegis.com en un plazo de dos días laborables.",
     "lang": "es",
-    "title": "Mapas 3D de viñedos para bodegas e importadores · WineGIS",
-    "description": "Inserte un mapa 3D interactivo de sus viñedos en su sitio web o en el iPad de la sala de catas, o cree un mapa privado de su catálogo de importación. Desde 39 $ al mes.",
-    "ogTitle": "Mapas 3D de viñedos para bodegas e importadores · WineGIS",
-    "ogDescription": "Mapas 3D interactivos para Shopify, Commerce7 y el iPad de la sala de catas, y mapas privados de catálogo para importadores. Desde 39 $ al mes, sin cuota de alta.",
+    "title": "Mapas 3D de viñedos para bodegas · WineGIS",
+    "description": "Inserte un mapa 3D interactivo de sus viñedos en su sitio web o en el iPad de la sala de catas. Desde 39 $ al mes, sin cuota de alta.",
+    "ogTitle": "Mapas 3D de viñedos para bodegas · WineGIS",
+    "ogDescription": "Mapas 3D interactivos para Shopify, Commerce7 y el iPad de la sala de catas. Desde 39 $ al mes, sin cuota de alta.",
     "map": "Mapa",
     "nav": [
       "Vista previa",
@@ -721,21 +642,11 @@
     ],
     "proofLine": "",
     "submit": "Solicitar una vista previa gratis",
-    "tabsLabel": "Vista previa de los servicios",
     "openPreview": "Abrir a pantalla completa",
-    "previews": [
-      [
-        "Seleccione una parcela para descubrir sus vinos.",
-        "Domaine Valclair · Bodega de ejemplo · Côte de Nuits, Borgoña. La bodega y los vinos son ficticios.",
-        "Plan para bodegas",
-        "Domaine Valclair · Bodega de ejemplo"
-      ],
-      [
-        "Filtre el catálogo por región, variedad o estilo.",
-        "Importer Portfolio · 99 $ al mes. Este ejemplo público usa productores y vinos reales, pero no representa acuerdos de distribución reales.",
-        "Catálogo de importador",
-        "Meridian Wine Imports · Catálogo de ejemplo"
-      ]
+    "preview": [
+      "Seleccione una parcela para descubrir sus vinos.",
+      "Domaine Valclair · Bodega de ejemplo · Côte de Nuits, Borgoña. La bodega y los vinos son ficticios.",
+      "Domaine Valclair · Bodega de ejemplo"
     ],
     "mapViews": "Vistas del mapa:",
     "mail": {
@@ -779,13 +690,12 @@
       "Vino",
       "Añada"
     ],
-    "portfolioAlt": "Abrir la demostración del catálogo de importador",
-    "ogAlt": "Mapas 3D de viñedos y catálogos · Desde 39 $ al mes, sin cuota de alta"
+    "ogAlt": "Mapas 3D de viñedos · Desde 39 $ al mes, sin cuota de alta"
   },
   "en": {
     "eyebrow": "Every wine has a place.",
     "headline": "Show buyers the land behind your wine in 3D",
-    "subhead": "Map your estate or importer portfolio on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
+    "subhead": "Map your estate on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
     "primary": "Request a free preview",
     "secondary": "Try the live map",
     "proof": [
@@ -817,10 +727,6 @@
       [
         "Tasting room iPad",
         "Open /w/your-winery in fullscreen at the bar. Pour a bottle and move straight to the slope where it grew."
-      ],
-      [
-        "Trade tastings and reps",
-        "Share /p/your-company by tablet or QR code. Filter up to 50 producers by region, grape, or style on prebuilt 3D terrain."
       ]
     ],
     "terrainHeading": "Map UX built for wine terrain",
@@ -846,7 +752,7 @@
       ],
       [
         "2. Review private preview",
-        "Check every parcel, producer, and link at /w/ or /p/."
+        "Check every parcel, wine, and link at /w/."
       ],
       [
         "3. Embed and self-update",
@@ -865,50 +771,42 @@
       [
         "Best for",
         "Single winery in a covered WineGIS region",
-        "Estate wanting custom site styling and detailed blocks",
-        "Importer or distributor with up to 50 producers"
+        "Estate wanting custom site styling and detailed blocks"
       ],
       [
         "Dedicated path",
         "/w/your-winery",
-        "/w/your-winery",
-        "/p/your-portfolio (private to your book)"
+        "/w/your-winery"
       ],
       [
-        "Vineyards, wines, or producers",
+        "Vineyards and wines",
         "Up to 5 vineyards, up to 10 wines",
-        "Unlimited vineyards and wines",
-        "Up to 50 producers (+$49 / month per additional 50)"
+        "Unlimited vineyards and wines"
       ],
       [
         "Website iframe embed",
         "1 domain-locked embed, default WineGIS theme (Powered by WineGIS)",
-        "Multiple embeds styled to match your website, option to remove watermark",
-        "Unlimited embeds for your site and trade portal"
+        "Multiple embeds styled to match your website, option to remove watermark"
       ],
       [
         "Tasting room / tablet fullscreen",
         "Included",
-        "Included",
-        "Included with region, grape, and style filters"
+        "Included"
       ],
       [
         "Public WineGIS map",
         "Verified by winery badge and official links",
-        "Verified by winery badge, highlighted blocks and wines",
-        "Neutral public producer pages with regional importer partner links"
+        "Verified by winery badge, highlighted blocks and wines"
       ],
       [
         "Wine & vintage updates",
-        "Google Sheet / CSV self-update",
         "Google Sheet / CSV self-update",
         "Google Sheet / CSV self-update"
       ],
       [
         "Map extras",
         "Prebuilt 3D region terrain, atlas & satellite views",
-        "Custom parcel boundaries, high-density 3D buildings and trees, high-res PNG export",
-        "Monthly view and click summary report, high-res PNG export"
+        "Custom parcel boundaries, high-density 3D buildings and trees, high-res PNG export"
       ]
     ],
     "billing": {
@@ -920,20 +818,17 @@
         "monthly": [
           "Monthly (cancel anytime)",
           "$39 / month",
-          "$79 / month",
-          "$99 / month"
+          "$79 / month"
         ],
         "yearly": [
           "Annual (2 months free)",
           "$390 / year",
-          "$790 / year",
-          "$990 / year"
+          "$790 / year"
         ]
       },
       "savings": [
         "Save $78 a year",
-        "Save $158 a year",
-        "Save $198 a year"
+        "Save $158 a year"
       ],
       "subscribe": "Subscribe",
       "completed": {
@@ -955,12 +850,8 @@
         "Yes. Every winery plan includes a dedicated /w/your-winery path with fullscreen mode for cellar door iPads and tablets, with no app install and no login wall."
       ],
       [
-        "How does the wine importer portfolio map work?",
-        "Importer Portfolio ($99/month) gives your sales team a private /p/your-company 3D map for up to 50 producers, with region, grape, and style filters, trade-tasting QR codes, and Google Sheet or CSV self-updates."
-      ],
-      [
         "Is there a setup fee or minimum contract?",
-        "No. All three plans have a $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
+        "No. Both plans have a $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
       ],
       [
         "Does Verified by winery mean paid advertising on WineGIS?",
@@ -968,12 +859,12 @@
       ]
     ],
     "formHeading": "Request a free preview of your land",
-    "formLead": "Tell us where your vineyards or portfolio sit. We will check data coverage and reply from support@winegis.com within two business days.",
+    "formLead": "Tell us where your vineyards sit. We will check data coverage and reply from support@winegis.com within two business days.",
     "lang": "en",
-    "title": "3D Vineyard Maps for Wineries and Importers · WineGIS",
-    "description": "Embed an interactive 3D vineyard map on your winery website or tasting room iPad, or run a private wine importer portfolio map from $39/mo with $0 setup.",
-    "ogTitle": "3D Vineyard Maps for Wineries and Importers · WineGIS",
-    "ogDescription": "Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads, plus private 3D portfolio maps for wine importers. From $39/mo, $0 setup.",
+    "title": "3D Vineyard Maps for Wineries · WineGIS",
+    "description": "Embed an interactive 3D vineyard map on your winery website or open it on your tasting room iPad, from $39/mo with $0 setup.",
+    "ogTitle": "3D Vineyard Maps for Wineries · WineGIS",
+    "ogDescription": "Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. From $39/mo, $0 setup.",
     "map": "Map",
     "nav": [
       "Live preview",
@@ -982,21 +873,11 @@
     ],
     "proofLine": "",
     "submit": "Request a free preview",
-    "tabsLabel": "Service preview",
     "openPreview": "Open full preview",
-    "previews": [
-      [
-        "Select a parcel to explore its wines.",
-        "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional.",
-        "Winery Plan",
-        "Domaine Valclair · Sample Winery"
-      ],
-      [
-        "Filter the portfolio by region, grape or style.",
-        "Importer Portfolio · $99 / month. This public sample uses real producers and wines, not actual distribution agreements.",
-        "Importer Portfolio",
-        "Meridian Wine Imports · Sample Portfolio"
-      ]
+    "preview": [
+      "Select a parcel to explore its wines.",
+      "Domaine Valclair · Sample Winery · Côte de Nuits, Burgundy. The estate and wines are fictional.",
+      "Domaine Valclair · Sample Winery"
     ],
     "mapViews": "Map views:",
     "mail": {
@@ -1040,13 +921,12 @@
       "Wine",
       "Vintage"
     ],
-    "portfolioAlt": "Open the importer portfolio demo",
-    "ogAlt": "3D Vineyard & Portfolio Maps · From $39/mo, $0 Setup · winegis.com/business"
+    "ogAlt": "3D Vineyard Maps · From $39/mo, $0 Setup · winegis.com/business"
   },
   "ja": {
     "eyebrow": "Every wine has a place.",
     "headline": "ワインが育った土地を、3Dでお客様に",
-    "subhead": "ワイナリーの畑や輸入ポートフォリオを地図にして、ウェブサイトやテイスティングルームのiPadで見せられます。ワイナリー向けプランは月額$39から。WineGISの「Verified by winery」掲載も含まれます。",
+    "subhead": "ワイナリーの畑を地図にして、ウェブサイトやテイスティングルームのiPadで見せられます。ワイナリー向けプランは月額$39から。WineGISの「Verified by winery」掲載も含まれます。",
     "primary": "無料プレビューを申し込む",
     "secondary": "地図を試す",
     "proof": [
@@ -1078,10 +958,6 @@
       [
         "テイスティングルームのiPad",
         "カウンターで /w/ワイナリー名 を全画面表示。ワインを注ぎながら、そのブドウが育った斜面をすぐに見せられます。"
-      ],
-      [
-        "業務用試飲会と営業",
-        "/p/会社名 をタブレットやQRコードで共有。最大50の生産者を、3D地形の上で産地、品種、スタイル別に絞り込めます。"
       ]
     ],
     "terrainHeading": "ワイン産地の地形を伝えるための地図",
@@ -1107,7 +983,7 @@
       ],
       [
         "2. 非公開プレビューを確認",
-        "/w/ または /p/ で、区画、生産者、リンクをすべて確認できます。"
+        "/w/ で、区画、ワイン、リンクをすべて確認できます。"
       ],
       [
         "3. 埋め込んで自分で更新",
@@ -1126,50 +1002,42 @@
       [
         "おすすめの対象",
         "WineGIS対応産地にあるワイナリー",
-        "自社サイトに合わせたデザインと詳細な区画表示が必要なワイナリー",
-        "取扱生産者が50以下の輸入元・販売元"
+        "自社サイトに合わせたデザインと詳細な区画表示が必要なワイナリー"
       ],
       [
         "専用アドレス",
         "/w/ワイナリー名",
-        "/w/ワイナリー名",
-        "/p/会社名（取引先向けの非公開ページ）"
+        "/w/ワイナリー名"
       ],
       [
-        "畑・ワイン・生産者の数",
+        "畑とワイン",
         "畑5か所、ワイン10種まで",
-        "畑・ワインとも無制限",
-        "生産者50まで（50追加ごとに月額$49）"
+        "畑・ワインとも無制限"
       ],
       [
         "ウェブサイトへのiframe埋め込み",
         "登録ドメイン限定で1か所、WineGIS標準テーマ（Powered by WineGIS）",
-        "自社サイトのデザインに合わせて複数か所、透かしの削除も選択可能",
-        "自社サイトと取引先向けポータルに無制限"
+        "自社サイトのデザインに合わせて複数か所、透かしの削除も選択可能"
       ],
       [
         "テイスティングルーム・タブレットの全画面表示",
         "対応",
-        "対応",
-        "対応（産地、品種、スタイルの絞り込み付き）"
+        "対応"
       ],
       [
         "WineGISの公開地図",
         "Verified by winery バッジと公式リンク",
-        "Verified by winery バッジ、区画とワインの強調表示",
-        "中立的な生産者ページと、地域別の輸入パートナーへのリンク"
+        "Verified by winery バッジ、区画とワインの強調表示"
       ],
       [
         "ワインとヴィンテージの更新",
-        "GoogleスプレッドシートまたはCSVで自分で更新",
         "GoogleスプレッドシートまたはCSVで自分で更新",
         "GoogleスプレッドシートまたはCSVで自分で更新"
       ],
       [
         "地図の追加機能",
         "産地の3D地形、Atlas表示、衛星画像",
-        "オリジナルの区画境界、高密度の3D建物と樹木、高解像度PNG書き出し",
-        "閲覧数とクリック数の月次レポート、高解像度PNG書き出し"
+        "オリジナルの区画境界、高密度の3D建物と樹木、高解像度PNG書き出し"
       ]
     ],
     "billing": {
@@ -1181,20 +1049,17 @@
         "monthly": [
           "月払い（いつでも解約可能）",
           "$39 / 月",
-          "$79 / 月",
-          "$99 / 月"
+          "$79 / 月"
         ],
         "yearly": [
           "年払い（2か月無料）",
           "$390 / 年",
-          "$790 / 年",
-          "$990 / 年"
+          "$790 / 年"
         ]
       },
       "savings": [
         "年間$78お得",
-        "年間$158お得",
-        "年間$198お得"
+        "年間$158お得"
       ],
       "subscribe": "購読を始める",
       "completed": {
@@ -1216,12 +1081,8 @@
         "はい。ワイナリー向けの全プランに、iPadやタブレットで全画面表示できる専用アドレス /w/ワイナリー名 が含まれます。アプリのインストールもログインも不要です。"
       ],
       [
-        "輸入元向けのポートフォリオ地図はどのようなものですか？",
-        "Importer Portfolio（月額$99）では、最大50の生産者を載せた非公開の3D地図 /p/会社名 を営業チームで使えます。産地、品種、スタイルの絞り込み、試飲会用のQRコード、GoogleスプレッドシートやCSVでの更新に対応しています。"
-      ],
-      [
         "初期費用や最低契約期間はありますか？",
-        "ありません。3つのプランはすべて初期費用$0です。いつでも解約できる月払いか、2か月分が無料になる年払いを選べます。"
+        "ありません。どちらのプランも初期費用$0です。いつでも解約できる月払いか、2か月分が無料になる年払いを選べます。"
       ],
       [
         "Verified by winery はWineGISの有料広告ですか？",
@@ -1229,12 +1090,12 @@
       ]
     ],
     "formHeading": "あなたの土地の無料プレビューを申し込む",
-    "formLead": "畑の場所や、取り扱っている生産者の産地をお知らせください。データの対応状況を確認し、2営業日以内に support@winegis.com からご返信します。",
+    "formLead": "畑の場所をお知らせください。データの対応状況を確認し、2営業日以内に support@winegis.com からご返信します。",
     "lang": "ja",
-    "title": "ワイナリー・輸入元向け3Dワイン産地地図 · WineGIS",
-    "description": "操作できる3Dの畑地図を、ワイナリーのウェブサイトやテイスティングルームのiPadに。輸入元向けの非公開ポートフォリオ地図も作れます。月額$39から、初期費用$0。",
-    "ogTitle": "ワイナリー・輸入元向け3Dワイン産地地図 · WineGIS",
-    "ogDescription": "Shopify、Commerce7、テイスティングルームのiPadで使える3D地図と、輸入元向けの非公開ポートフォリオ地図。月額$39から、初期費用$0。",
+    "title": "ワイナリー向け3Dワイン産地地図 · WineGIS",
+    "description": "操作できる3Dの畑地図を、ワイナリーのウェブサイトやテイスティングルームのiPadに。月額$39から、初期費用$0。",
+    "ogTitle": "ワイナリー向け3Dワイン産地地図 · WineGIS",
+    "ogDescription": "Shopify、Commerce7、テイスティングルームのiPadで使える3D地図。月額$39から、初期費用$0。",
     "map": "地図",
     "nav": [
       "プレビュー",
@@ -1243,21 +1104,11 @@
     ],
     "proofLine": "",
     "submit": "無料プレビューを申し込む",
-    "tabsLabel": "サービスのプレビュー",
     "openPreview": "全画面で開く",
-    "previews": [
-      [
-        "区画を選ぶと、そこで造られるワインを見られます。",
-        "Domaine Valclair · 架空のワイナリー · ブルゴーニュ、コート・ド・ニュイ。ドメーヌもワインも架空のものです。",
-        "ワイナリー向け",
-        "Domaine Valclair · 架空のワイナリー"
-      ],
-      [
-        "産地、品種、スタイルでポートフォリオを絞り込めます。",
-        "Importer Portfolio · 月額$99。この公開サンプルには実在の生産者とワインを使用していますが、実際の取引契約を示すものではありません。",
-        "輸入元向け",
-        "Meridian Wine Imports · 架空のポートフォリオ"
-      ]
+    "preview": [
+      "区画を選ぶと、そこで造られるワインを見られます。",
+      "Domaine Valclair · 架空のワイナリー · ブルゴーニュ、コート・ド・ニュイ。ドメーヌもワインも架空のものです。",
+      "Domaine Valclair · 架空のワイナリー"
     ],
     "mapViews": "地図の画面：",
     "mail": {
@@ -1301,13 +1152,12 @@
       "ワイン",
       "ヴィンテージ"
     ],
-    "portfolioAlt": "輸入元向けポートフォリオのデモを開く",
-    "ogAlt": "畑とポートフォリオの3D地図 · 月額$39から、初期費用$0"
+    "ogAlt": "畑の3D地図 · 月額$39から、初期費用$0"
   },
   "ko": {
     "eyebrow": "Every wine has a place.",
     "headline": "바이어와 고객에게 와인이 자란 땅을 3D로 보여주세요",
-    "subhead": "와이너리 웹사이트와 테이스팅 룸 아이패드, 수입사 영업팀 태블릿에서 바로 열리는 3D 산지·포트폴리오 지도입니다. 초기 구축비 0원, 약정 없이 월 $39부터 시작할 수 있습니다.",
+    "subhead": "와이너리 웹사이트와 테이스팅 룸 아이패드에서 바로 열리는 3D 산지 지도입니다. 초기 구축비 0원, 약정 없이 월 $39부터 시작할 수 있습니다.",
     "primary": "무료 프리뷰 신청하기",
     "secondary": "라이브 데모 보기",
     "proof": [
@@ -1329,7 +1179,7 @@
       ]
     ],
     "mapLabel": "라이브 지도 미리보기",
-    "placesHeading": "활용 현장 3가지",
+    "placesHeading": "활용 현장 2가지",
     "placesSubhead": "앱 설치나 로그인 없이 브라우저에서 바로 열립니다.",
     "places": [
       [
@@ -1339,10 +1189,6 @@
       [
         "셀러도어 · 바 아이패드",
         "전용 주소(/w/와이너리명)를 전체화면으로 띄워 와인을 따르며 해당 포도밭 사면을 바로 보여줄 수 있습니다."
-      ],
-      [
-        "수입사 영업 · 시음회 QR",
-        "전용 포트폴리오(/p/회사명)를 태블릿과 시음회 QR로 공유하세요. 최대 50개 생산자를 산지, 품종, 스타일별로 필터링할 수 있습니다."
       ]
     ],
     "terrainHeading": "지도 UX 핵심 기능",
@@ -1364,11 +1210,11 @@
     "steps": [
       [
         "1. 리스트 전달",
-        "취급 생산자 목록이나 포도밭 위치(Google Sheet, CSV, KML)를 보내주세요."
+        "와인 리스트나 포도밭 위치(Google Sheet, CSV, KML)를 보내주세요."
       ],
       [
         "2. 비공개 프리뷰 확인",
-        "결제 전에 전용 링크(/w/ 또는 /p/)에서 모든 핀과 와인 정보를 직접 검수합니다."
+        "결제 전에 전용 링크(/w/)에서 모든 핀과 와인 정보를 직접 검수합니다."
       ],
       [
         "3. 임베드 및 자체 업데이트",
@@ -1387,14 +1233,12 @@
       [
         "구축비",
         "$0",
-        "$0",
         "$0"
       ],
       [
         "포함 내용",
         "포도밭 최대 5곳, 와인 최대 10종, 전용 경로 /w/와이너리명, 기본 테마 임베드 1개(Powered by WineGIS), 셀러도어 전체화면, 시트/CSV 자체 업데이트, 공개 지도 Verified by winery 배지.",
-        "포도밭·와인 무제한, 자사 웹사이트 톤에 맞춘 커스텀 테마 임베드 다수 및 워터마크 제거 옵션, 커스텀 파셀 경계, 고밀도 3D 건물·수목, 고해상도 PNG 내보내기.",
-        "수입사 전용 비공개 포트폴리오 /p/회사명 및 무제한 임베드, 생산자 최대 50곳(50곳 추가당 월 $49), 산지·품종·스타일 필터, 태블릿 전체화면 및 시음회 QR, 시트/CSV 동기화, 고해상도 PNG 내보내기, 월간 조회·클릭 리포트. 공개 WineGIS 지도의 생산자 페이지는 중립을 유지하며 지역별 수입사 파트너 링크를 안내합니다."
+        "포도밭·와인 무제한, 자사 웹사이트 톤에 맞춘 커스텀 테마 임베드 다수 및 워터마크 제거 옵션, 커스텀 파셀 경계, 고밀도 3D 건물·수목, 고해상도 PNG 내보내기."
       ]
     ],
     "billing": {
@@ -1406,20 +1250,17 @@
         "monthly": [
           "월 요금 (언제든 해지)",
           "$39/월",
-          "$79/월",
-          "$99/월"
+          "$79/월"
         ],
         "yearly": [
           "연 요금 (2개월 무료)",
           "$390/년",
-          "$790/년",
-          "$990/년"
+          "$790/년"
         ]
       },
       "savings": [
         "연간 $78 절약",
-        "연간 $158 절약",
-        "연간 $198 절약"
+        "연간 $158 절약"
       ],
       "subscribe": "구독 시작하기",
       "completed": {
@@ -1441,25 +1282,21 @@
         "네. 모든 와이너리 요금제에는 셀러도어 아이패드와 태블릿용 전체화면 모드를 갖춘 전용 경로 /w/와이너리명이 포함되며, 앱 설치나 로그인이 필요 없습니다."
       ],
       [
-        "와인 수입사 포트폴리오 지도는 어떻게 작동하나요?",
-        "Importer Portfolio(월 $99)는 영업팀에 최대 50개 생산자를 담은 비공개 3D 지도 /p/회사명을 제공합니다. 산지, 품종, 스타일 필터와 시음회용 QR 코드, Google Sheet 또는 CSV 자체 업데이트를 지원합니다."
-      ],
-      [
         "구축비나 최소 약정이 있나요?",
-        "없습니다. 세 요금제 모두 구축비가 $0이며, 언제든 해지할 수 있는 월간 결제 또는 2개월 무료인 연간 결제 중에서 고를 수 있습니다."
+        "없습니다. 두 요금제 모두 구축비가 $0이며, 언제든 해지할 수 있는 월간 결제 또는 2개월 무료인 연간 결제 중에서 고를 수 있습니다."
       ],
       [
         "Verified by winery는 WineGIS의 유료 광고인가요?",
         "아닙니다. WineGIS에는 디스플레이 광고나 유료 순위가 없습니다. Verified by winery는 포도밭 핀, 구획 메모, 와인 링크를 생산자가 직접 확인했다는 표시입니다."
       ]
     ],
-    "formHeading": "우리 포도밭·포트폴리오 무료 프리뷰 받아보기",
-    "formLead": "와이너리나 수입사 이름, 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
+    "formHeading": "우리 포도밭 무료 프리뷰 받아보기",
+    "formLead": "와이너리 이름과 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
     "lang": "ko",
-    "title": "와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS",
-    "description": "와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
-    "ogTitle": "와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS",
-    "ogDescription": "와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "title": "와이너리를 위한 3D 산지 지도 · WineGIS",
+    "description": "와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "ogTitle": "와이너리를 위한 3D 산지 지도 · WineGIS",
+    "ogDescription": "와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
     "map": "지도",
     "nav": [
       "라이브 미리보기",
@@ -1468,21 +1305,11 @@
     ],
     "proofLine": "프랑스, 이탈리아, 스페인, 미국, 호주 5개국 33개 산지의 공식 지리 데이터(INAO, TTB, Wine Australia, USGS) 기반. 앱 설치나 로그인 없이 브라우저에서 바로 열립니다.",
     "submit": "무료 프리뷰 신청",
-    "tabsLabel": "서비스 미리보기",
     "openPreview": "전체 화면으로 열기",
-    "previews": [
-      [
-        "구획을 선택하면 해당 와인을 볼 수 있습니다.",
-        "Domaine Valclair · 가상 와이너리 · 부르고뉴 코트 드 뉘. 이 도멘과 와인은 가상입니다.",
-        "와이너리 요금제",
-        "Domaine Valclair · 가상 와이너리"
-      ],
-      [
-        "산지, 품종, 스타일로 포트폴리오를 필터링하세요.",
-        "Importer Portfolio · 월 $99. 이 공개 샘플은 실제 생산자와 와인을 사용하며 실제 유통 계약을 뜻하지 않습니다.",
-        "수입사 포트폴리오",
-        "Meridian Wine Imports · 샘플 포트폴리오"
-      ]
+    "preview": [
+      "구획을 선택하면 해당 와인을 볼 수 있습니다.",
+      "Domaine Valclair · 가상 와이너리 · 부르고뉴 코트 드 뉘. 이 도멘과 와인은 가상입니다.",
+      "Domaine Valclair · 가상 와이너리"
     ],
     "mapViews": "지도 화면:",
     "mail": {
@@ -1526,7 +1353,6 @@
       "와인",
       "빈티지"
     ],
-    "portfolioAlt": "수입사 포트폴리오 데모 열기",
-    "ogAlt": "3D 포도밭·포트폴리오 지도 · 월 $39부터, 구축비 $0"
+    "ogAlt": "3D 포도밭 지도 · 월 $39부터, 구축비 $0"
   }
 }

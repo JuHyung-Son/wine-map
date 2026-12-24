@@ -3254,19 +3254,19 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .business figure { margin: 0; background: var(--paper); border: var(--rule); }
 .business-frame { padding: 14px 22px; }
 .business-frame h2 { font-size: 22px; letter-spacing: -.01em; }
-.business-frame [role="tablist"] { display: flex; gap: 20px; }
-:is(.business-frame, .business-cycle) button { min-height: 44px; border-bottom: 2px solid transparent; }
-:is(.business-frame, .business-cycle) button:is([aria-selected="true"], [aria-pressed="true"]) { color: var(--wine); border-color: currentColor; font-weight: 600; }
-:is(.business-frame, .business-cycle) button:hover { color: var(--wine); }
+.business-cycle button { min-height: 44px; border-bottom: 2px solid transparent; }
+.business-cycle button[aria-pressed="true"] { color: var(--wine); border-color: currentColor; font-weight: 600; }
+.business-cycle button:hover { color: var(--wine); }
 .business-frame a { margin-left: auto; }
 .business iframe { display: block; width: 100%; height: clamp(620px, 75vh, 760px); border: 0; border-top: var(--rule); background: var(--paper-2); }
 .business figcaption { border-top: var(--rule); padding: 14px 22px; font-size: 13px; }
-.business-columns, .business-plans {
+.business-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px 4%;
   margin-top: 44px;
 }
+.business-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .business .business-proof {
   display: grid;
   grid-template-columns: 1.18fr 1fr .88fr 1.08fr;
@@ -3320,13 +3320,11 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   background: #bea990;
   box-shadow: 9px 0 #bea990, 18px 0 #bea990;
 }
-.business-device .tablet, .business-device .phone {
+.business-device .tablet {
   width: 70%;
   border: 7px solid var(--ink);
   border-radius: 14px;
 }
-.business-device .phone { width: 29%; border-width: 5px; border-radius: 17px; }
-.business-device a { width: min(27%, 99px); }
 .business-landscape { aspect-ratio: 8 / 5; overflow: hidden; }
 .business-landscape img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .business-landscape svg {
@@ -3379,7 +3377,13 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 .business-split { grid-template-columns: 2fr 3fr; }
 .business dl, .business dd { margin: 0; padding: 0; }
 .business details { border-bottom: var(--rule); }
-.business-plans { gap: 18px; margin-block: 56px 40px; }
+.business-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 480px));
+  justify-content: center;
+  gap: 18px;
+  margin-block: 56px 40px;
+}
 .business-plans article {
   display: grid;
   grid-template-rows: subgrid;
@@ -3430,7 +3434,7 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
 
 @media (max-width: 900px) {
   .business header em { display: none; }
-  .business .business-hero, .business-split, .business-columns, .business-plans { grid-template-columns: 1fr; }
+  .business .business-hero, .business-split, .business-columns, .business-places, .business-plans { grid-template-columns: 1fr; }
   .business-plans article { display: block; }
   .business-plans article:nth-child(2) { margin: 0; padding-block: 28px 14px; }
   .business-plans { display: flex; flex-direction: column; margin-block: 32px; }
@@ -3461,7 +3465,6 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .business .btn { padding: 14px 16px; font-size: 14px; }
   .business-actions { gap: 12px 16px; }
   .business-frame { display: grid; grid-template-columns: 1fr auto; padding: 12px; gap: 4px; font-size: 13px; }
-  .business-frame [role="tablist"] { grid-row: 2; grid-column: 1 / -1; justify-content: space-around; }
   .business-frame h2 { font-size: 19px; }
   .business figcaption, .business form { grid-template-columns: 1fr; }
   .business figcaption { padding: 12px; gap: 8px; }

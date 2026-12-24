@@ -1,10 +1,9 @@
 import { expect, it } from "vitest";
 import { businessStructuredData, pageHTML, SITEMAP_PATHS, sitemapXML } from "../../seo";
 import winery from "../../w/demo.html?raw";
-import portfolio from "../../p/demo.html?raw";
 import { BUSINESS_PAGES } from "../brand";
 import { LANGUAGES, type Locale } from "../locale";
-import { previewPaths } from "./Business";
+import { previewPath } from "./Business";
 import copies from "./businessCopy.json";
 import { businessInquiry, fields } from "./businessInquiry";
 
@@ -17,15 +16,15 @@ const jsonLd = (page: string) => JSON.parse(page.match(/<script type="applicatio
 it("publishes the English preview page and pricing without draft notes", () => {
   expect(SITEMAP_PATHS).toContain("/business");
   expect(html).toContain('<link rel="canonical" href="https://winegis.com/business"');
-  expect(html).toContain("<title>3D Vineyard Maps for Wineries and Importers · WineGIS</title>");
-  expect(html).toContain('name="description" content="Embed an interactive 3D vineyard map on your winery website or tasting room iPad, or run a private wine importer portfolio map from $39/mo with $0 setup."');
+  expect(html).toContain("<title>3D Vineyard Maps for Wineries · WineGIS</title>");
+  expect(html).toContain('name="description" content="Embed an interactive 3D vineyard map on your winery website or open it on your tasting room iPad, from $39/mo with $0 setup."');
   expect(html).toContain("<h1>Show buyers the land behind your wine in 3D</h1>");
-  for (const price of [39, 79, 99]) {
+  for (const price of [39, 79]) {
     expect(html).toContain(`$${price} / month`);
     expect(html).toContain(`$${price}0 / year`);
   }
   expect(html).not.toContain("<dt>Setup fee</dt>");
-  expect(html.match(/<dt>Best for<\/dt>/g)).toHaveLength(3);
+  expect(html.match(/<dt>Best for<\/dt>/g)).toHaveLength(2);
   expect(html).not.toContain("[need:");
   expect(html.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
   expect(html.match(/ required=/g)).toHaveLength(4);
@@ -40,37 +39,37 @@ it("shows the proof strip, device previews, terrain views and spreadsheet workfl
   expect(copy.proof.map(([title]) => title)).toEqual([
     "5 Countries · 33 Regions", "3,828+ Producer Pins", "$0 Setup Fee", "1-Line Embed",
   ]);
-  expect(copy.places.map(([title]) => title)).toEqual(["Your website", "Tasting room iPad", "Trade tastings and reps"]);
+  expect(copy.places.map(([title]) => title)).toEqual(["Your website", "Tasting room iPad"]);
   expect(copy.terrain.map(([title]) => title)).toEqual(["Satellite & boundaries", "Atlas terrain relief", "3D sunlight, profiles & PNG"]);
   expect(copy.steps.map(([title]) => title)).toEqual(["1. Share pins or KML", "2. Review private preview", "3. Embed and self-update"]);
-  expect(html).toContain('href="/p/demo"><img src="/images/business/portfolio.svg"');
   for (const [title, caption] of [...copy.proof, ...copy.places, ...copy.terrain, ...copy.steps]) {
     expect(text).toContain(title);
     expect(text).toContain(caption);
   }
   const images = html.match(/<img [^>]*src="\/images\/business\/[^"]+\.webp"[^>]*>/g)!;
-  expect(images).toHaveLength(6);
+  expect(images).toHaveLength(5);
   for (const image of images) expect(image).toContain('loading="lazy"');
 });
 
-it("mounts only the winery demo until the importer tab is chosen", () => {
+it("shows the winery demo as the only live preview", () => {
   expect(html.match(/<iframe /g)).toHaveLength(1);
   expect(html).toContain('src="/w/demo?embed=1"');
   expect(html).toContain('href="/w/demo"');
   expect(html).toContain('Domaine Valclair · Sample Winery');
   expect(html).not.toMatch(/singlefile/i);
-  expect(html).toContain('Winery Plan</button>');
-  expect(html).toContain('Importer Portfolio</button>');
-  expect(html).not.toContain('/p/demo?embed=1');
+  expect(html).not.toContain('role="tab"');
 });
 
-it("links both tabs to their own unindexed preview pages", () => {
-  expect(previewPaths).toEqual(["/w/demo", "/p/demo"]);
-  for (const [index, page] of [winery, portfolio].entries()) {
-    expect(page).toContain(copy.previews[index][3]);
-    expect(page).toContain('name="robots" content="noindex, nofollow"');
-    expect(SITEMAP_PATHS).not.toContain(previewPaths[index]);
-  }
+it("links the preview to its own unindexed page", () => {
+  expect(previewPath).toBe("/w/demo");
+  expect(winery).toContain(copy.preview[2]);
+  expect(winery).toContain('name="robots" content="noindex, nofollow"');
+  expect(SITEMAP_PATHS).not.toContain(previewPath);
+});
+
+it.each(Object.keys(LANGUAGES) as Locale[])("addresses wineries only in %s", lang => {
+  const page = pageHTML(shell, lang === "en" ? "/business" : `/${lang}/business`);
+  expect(page).not.toMatch(/importer|importat|importad|importaci|importazi|portfolio|portefeuille|portafogli|catálogo|輸入|インポーター|ポートフォリオ|수입사|포트폴리오|\/p\//i);
 });
 
 it("encodes the same subject and nine labeled lines for mail and clipboard", () => {
@@ -120,13 +119,13 @@ it("shares a large B2B card and the hreflang set across languages", () => {
     expect(page).not.toContain('name="robots"');
     expect(page).not.toMatch(/singlefile/i);
   }
-  expect(html).toContain('<meta property="og:title" content="3D Vineyard Maps for Wineries and Importers · WineGIS" />');
-  expect(html).toContain('<meta property="og:description" content="Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads, plus private 3D portfolio maps for wine importers. From $39/mo, $0 setup." />');
+  expect(html).toContain('<meta property="og:title" content="3D Vineyard Maps for Wineries · WineGIS" />');
+  expect(html).toContain('<meta property="og:description" content="Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. From $39/mo, $0 setup." />');
   expect(ko).toContain('<html lang="ko"');
   expect(ko).toContain('<link rel="canonical" href="https://winegis.com/ko/business"');
-  expect(ko).toContain("<title>와이너리 및 와인 수입사를 위한 3D 산지 지도 · WineGIS</title>");
+  expect(ko).toContain("<title>와이너리를 위한 3D 산지 지도 · WineGIS</title>");
   expect(ko).toContain('<meta property="og:locale" content="ko_KR" />');
-  expect(ko).toContain('<meta name="description" content="와이너리 웹사이트 임베드, 셀러도어 아이패드, 수입사 포트폴리오 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요." />');
+  expect(ko).toContain('<meta name="description" content="와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요." />');
   expect(SITEMAP_PATHS).toContain("/ko/business");
   expect(sitemapXML()).toContain('<loc>https://winegis.com/ko/business</loc><xhtml:link rel="alternate" hreflang="fr" href="https://winegis.com/fr/business" />');
 });
@@ -135,8 +134,8 @@ it("prerenders SoftwareApplication offers and the visible FAQ as JSON-LD", () =>
   const data = jsonLd(html);
   expect(data).toEqual(businessStructuredData("en"));
   const [app, faq] = data["@graph"];
-  expect(app).toMatchObject({ "@type": "SoftwareApplication", name: "WineGIS for Wineries and Importers", applicationCategory: "BusinessApplication", inLanguage: "en" });
-  expect(app.offers.map((offer: {name: string; price: number}) => [offer.name, offer.price])).toEqual([["Winery Standard", 39], ["Winery Pro", 79], ["Importer Portfolio", 99]]);
+  expect(app).toMatchObject({ "@type": "SoftwareApplication", name: "WineGIS for Wineries", applicationCategory: "BusinessApplication", inLanguage: "en" });
+  expect(app.offers.map((offer: {name: string; price: number}) => [offer.name, offer.price])).toEqual([["Winery Standard", 39], ["Winery Pro", 79]]);
   for (const offer of app.offers) {
     expect(offer.priceCurrency).toBe("USD");
     expect(offer.priceSpecification.map((spec: {price: number}) => spec.price)).toEqual([offer.price, offer.price * 10, 0]);
@@ -150,7 +149,7 @@ it("prerenders SoftwareApplication offers and the visible FAQ as JSON-LD", () =>
   const [koApp, koFaq] = koData["@graph"];
   expect(koApp).toMatchObject({ inLanguage: "ko", url: "https://winegis.com/ko/business" });
   expect(koFaq).toMatchObject({ "@type": "FAQPage", inLanguage: "ko" });
-  expect(koFaq.mainEntity).toHaveLength(5);
+  expect(koFaq.mainEntity).toHaveLength(4);
   expect(koFaq.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => [q.name, q.acceptedAnswer.text])).toEqual(copies.ko.faq);
   const koText = ko.replace(/<[^>]+>/g, "");
   for (const [question, answer] of copies.ko.faq) expect(koText).toContain(question), expect(koText).toContain(answer);

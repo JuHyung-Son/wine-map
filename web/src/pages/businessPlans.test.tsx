@@ -82,24 +82,24 @@ const priceRows = (card: string) => [...card.match(/<dl class="business-prices">
   .map(([, row]) => [...row.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)].map(([, value]) => value));
 
 it.each([
-  ["en", "Monthly", "Annual 2 months free", ["$39 / month", "$79 / month", "$99 / month"], ["$390 / year", "$790 / year", "$990 / year"],
-    ["Save $78 a year", "Save $158 a year", "Save $198 a year"]],
-  ["ko", "월간", "연간 2개월 무료", ["$39/월", "$79/월", "$99/월"], ["$390/년", "$790/년", "$990/년"],
-    ["연간 $78 절약", "연간 $158 절약", "연간 $198 절약"]],
+  ["en", "Monthly", "Annual 2 months free", ["$39 / month", "$79 / month"], ["$390 / year", "$790 / year"],
+    ["Save $78 a year", "Save $158 a year"]],
+  ["ko", "월간", "연간 2개월 무료", ["$39/월", "$79/월"], ["$390/년", "$790/년"],
+    ["연간 $78 절약", "연간 $158 절약"]],
 ] as const)("leads with the chosen billing cycle and keeps both prices in %s", async (lang, monthly, annual, perMonth, perYear, savings) => {
   stubBrowser(json({ enabled: false }));
   const page = await plansPage(lang);
   const pressed = () => [...page.html().matchAll(/aria-pressed="(\w+)"/g)].map(([, value]) => value);
 
   expect(pressed()).toEqual(["true", "false"]);
-  expect(cards(page.html()).map(priceRows)).toEqual([0, 1, 2].map(i => [[perMonth[i]], [perYear[i]]]));
+  expect(cards(page.html()).map(priceRows)).toEqual([0, 1].map(i => [[perMonth[i]], [perYear[i]]]));
 
   page.click(annual);
   expect(pressed()).toEqual(["false", "true"]);
-  expect(cards(page.html()).map(priceRows)).toEqual([0, 1, 2].map(i => [[perYear[i], savings[i]], [perMonth[i]]]));
+  expect(cards(page.html()).map(priceRows)).toEqual([0, 1].map(i => [[perYear[i], savings[i]], [perMonth[i]]]));
 
   page.click(monthly);
-  expect(cards(page.html()).map(priceRows)).toEqual([0, 1, 2].map(i => [[perMonth[i]], [perYear[i]]]));
+  expect(cards(page.html()).map(priceRows)).toEqual([0, 1].map(i => [[perMonth[i]], [perYear[i]]]));
 });
 
 it.each([
@@ -148,11 +148,11 @@ it.each([
     expect(card).toContain(`<a href="#preview">${preview}</a>`);
   }
   calls.length = 0;
-  const plans = ["Winery Standard", "Winery Pro", "Importer Portfolio"];
+  const plans = ["Winery Standard", "Winery Pro"];
   for (const plan of plans) page.click(`${subscribe}: ${plan}`);
   page.click(annual);
   for (const plan of plans) page.click(`${subscribe}: ${plan}`);
-  expect(calls).toEqual(["pri_sm", "pri_pm", "pri_im", "pri_sy", "pri_py", "pri_iy"].map(priceId => ["open", {
+  expect(calls).toEqual(["pri_sm", "pri_pm", "pri_sy", "pri_py"].map(priceId => ["open", {
     items: [{ priceId, quantity: 1 }],
     settings: { displayMode: "overlay", theme: "light", locale: lang },
   }]));
