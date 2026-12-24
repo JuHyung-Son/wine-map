@@ -5,7 +5,7 @@ import { RegionGuide, guideCatalogs } from "./src/pages/RegionGuide";
 import { findGuide, findInfoPage, GUIDE_PATHS, SITEMAP_GUIDE_PATHS, GUIDE_LANGUAGES, INFO_PAGES, INFO_PATHS, LISTED_REGION_GUIDES, guidePath, infoPath, type GuideLanguage, type RegionGuide as GuideRecord } from "./src/pages/regionGuides";
 import { REGIONS, type RegionId } from "./src/regions";
 import { BUSINESS_COPY, Business } from "./src/pages/Business";
-import type { BusinessLang } from "./src/pages/businessInquiry";
+import { FREE_PLAN, type BusinessLang } from "./src/pages/businessInquiry";
 import { HomeLinks, StaticInfoPage } from "./src/pages/StaticInfoPage";
 import { loadLocale, getLocale, setLocale, translate } from "./src/locale";
 import { BRAND, BUSINESS_PAGES, businessHref, businessLang, fullTitle } from "./src/brand";
@@ -136,10 +136,10 @@ export function guideStructuredData(lang: GuideLanguage, guide: GuideRecord, cop
   }
   return { "@context": "https://schema.org", "@graph": graph };
 }
-/** Monthly and annual price in USD; every plan has a $0 setup fee. */
+/** Monthly and annual price in USD; every paid plan has a $0 setup fee. */
 const BUSINESS_PLANS = [["Winery Standard", 39], ["Winery Pro", 79]] as const;
 const OG_BUSINESS = `${origin}/og-business.png`;
-/** SoftwareApplication with the two subscription offers, plus the visible FAQ when the page has one. */
+/** SoftwareApplication with the free listing and two subscription offers, plus the visible FAQ when the page has one. */
 export function businessStructuredData(lang: BusinessLang) {
   const copy = BUSINESS_COPY[lang], url = origin + businessHref(lang);
   const price = (value: number, unitCode: "MON" | "ANN") => ({ "@type": "UnitPriceSpecification", price: value, priceCurrency: "USD", unitCode, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode } });
@@ -153,7 +153,7 @@ export function businessStructuredData(lang: BusinessLang) {
     image: OG_BUSINESS,
     description: copy.ogDescription,
     inLanguage: lang,
-    offers: BUSINESS_PLANS.map(([name, monthly]) => ({
+    offers: [{ "@type": "Offer", name: FREE_PLAN, url: `${url}#plans`, price: 0, priceCurrency: "USD" }, ...BUSINESS_PLANS.map(([name, monthly]) => ({
       "@type": "Offer",
       name,
       url: `${url}#plans`,
@@ -164,7 +164,7 @@ export function businessStructuredData(lang: BusinessLang) {
         price(monthly * 10, "ANN"),
         { "@type": "PriceSpecification", name: "Setup fee", price: 0, priceCurrency: "USD" },
       ],
-    })),
+    }))],
   }];
   if (copy.faq.length) graph.push({
     "@type": "FAQPage",

@@ -9,9 +9,27 @@ type Field = {
   label: Record<BusinessLang, string>; options?: Record<BusinessLang, string[]>;
 };
 
-/** Plan names with their monthly price, then the "not sure" choice. */
-const plans = (price: (dollars: number) => string, unsure: string) =>
-  [...[["Winery Standard", 39], ["Winery Pro", 79]].map(([name, dollars]) => `${name} (${price(dollars as number)})`), unsure];
+export const FREE_PLAN = "Winery Free";
+export const REGION_PLAN = "Region / Trade Event";
+
+/** Every choice in the plan select, in order. The label is also the submitted value, so the email reads in the page language. */
+const plans = (listing: string, price: (dollars: number) => string, quote: string, unsure: string) => ({
+  free: `${FREE_PLAN} (${listing})`,
+  standard: `Winery Standard (${price(39)})`,
+  pro: `Winery Pro (${price(79)})`,
+  region: `${REGION_PLAN} (${quote})`,
+  unsure,
+});
+
+export const planOptions: Record<BusinessLang, ReturnType<typeof plans>> = {
+  fr: plans("fiche vérifiée gratuite", n => `${n}\u00a0$/mois`, "sur devis", "Je ne sais pas encore"),
+  it: plans("scheda verificata gratuita", n => `${n}\u00a0$/mese`, "su preventivo", "Non lo so ancora"),
+  es: plans("ficha verificada gratuita", n => `${n}\u00a0$/mes`, "presupuesto a medida", "Aún no lo sé"),
+  en: plans("free verified listing", n => `$${n}/mo`, "custom quote", "Not sure yet"),
+  ja: plans("無料の認証掲載", n => `月額$${n}`, "個別見積もり", "未定"),
+  ko: plans("와이너리 무료 인증", n => `$${n}/월`, "문의 시 견적", "아직 모르겠어요"),
+};
+export type PlanChoice = keyof ReturnType<typeof plans>;
 
 const allFields: Field[] = [
   { name: "name", type: "text", required: true,
@@ -19,14 +37,14 @@ const allFields: Field[] = [
   { name: "email", type: "email", required: true,
     label: { fr: "E-mail professionnel", it: "E-mail di lavoro", es: "Correo electrónico de trabajo", en: "Work email", ja: "業務用メールアドレス", ko: "업무용 이메일" } },
   { name: "company", type: "text", required: true,
-    label: { fr: "Nom du domaine", it: "Nome della cantina", es: "Nombre de la bodega", en: "Winery name", ja: "ワイナリー名", ko: "와이너리 이름" } },
+    label: { fr: "Domaine ou organisation", it: "Cantina o ente", es: "Bodega u organización", en: "Winery or organization", ja: "ワイナリーまたは団体名", ko: "와이너리 또는 기관명" } },
   { name: "website", type: "url",
     label: { fr: "Adresse du site web", it: "Indirizzo del sito web", es: "Dirección del sitio web", en: "Website URL", ja: "ウェブサイトのURL", ko: "웹사이트 URL" } },
   { name: "plan", type: "select",
     label: { fr: "Offre envisagée", it: "Piano di interesse", es: "Plan que le interesa", en: "Plan of interest", ja: "ご希望のプラン", ko: "관심 요금제" },
     options: {
-      fr: plans(n => `${n}\u00a0$/mois`, "Je ne sais pas encore"), it: plans(n => `${n}\u00a0$/mese`, "Non lo so ancora"), es: plans(n => `${n}\u00a0$/mes`, "Aún no lo sé"),
-      en: plans(n => `$${n}/mo`, "Not sure yet"), ja: plans(n => `月額$${n}`, "未定"), ko: plans(n => `$${n}/월`, "아직 모르겠어요"),
+      fr: Object.values(planOptions.fr), it: Object.values(planOptions.it), es: Object.values(planOptions.es),
+      en: Object.values(planOptions.en), ja: Object.values(planOptions.ja), ko: Object.values(planOptions.ko),
     } },
   { name: "region", type: "text", required: true,
     label: { fr: "Région viticole et pays", it: "Zona vinicola e Paese", es: "Región vinícola y país", en: "Wine region and country", ja: "ワイン産地と国", ko: "와인 산지와 국가" } },
