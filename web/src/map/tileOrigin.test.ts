@@ -93,7 +93,7 @@ describe("applyTilesOriginToStyle", () => {
   });
 
   it.each([
-    "ignretry://winegis.com/tiles/not-uploaded/{z}/{x}/{y}.mvt", "ignretry://winegis.com/ign/maps/world/{z}/{x}/{y}",
+    "ignretry://winegis.com/tiles/not-uploaded/{z}/{x}/{y}.mvt", "ignretry://winegis.com/other/world/{z}/{x}/{y}",
     "https://example.com/tiles/climats/{z}/{x}/{y}.mvt", "ignretry://winegis.com.example/tiles/climats/{z}/{x}/{y}.mvt",
     "//example.com/tiles/climats/{z}/{x}/{y}.mvt",
   ])("leaves %s alone", (template) => expect(rewritten(template)).toBe(template));

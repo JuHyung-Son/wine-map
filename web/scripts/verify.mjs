@@ -60,7 +60,7 @@ function shotName(name) {
 }
 
 const THIRD_PARTY = /google-analytics|googletagmanager|googleadservices|doubleclick|gstatic\.com|bzrcdn\.openai|openai\.com/i;
-const TILE = /\/tiles\/|\/ign\/|\.pbf|\.mvt|pmtiles|geopf\.fr|arcgisonline|usgs\.gov|openstreetmap|cartocdn|fonts\.gstatic/i;
+const TILE = /\/tiles\/|\.pbf|\.mvt|pmtiles|geopf\.fr|arcgisonline|usgs\.gov|openstreetmap|cartocdn|fonts\.gstatic/i;
 
 function classify(text, url = "") {
   const blob = `${text} ${url}`;

@@ -19,7 +19,7 @@ import { PORTUGAL_REGIONS } from "./regions/portugal";
 import { SOUTH_AMERICA_REGIONS } from "./regions/south-america";
 import { NEW_ZEALAND_REGIONS, SOUTH_AFRICA_REGIONS } from "./regions/names-only";
 import { italyRegions } from "./regions/italy";
-import franceBounds from "../../internal/ign/france_bounds.json";
+import franceBounds from "./regions/france-bounds.json";
 
 /**
  * Per-region settings. Each wine region grades differently (Burgundy grades
@@ -199,7 +199,7 @@ const LR_BASIN: NonNullable<RegionConfig["geographicalBoundaries"]> = {
 
 const FRANCE_REGIONS = Object.fromEntries(FRANCE_REGION_SPECS.map(([id, name, center, color]): [FranceRegionId, RegionConfig] => [
   id, {
-    id, name, box: franceBounds.newRegions[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: P.bronze } : {}), ...(id === "beaujolais" ? { crus: BEAUJOLAIS_CRUS } : {}) },
+    id, name, box: franceBounds[id] as BBox, france: { color, ...(id === "alsace" ? { detailColor: P.bronze } : {}), ...(id === "beaujolais" ? { crus: BEAUJOLAIS_CRUS } : {}) },
     overviewLabels: [{ id: "overview", name, center: [...center] }],
     areaLabel: "AOC 참고 경계",
     areaLegend: {

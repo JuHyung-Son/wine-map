@@ -3,7 +3,6 @@
 # Layout under /srv/winemap:
 #   releases/<sha>/{server,web,content}   current -> releases/<sha>
 #   data/<version>/                        data/current -> data/<version>
-#   cache/ign/                             IGN tile cache (kept across deploys)
 set -euo pipefail
 
 dnf -y install dnf-automatic
@@ -12,7 +11,7 @@ sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_upd
 systemctl enable --now dnf-automatic.timer
 
 id winemap >/dev/null 2>&1 || useradd --system --home-dir /srv/winemap --shell /sbin/nologin winemap
-install -d -o winemap -g winemap /srv/winemap /srv/winemap/releases /srv/winemap/data /srv/winemap/cache /srv/winemap/cache/ign /srv/winemap/contact
+install -d -o winemap -g winemap /srv/winemap /srv/winemap/releases /srv/winemap/data /srv/winemap/contact
 
 cat > /etc/winemap.env <<'EOF'
 WINEMAP_BUCKET=${bucket}
@@ -31,14 +30,14 @@ Environment=GOMEMLIMIT=1GiB
 User=winemap
 Group=winemap
 WorkingDirectory=/srv/winemap
-ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -ign-cache /srv/winemap/cache/ign -contact-dir /srv/winemap/contact
+ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -contact-dir /srv/winemap/contact
 Restart=always
 RestartSec=3
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/srv/winemap/cache /srv/winemap/contact
+ReadWritePaths=/srv/winemap/contact
 
 [Install]
 WantedBy=multi-user.target

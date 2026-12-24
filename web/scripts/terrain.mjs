@@ -10,7 +10,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && !m.text().includes("geopf") && errors.push(m.text()));
-page.on("response", (r) => r.status() >= 400 && !/geopf|\/ign\//.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
+page.on("response", (r) => r.status() >= 400 && !/geopf/.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
 const idle = () =>
   page.waitForFunction(() => {
     const m = window.__map;

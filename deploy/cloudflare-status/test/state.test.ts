@@ -36,10 +36,10 @@ describe("history", () => {
   });
 
   it("leaves failed requests out of the latencies and the hit ratio", () => {
-    const { state } = run([[T0, {}, { "tiles-climats": { http: 500, cache: "MISS", ms: 9000 }, "tiles-vineyards": { cache: "MISS" }, "imagery-esri": { http: undefined, ms: undefined } }]]);
+    const { state } = run([[T0, {}, { "tiles-climats": { http: 500, cache: "MISS", ms: 9000 }, "tiles-vineyards": { cache: "MISS" }, "imagery-france": { http: undefined, ms: undefined } }]]);
     expect(state.points[0].hits).toEqual([10, 11]);
     expect(Math.max(...state.points[0].ms.tiles)).toBe(100);
-    expect(state.points[0].ms.imagery).toHaveLength(8);
+    expect(state.points[0].ms.imagery).toHaveLength(7);
   });
 
   it("keeps the last version while the site does not answer", () => {

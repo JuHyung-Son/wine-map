@@ -8,7 +8,6 @@
 
 - [ ] IPONZ(MBIE)에 와인 GI 경계 19개의 가공·상업 이용·재배포 허락을 문의한다. 받으면 `scripts/convert_official_boundaries.py` 결과를 연결한다.
 - [ ] Vinpro·SAWIS에 Wine of Origin 경계의 가공·상업 이용·재배포 허락을 문의한다.
-- [ ] LINZ Basemaps 개발자 키를 신청해 서버의 `LINZ_BASEMAPS_KEY`에 넣는다.
 - [ ] 생산자·와이너리 핀을 수집한다.
 
 ## 배경 지도 자체 제공 (2026-10-19 후속 계획)

@@ -119,7 +119,7 @@ type CustomerPages func(slug string) (custom bool, frameOrigins []string, ok boo
 // ServeCustomers turns on /w/{slug} for the pages that lookup knows.
 func (s *Server) ServeCustomers(lookup CustomerPages) { s.customers = lookup }
 
-// Mount adds routes registered by another package (the IGN tile relay).
+// Mount adds routes registered by another package.
 func (s *Server) Mount(routes func(*http.ServeMux)) { s.mounts = append(s.mounts, routes) }
 
 // Open loads the build directory; webDir may be empty (API only).

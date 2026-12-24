@@ -11,7 +11,7 @@ install -d /etc/systemd/system/winemap.service.d
 cat > "$dropin" <<'UNIT'
 [Service]
 ExecStart=
-ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -ign-cache /srv/winemap/cache/ign -contact-dir /srv/winemap/contact -share-dir /srv/winemap/shares
+ExecStart=/srv/winemap/current/server -addr 0.0.0.0:8090 -data /srv/winemap/data/current -web /srv/winemap/current/web -content /srv/winemap/current/content -contact-dir /srv/winemap/contact -share-dir /srv/winemap/shares
 ReadWritePaths=/srv/winemap/shares
 UNIT
 systemctl daemon-reload

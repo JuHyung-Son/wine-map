@@ -27,7 +27,6 @@ GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X wine
 (cd web && npm ci --no-audit --no-fund && npm run build)
 cp -R web/dist "$out/pkg/web"
 cp -R content "$out/pkg/content"
-mkdir -p "$out/pkg/tools" && cp deploy/warm_ign.py "$out/pkg/tools/"
 COPYFILE_DISABLE=1 tar --no-xattrs -czf "$out/release.tgz" -C "$out/pkg" .
 echo "release $sha"
 
@@ -39,7 +38,7 @@ on_server "previous=\$(readlink -f /srv/winemap/current); previous_data=\$(readl
 # up to 8 with stale-while-revalidate). Tiles and /data/* stay cached: /assets/*
 # is hashed and /data/*.geojson revalidates after 5 minutes. By hand, only when
 # a release changes them under the same URL: "/fonts/*" (immutable, not hashed),
-# "/ign/*" (map provider, up to 30 days), "/tiles/*" (tile rendering, 1 day).
+# "/tiles/*" (tile rendering, 1 day).
 # Exact paths where possible: CloudFront rate-limits wildcard invalidations.
 html=(/ '/?*' /index.html /about /guide /privacy /terms /refund /contact /releases /business
   '/fr/*' '/it/*' '/es/*' '/en/*' '/ja/*' '/ko/*' '/s/*' /p/demo /w/demo /demo/singlefile)

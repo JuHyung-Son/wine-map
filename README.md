@@ -190,13 +190,6 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 
 배경 지도: 모든 나라가 위성은 Esri World Imagery CDN, 아틀라스는 OpenFreeMap 벡터 타일을 브라우저에서 직접 쓴다. 기준은 `AGENTS.md`의 통합 지도 표준이다. CSP는 `frame-ancestors`만 제한하므로 두 호스트를 막지 않는다.
 
-IGN 타일 중계·캐시 (`internal/ign`, `/ign/...`): 현재 웹은 쓰지 않는다. 배포 전에 열린 화면을 위해 서버 경로만 남아 있다.
-- 경로: `/ign/wmts/{ORTHOIMAGERY.ORTHOPHOTOS|GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2}/{z}/{x}/{y}.{jpg|png}`, `/ign/tms/PLAN.IGN/{z}/{x}/{y}.pbf`(건물 높이 포함), `/ign/styles/PLAN.IGN/{standard.json|sprite/PlanIgn[@2x].{json|png}}`. 이 밖의 레이어·줌(z>19)·지역(지롱드·부르고뉴·론 허용 범위 밖)은 404로, IGN 범용 미러로 쓰이지 않게 한다.
-- 디스크 캐시 `-ign-cache`(기본 `.data/cache/ign`), 90일 뒤 다시 받기. IGN이 실패하면 오래된 사본을 내준다(`X-Cache: hit|miss|stale|error`).
-- 일시 오류(400·404·408·429·5xx)는 0.3·1·3초 뒤 재시도(404는 1회, 최종 404는 10분 기억). 같은 타일 동시 요청은 IGN에 한 번만, IGN 동시 요청은 32개까지. 요청한 브라우저가 모두 떠나면 아직 보내지 않은 요청은 취소한다.
-- 이용 조건(2026-10-17 확인): 데이터는 Licence Ouverte 2.0(출처 표기 유지), Géoplateforme CGU는 서비스에 지장을 주지 않을 것을 요구한다. 캐시·재배포를 막는 조항은 없다. 공개 배포 시 캐시 디스크 용량을 모니터링할 것.
-- 측정(로컬): 캐시 적중 타일 응답 <1 ms, 첫 화면 idle 0.41–0.67 s(캐시 전 3.2 s, 이전 IGN 직결 0.8–6.1 s).
-
 ### 날씨 패널
 
 - `날씨` 버튼은 2D·3D 모두에서 쓴다. 날씨·바람과 태양 위치·음영을 한 패널에 담는다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1981-01-01부터 9일 뒤까지의 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
@@ -223,7 +216,7 @@ CHROME=/path/to/chrome-headless-shell node web/scripts/wind.mjs http://127.0.0.1
 
 ```
 사용자 ─ CloudFront(HTTPS, 원본 Cache-Control 따름) ─ EC2 t4g.small :8090 (CloudFront 대역만 허용, SSH 없음·SSM)
-                                                      /srv/winemap/{releases,data,cache/ign}
+                                                      /srv/winemap/{releases,data}
 S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파이프라인 결과 2.3GB)
 ```
 
@@ -231,8 +224,9 @@ S3 artifacts: releases/<sha>.tar.gz (코드·웹·content), data/<버전>/ (파�
 - 코드 배포: `deploy/release.sh`는 깨끗한 `master`에서만 실행한다. 현재 커밋의 서버·웹·content를 빌드해 S3에 올리고 SSM으로 전환하며, 헬스 체크 실패 시 직전 릴리스로 복구한다. 미커밋 우회 배포는 지원하지 않는다. GitHub Actions에서는 `.github/workflows/deploy.yml`을 `workflow_dispatch`로만 실행한다. 대상이 `refs/heads/master`이고 그 커밋의 CI가 성공한 경우에만 `release.sh`로 진행한다. 배포 후 운영 `/api/version`에서 커밋을 대조한다.
 - 방문 통계: Google Analytics 4. `web/.env.production`에 `VITE_GA_ID=G-...`(측정 ID, 공개값)를 넣고 빌드하면 켜진다. 운영 호스트(`winegis.com`)의 프로덕션 빌드에서만 동작하고, 로컬에서는 꺼지지만 브라우저 스크립트로 운영에 접속하면 이벤트를 보낸다(`web/src/analytics.ts`). 이벤트: `search`, `select_climat`, `select_feature`, `region_change`, `layer_toggle`, `analysis_layer`, `terrain_3d`, `profile_draw`, `story_open`, `guide_close`, `contact_sent`, `exception`(화면 오류, 페이지당 최대 10건), `web_vitals`·`map_perf`(로딩 성능, [측정 계약](docs/ga-measurement.md)).
 - 데이터 배포: 파이프라인을 돌린 뒤 사용자 명시 승인을 받고 깨끗한 `master`에서 `AWS_PROFILE=sonju0427 deploy/upload-data.sh [버전]`. 현재와 직전 데이터만 서버에 남긴다. 첫 배포는 데이터 -> 코드 순서다(데이터가 없으면 서버가 뜨지 않는다).
-- 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 바뀐 경로만 CloudFront에서 무효화한다. `release.sh`는 HTML 진입 경로와 `/api/*`, `upload-data.sh`는 `/tiles/*`·`/api/*`·`/data/*`를 비운다. 외부 지도 타일(`/ign/*`, 최대 30일)·글꼴(`/fonts/*`)·타일 생성 코드(`/tiles/*`, 1일)를 같은 URL에서 바꾼 릴리스는 해당 경로를 직접 무효화한다. 브라우저에 이미 저장된 사본은 무효화되지 않는다.
+- 두 스크립트 모두 `WINEMAP_BUCKET`, `WINEMAP_INSTANCE`, `WINEMAP_DISTRIBUTION`(terraform output)이 필요하고, 배포가 끝나면 바뀐 경로만 CloudFront에서 무효화한다. `release.sh`는 HTML 진입 경로와 `/api/*`, `upload-data.sh`는 `/tiles/*`·`/api/*`·`/data/*`를 비운다. 글꼴(`/fonts/*`)·타일 생성 코드(`/tiles/*`, 1일)를 같은 URL에서 바꾼 릴리스는 해당 경로를 직접 무효화한다. 브라우저에 이미 저장된 사본은 무효화되지 않는다.
 - OS 보안 업데이트는 dnf-automatic, 서버 장애는 EC2 자동 복구.
+- 운영 루트 디스크는 2026-10-21 EC2 교체 없이 100 GiB로 온라인 증설했고 Terraform 기본값도 100이다. 디스크 변경 목적으로 전체 apply하지 않는다.
 - 문의: `/contact` 폼 -> `POST /api/contact`(JSON, 내용 2,000자, 같은 IP 시간당 5건·하루 전체 200건, 숨은 필드로 봇 차단, IP는 저장하지 않음) -> 서버 `/srv/winemap/contact`에 파일로 쓰고 1분마다 S3 `contact/`로 옮김(1년 뒤 자동 삭제). S3 사본이 기록 원본이다. 읽기: `AWS_PROFILE=sonju0427 WINEMAP_BUCKET=... deploy/contacts.sh`(새 문의만 출력, `.data/contact-inbox`에 보관). 로컬 서버는 `-contact-dir`(기본 `.data/contact`).
 - 문의 메일: `contact_notify_email`을 넣고 apply하면 `contact/*.json` 생성을 Lambda가 받아 `no-reply@winegis.com`에서 운영자에게 일반 텍스트 메일을 보낸다. 답장 주소는 문의의 `reply`가 형식에 맞는 이메일일 때만 Reply-To로 붙는다. 수신 주소는 sensitive 변수이며 저장소, 예시, 클라이언트, 응답에 넣지 않는다. 비어 있으면 SES·Lambda·S3 알림을 만들지 않는다. 고객 온보딩 메일도 같은 경로를 쓰며 받는 사람은 `kind`로 정해진다([결제 후 온보딩](#결제-후-온보딩)). `*.tfvars`는 gitignore다. 운영 적용은 별도 승인이며, 이 저장소의 배포 절차와 같이 plan을 확인한 뒤에만 한다.
 
@@ -549,7 +543,6 @@ CHROME=… node web/scripts/us-vineyards.mjs http://127.0.0.1:18093
 
 - 뉴질랜드 와인 GI 19곳과 남아공 Wine of Origin 이름 150곳을 **이름만** 싣는다. 공식 경계는 공개 라이선스를 확인하지 못해 커밋하지 않는다: [뉴질랜드](docs/new-zealand-sources-2026-12-23.md), [남아공](docs/south-africa-sources-2026-12-23.md).
 - 재현: `python3 scripts/build_origin_names.py`가 `scripts/origin_names.json`에서 카탈로그와 이름 지점을 만든다. `scripts/convert_official_boundaries.py`는 공식 경계를 검사해 git이 무시하는 `.tmp/`에만 쓴다.
-- (서버 중계 전용, 현재 웹은 쓰지 않음) 서버 환경변수 `LINZ_BASEMAPS_KEY`에 [LINZ Basemaps 개발자 키](https://basemaps.linz.govt.nz/docs/user-guide/_get-started/)를 넣으면 뉴질랜드 위성 배경이 LINZ 항공영상으로 바뀐다. 없으면 Esri 영상이다.
 
 #### 미국 전국 AVA (2026-12-22)
 
@@ -700,31 +693,6 @@ go run ./cmd/terrain-archives -workers 5 priorat
 ```sh
 CHROME=… node web/scripts/italy-terrain.mjs http://127.0.0.1:8090 .data/build/italy-terrain
 ```
-
-### 공통 지도 타일 캐시
-
-현재 웹은 이 중계를 쓰지 않는다(배경은 Esri·OpenFreeMap 직결). 배포 전에 열린 화면을 위해 서버 경로만 유지한다.
-IGN은 기존 `/ign/wmts`·`/ign/tms` 경로를, Esri World Imagery·USGS 위성/지형도·
-스페인 IGN PNOA/일반지도·ICGC 위성/일반지도는
-`/ign/maps/{provider}/{z}/{x}/{y}` 경로를 사용한다.
-제공자·레이어·줌·지역을 서버에서 검증하며 임의 URL 중계는 허용하지 않는다.
-스페인 일반 지도(`es-plan`, `galicia-plan`)는 [IGNBaseTodo WMTS](https://www.ign.es/wmts/ign-base?SERVICE=WMTS&REQUEST=GetCapabilities)의 GoogleMapsCompatible JPEG를 쓴다. 스페인 위성(`es-imagery`)도 PNOA WMTS JPEG를 쓰고, 카탈루냐 위성(`cat-imagery`)은 ICGC WMS JPEG를 쓴다. 피에몬테 위성(`it-piemonte-imagery`)은 WMS JPEG이고, 30일짜리 PNG 캐시와 섞이지 않게 URL에 `.jpg`를 붙인다. 토스카나 위성은 주 경계 밖이 투명해야 하므로 PNG를 유지한다. 오스트리아 위성(`at-imagery`)은 basemap.at WMTS JPEG이며, 국경 밖의 흰 부분은 서버가 투명하게 바꾸므로 국경 타일만 PNG로 나간다. 기존 WMS PNG와 캐시 키를 분리하며, WMS의 BBOX는 서버가 계산한다.
-
-캐시는 기존 `-ign-cache` 디렉터리 아래 유지되므로 배포·재시작으로 지워지지 않는다.
-조회한 정상 타일은 디스크에 보관하고 90일 이후 요청 시 갱신하며,
-갱신 실패 시 기존 타일을 제공한다. 만료는 삭제를 뜻하지 않는다.
-동시 동일 요청은 합치고 외부 요청 동시성은 IGN과 합쳐 32개로 제한한다.
-파일시스템 여유 공간이 10 GiB 미만이면 기존 캐시를 삭제하지 않고 새 파일 저장만
-중단한다(요청 자체는 중계). 이때 로그의 `map cache: skipping write`를 확인하고
-용량을 늘린다. 이는 무제한 저장이나 전 세계 모든 타일 사전 수집을 의미하지 않는다.
-
-운영 루트 디스크는 2026-10-21 EC2 교체 없이 100 GiB로 온라인 증설했다.
-Terraform 기본값도 100으로 맞췄지만 기존 user_data 차이로 EC2 교체 계획이
-나올 수 있으므로 디스크 변경 목적으로 전체 apply하지 않는다.
-
-검증: `go test -race ./internal/ign`, 웹 Vitest와 build,
-`CHROME=... node web/scripts/map-cache.mjs http://127.0.0.1:8101`.
-브라우저 스크립트는 web 디렉터리에서 실행한다.
 
 ## 리베라 델 두에로 3D 지형 (로컬 구현)
 

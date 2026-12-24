@@ -10,13 +10,13 @@ Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV�
 
 ## 측정 대상과 판정
 
-대상 25개는 `src/config.ts`에 있다. 모두 실제 데이터가 있는 타일이며 2026-12-23에 200 응답과 크기를 확인했다.
+대상 24개는 `src/config.ts`에 있다. 모두 실제 데이터가 있는 타일이며 2026-12-23(위성은 2026-12-24)에 200 응답과 크기를 확인했다.
 
 | 구성 요소 | 대상 | 정상 | 지연 | 장애 |
 | --- | --- | --- | --- | --- |
 | Web App & Core API | `winegis.com/`, `/api/version` | 1초 이하 | 3초 이하 | 3초 초과 |
 | Static Terrain & Vector Tiles | `tiles.winegis.com/current`의 8개 권역 지형 8개, 벡터 4개 | 300ms 미만 | 1초 이하 | 1초 초과 |
-| Satellite Imagery | Esri 직접 1개, 사이트 중계(`/ign/...`)로 받는 권역별 위성 8개 | 1초 이하 | 3초 이하 | 3초 초과 |
+| Satellite Imagery | 지도와 같은 Esri World Imagery CDN(`server.arcgisonline.com`, `{z}/{y}/{x}`)의 권역별 타일 8개 | 1초 이하 | 3초 이하 | 3초 초과 |
 | Dynamic Terrain Overlays | `/tiles/slope`, `/tiles/aspect` | 3초 이하 | 8초 이하 | 8초 초과 |
 
 - 200이 아닌 응답(204 포함), 빈 본문, 예상과 다른 `Content-Type`, 10초 무응답은 장애다. `/api/version`은 `commit`과 `data_version`도 있어야 한다.
@@ -25,6 +25,7 @@ Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV�
 - 정적 타일의 공유 캐시 유지 시간(`s-maxage`, 없으면 `max-age`)이 3600초보다 짧으면 표에 ⚠를 표시한다. 방문자는 타일을 정상으로 받으므로
   상태와 알림에는 반영하지 않는다. 타일 Worker의 7일 캐시 변경이 배포되기 전에는 모든 권역에 ⚠가 나온다.
 - 타일 Worker는 엣지 캐시에서 나온 응답에만 `cf-cache-status`를 붙이므로, 없으면 `MISS`로 센다.
+- Esri는 캐시 적중 여부를 알려 주지 않으므로 위성의 캐시 칸은 `–`이다. TTL은 `max-age`를 표시한다.
 - 가동률은 장애가 아닌 측정의 비율이다. 지연은 가동으로 센다. 날짜는 한국 시간이다.
 - 측정이 16분 넘게 없으면 페이지는 마지막 상태 대신 "측정이 멈춰 현재 상태를 알 수 없습니다"를 표시한다.
 
@@ -87,7 +88,7 @@ Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를
 
 ## 로컬 실행
 
-실제 운영 주소에 GET 25건을 보낸다. 분석 이벤트는 생기지 않는다.
+실제 운영 주소에 GET 24건을 보낸다. 분석 이벤트는 생기지 않는다.
 
 ```sh
 npm run dev -- --port 8788

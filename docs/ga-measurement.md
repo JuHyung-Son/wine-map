@@ -27,7 +27,7 @@
 | content_section_open | 투어/역사 열기, 등급·출처·연관 리외디 접힌 섹션 펼치기 | section |
 | contact_sent | 문의 API 성공 응답 후 | kind |
 | contact_error | 문의 API 실패 | kind, error_code=submission_failed |
-| map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회. 같은 출처 타일(`/tiles/*`, `/ign/maps/*`)은 서버·네트워크 오류를 재시도한 뒤에도 실패한 경우만 보낸다. | error_code, resource_type |
+| map_load_error | 지도 자원 오류, map/source별 페이지당 최초 1회. 같은 출처 타일(`/tiles/*`)은 서버·네트워크 오류를 재시도한 뒤에도 실패한 경우만 보낸다. | error_code, resource_type |
 | exception | 처리되지 않은 오류/Promise 실패, 페이지당 최대 10회. 브라우저의 무해한 ResizeObserver 알림(`resize_observer`)은 전송하지 않고 10회 상한에도 세지 않는다. WebGL2 미지원·컨텍스트 손실은 MapView가 잡아 같은 이벤트로 보내고 대체 UI를 보여 준다. | error_code, error_name, script_group. error_code 허용 값: webgl2_unavailable, extension, script_error, chunk_load, resize_observer, maplibre_uncaught, uncaught_error, unhandled_rejection. error_name 허용 값: TypeError, ReferenceError, RangeError, SyntaxError, EvalError, URIError, DOMException, AggregateError, Error, other(내장이 아닌 이름), none(이름 없음). script_group 허용 값: app_bundle(같은 출처 스크립트), maplibre, unknown(다른 출처), empty(브라우저가 파일을 알려주지 않음). MapView가 보내는 webgl2_unavailable에는 error_name·script_group이 없다. 원문 메시지·파일명·스택은 전송하지 않는다. |
 | webgl_fallback | WebGL 대체 화면에서 '브라우저에서 열기' 또는 '링크 복사' 클릭 | action=open/copy, result=requested(열기 요청; 외부 브라우저가 실제로 열렸는지는 알 수 없음)/success/error(복사 결과). URL은 전송하지 않는다. |
 | region_change, terrain_3d, analysis_layer, story_open, profile_draw, layer_toggle, guide_close | 기존 기능 상태 전환 | 기존 파라미터 유지 |

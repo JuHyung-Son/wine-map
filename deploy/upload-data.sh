@@ -24,6 +24,6 @@ aws s3 sync --only-show-errors .data/build "s3://$WINEMAP_BUCKET/data/$ver/"
 on_server "/usr/local/bin/winemap-data $ver"
 # The pipeline output is served at the same URLs in every version, as tiles and
 # through the API. /data/*.geojson ships with the web build but is included so a
-# data switch never mixes versions. /ign/* does not come from this data set.
+# data switch never mixes versions.
 invalidate_cdn '/tiles/*' '/api/*' '/data/*'
 echo "data version $ver"

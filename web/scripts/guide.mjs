@@ -12,7 +12,7 @@ const browser = await launch();
 const r = { errors: [] };
 const watch = (page) => {
   page.on("pageerror", (e) => r.errors.push(String(e)));
-  page.on("console", (m) => m.type() === "error" && !/geopf|\/ign\//.test(m.text()) && r.errors.push(m.text()));
+  page.on("console", (m) => m.type() === "error" && !/geopf/.test(m.text()) && r.errors.push(m.text()));
 };
 
 // 1. first visit: the welcome card, then every step
