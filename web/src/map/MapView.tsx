@@ -258,11 +258,11 @@ const VIEW_3D = { pitch: 60, bearing: -78 };
 
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-/** Move a boolean feature-state flag on the climat polygons from one id to another. */
-function setFillState(map: maplibregl.Map, key: "hover", from: string | null, to: string | null) {
+/** Moves the hover flag from one climat to another, on its polygons ("aoc") or its outline. */
+function moveHover(map: maplibregl.Map, sourceLayer: "aoc" | "outline", from: string | null, to: string | null) {
   if (from === to || !map.getSource("climats")) return;
-  if (from) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: from }, { [key]: false });
-  if (to) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: to }, { [key]: true });
+  if (from) map.setFeatureState({ source: "climats", sourceLayer, id: from }, { hover: false });
+  if (to) map.setFeatureState({ source: "climats", sourceLayer, id: to }, { hover: true });
 }
 
 export function MapView(props: Props) {
@@ -513,15 +513,14 @@ export function MapView(props: Props) {
     };
     const setHover = (id: string | null) => {
       if (id === hovered || !map.getLayer("aoc-hover")) return;
+      moveHover(map, "outline", hovered, id);
       hovered = id;
-      const f: maplibregl.FilterSpecification = ["==", ["get", "id"], id ?? NO_SELECTION];
-      map.setFilter("aoc-hover", f);
       // Fill only vineyard-sized climats: a village or regional AOC (or a
       // village's whole 1er area) covers kilometres and would flash across
       // the plain whenever the cursor crosses a gap between climats.
       const e = id ? state.current.entries.get(id) : undefined;
       const field = !!e && (e.grade === "premier" || e.grade === "grand") && e.kind !== "aggregate";
-      setFillState(map, "hover", hoverFill, field ? id : null);
+      moveHover(map, "aoc", hoverFill, field ? id : null);
       hoverFill = field ? id : null;
     };
     const showHover = (h: Hit | null) => {

@@ -263,7 +263,7 @@ export function climatSources(origin: string, elevation = FRANCE_ELEVATION) {
     climats: {
       type: "vector",
       tiles: [`${origin}/tiles/climats/{z}/{x}/{y}.mvt`],
-      // feature-state key for hover fills (see MapView setFillState)
+      // feature-state key for the climat hover (see MapView moveHover)
       promoteId: "id",
       minzoom: 5,
       maxzoom: 14,
@@ -364,6 +364,11 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
   const sat = base === "satellite";
   const layers: LayerSpecification[] = [];
   const gradesVis = o.layers.grades ? "visible" : "none";
+  // MapLibre builds one set of lines for layers that differ only in id and paint.
+  const outline = {
+    type: "line", minzoom: OUTLINE_ZOOM, source: "climats", "source-layer": "outline",
+    layout: { "line-join": "round", "line-cap": "round", "line-sort-key": ["get", "s"], visibility: gradesVis },
+  } satisfies Partial<LayerSpecification>;
   layers.push(...groundLayers(sat, o.layers));
   layers.push(
     {
@@ -402,11 +407,7 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
     },
     {
       id: "aoc-outline",
-      type: "line",
-      minzoom: OUTLINE_ZOOM,
-      source: "climats",
-      "source-layer": "outline",
-      layout: { "line-join": "round", "line-cap": "round", "line-sort-key": ["get", "s"], visibility: gradesVis },
+      ...outline,
       paint: {
         "line-color": sat ? C.parcel : C.ink,
         "line-opacity": 0.85,
@@ -414,14 +415,14 @@ function underLayers(base: Basemap, sel: string, o: Overlays): LayerSpecificatio
       },
     },
     {
+      // Switched on through feature-state as well: a new filter would rebuild every climats tile.
       id: "aoc-hover",
-      minzoom: OUTLINE_ZOOM,
-      type: "line",
-      source: "climats",
-      "source-layer": "outline",
-      filter: ["==", ["get", "id"], NO_SELECTION],
-      layout: { "line-join": "round" },
-      paint: { "line-color": sat ? C.hover : C.ink, "line-width": ["interpolate", ["linear"], ["get", "g"], 0, 0.8, 1, 1.1, 2, 1.6], "line-opacity": ["interpolate", ["linear"], ["get", "g"], 0, 0.5, 2, 0.85] },
+      ...outline,
+      paint: {
+        "line-color": sat ? C.hover : C.ink,
+        "line-width": ["interpolate", ["linear"], ["get", "g"], 0, 0.8, 1, 1.1, 2, 1.6],
+        "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], ["interpolate", ["linear"], ["get", "g"], 0, 0.5, 2, 0.85], 0],
+      },
     },
     {
       // climats picked for comparison: dashed white/ink ring
