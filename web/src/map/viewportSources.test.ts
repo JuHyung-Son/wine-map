@@ -8,7 +8,7 @@ import { DEFAULT_LAYERS } from "./extraLayers";
 import { compose, EMPTY_FC, EMPTY_PICK, satelliteStyle, type Overlays } from "./style";
 import { bindViewportSources, DATA_EXTENTS, deferLayers, fetchAVA, sourcesNear, VIEWPORT_SOURCES, type LoadedSources } from "./viewportSources";
 
-const files = import.meta.glob<string>("../../public/data/*.geojson", { query: "?raw", import: "default" });
+const files = import.meta.glob<string>(["../../public/data/*.geojson", "../../../content/us-avas.geojson"], { query: "?raw", import: "default" });
 const ORIGIN = "http://127.0.0.1:8090";
 const ids = (view: BBox, zoom: number) => sourcesNear(view, zoom).map(s => s.id).sort();
 const lazy = (id: string) => VIEWPORT_SOURCES.find(s => s.id === id)!;
@@ -68,15 +68,16 @@ afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("files loaded by view", () => {
   it("records an extent that contains every coordinate of each file", async () => {
-    for (const { url, id } of VIEWPORT_SOURCES.filter(s => s.id !== "ava")) {
-      const box = DATA_EXTENTS[url];
-      expect(box, id).toBeDefined();
+    const extents = Object.entries(DATA_EXTENTS).map(([url, box]) => [url, `../../public${url}`, box] as const);
+    expect(extents.map(([url]) => url)).toEqual(expect.arrayContaining(VIEWPORT_SOURCES.filter(s => s.id !== "ava").map(s => s.url)));
+    // The server adds this file to the AVAs of its own pipeline.
+    for (const [id, path, box] of [...extents, ["ava", "../../../content/us-avas.geojson", lazy("ava").extent] as const]) {
       const visit = (c: Position | Position[] | Position[][] | Position[][][]): void => {
         if (typeof c[0] !== "number") { for (const child of c) visit(child as Position[]); return; }
         const [x, y] = c as Position;
         if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) throw new Error(`${id}: ${x},${y} outside ${box}`);
       };
-      const { features } = JSON.parse(await files[`../../public${url}`]()) as FeatureCollection;
+      const { features } = JSON.parse(await files[path]()) as FeatureCollection;
       for (const { geometry } of features) if ("coordinates" in geometry) visit(geometry.coordinates);
     }
   });
