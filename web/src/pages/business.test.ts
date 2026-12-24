@@ -5,7 +5,7 @@ import { BUSINESS_PAGES } from "../brand";
 import { LANGUAGES, type Locale } from "../locale";
 import { previewPath } from "./Business";
 import copies from "./businessCopy.json";
-import { businessInquiry, fields } from "./businessInquiry";
+import { businessInquiry, fields, planOptions } from "./businessInquiry";
 
 const shell = '<html><head></head><body><div id="root"></div></body></html>';
 const html = pageHTML(shell, "/business");
@@ -17,13 +17,13 @@ it("publishes the English preview page and pricing without draft notes", () => {
   expect(SITEMAP_PATHS).toContain("/business");
   expect(html).toContain('<link rel="canonical" href="https://winegis.com/business"');
   expect(html).toContain("<title>3D Vineyard Maps for Wineries · WineGIS</title>");
-  expect(html).toContain('name="description" content="Embed an interactive 3D vineyard map on your winery website or open it on your tasting room iPad, from $39/mo with $0 setup."');
+  expect(html).toContain('name="description" content="Interactive 3D vineyard maps for your winery website and tasting room iPad. Free verified winery listing, or paid plans from $39/mo with $0 setup."');
   expect(html).toContain("<h1>Show buyers the land behind your wine in 3D</h1>");
   for (const price of [39, 79]) {
     expect(html).toContain(`$${price} / month`);
     expect(html).toContain(`$${price}0 / year`);
   }
-  expect(html).not.toContain("<dt>Setup fee</dt>");
+  expect(html.match(/<dt>Setup fee<\/dt><dd>\$0<\/dd>/g)).toHaveLength(1); // The free card only.
   expect(html.match(/<dt>Best for<\/dt>/g)).toHaveLength(2);
   expect(html).not.toContain("[need:");
   expect(html.match(/<(input|select|textarea)\b/g)).toHaveLength(9);
@@ -70,6 +70,19 @@ it("links the preview to its own unindexed page", () => {
 it.each(Object.keys(LANGUAGES) as Locale[])("addresses wineries only in %s", lang => {
   const page = pageHTML(shell, lang === "en" ? "/business" : `/${lang}/business`);
   expect(page).not.toMatch(/importer|importat|importad|importaci|importazi|portfolio|portefeuille|portafogli|catálogo|輸入|インポーター|ポートフォリオ|수입사|포트폴리오|\/p\//i);
+});
+
+it.each(Object.keys(LANGUAGES) as Locale[])("lists the free card, three plans and the region quote in %s", lang => {
+  const page = pageHTML(shell, lang === "en" ? "/business" : `/${lang}/business`), { free, region } = copies[lang];
+  expect([...page.matchAll(/<article.*?<h3>(.*?)<\/h3>/gs)].map(([, name]) => name)).toEqual(["Winery Free", "Winery Standard", "Winery Pro"]);
+  const banner = page.match(/<div class="business-region">.*?<\/a><\/div><\/div>/s)![0];
+  for (const value of ["Region / Trade Event", ...Object.values(region)]) expect(banner).toContain(value);
+  expect(region.note).toMatch(/\$500|500\u00a0\$/);
+  expect(page).toContain(`<a class="btn" href="#preview">${free.cta}</a>`);
+  expect(Object.keys(planOptions[lang])).toEqual(["free", "standard", "pro", "region", "unsure"]);
+  expect(planOptions[lang].free).toMatch(/^Winery Free \(/);
+  expect(planOptions[lang].region).toMatch(/^Region \/ Trade Event \(/);
+  expect(fields(lang).find(field => field.name === "plan")!.options).toEqual(Object.values(planOptions[lang]));
 });
 
 it("encodes the same subject and nine labeled lines for mail and clipboard", () => {
@@ -120,12 +133,12 @@ it("shares a large B2B card and the hreflang set across languages", () => {
     expect(page).not.toMatch(/singlefile/i);
   }
   expect(html).toContain('<meta property="og:title" content="3D Vineyard Maps for Wineries · WineGIS" />');
-  expect(html).toContain('<meta property="og:description" content="Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. From $39/mo, $0 setup." />');
+  expect(html).toContain('<meta property="og:description" content="Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. Free verified winery listing, or paid plans from $39/mo with $0 setup." />');
   expect(ko).toContain('<html lang="ko"');
   expect(ko).toContain('<link rel="canonical" href="https://winegis.com/ko/business"');
   expect(ko).toContain("<title>와이너리를 위한 3D 산지 지도 · WineGIS</title>");
   expect(ko).toContain('<meta property="og:locale" content="ko_KR" />');
-  expect(ko).toContain('<meta name="description" content="와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요." />');
+  expect(ko).toContain('<meta name="description" content="와이너리 웹사이트 임베드와 셀러도어 아이패드용 3D 지도. 무료 와이너리 인증부터 시작하거나, 셋업비 0원에 유료 요금제를 월 $39부터 이용하세요." />');
   expect(SITEMAP_PATHS).toContain("/ko/business");
   expect(sitemapXML()).toContain('<loc>https://winegis.com/ko/business</loc><xhtml:link rel="alternate" hreflang="fr" href="https://winegis.com/fr/business" />');
 });
@@ -135,8 +148,9 @@ it("prerenders SoftwareApplication offers and the visible FAQ as JSON-LD", () =>
   expect(data).toEqual(businessStructuredData("en"));
   const [app, faq] = data["@graph"];
   expect(app).toMatchObject({ "@type": "SoftwareApplication", name: "WineGIS for Wineries", applicationCategory: "BusinessApplication", inLanguage: "en" });
-  expect(app.offers.map((offer: {name: string; price: number}) => [offer.name, offer.price])).toEqual([["Winery Standard", 39], ["Winery Pro", 79]]);
-  for (const offer of app.offers) {
+  expect(app.offers.map((offer: {name: string; price: number}) => [offer.name, offer.price])).toEqual([["Winery Free", 0], ["Winery Standard", 39], ["Winery Pro", 79]]);
+  expect(app.offers[0].priceCurrency).toBe("USD");
+  for (const offer of app.offers.slice(1)) {
     expect(offer.priceCurrency).toBe("USD");
     expect(offer.priceSpecification.map((spec: {price: number}) => spec.price)).toEqual([offer.price, offer.price * 10, 0]);
   }
@@ -149,7 +163,7 @@ it("prerenders SoftwareApplication offers and the visible FAQ as JSON-LD", () =>
   const [koApp, koFaq] = koData["@graph"];
   expect(koApp).toMatchObject({ inLanguage: "ko", url: "https://winegis.com/ko/business" });
   expect(koFaq).toMatchObject({ "@type": "FAQPage", inLanguage: "ko" });
-  expect(koFaq.mainEntity).toHaveLength(4);
+  expect(koFaq.mainEntity).toHaveLength(5);
   expect(koFaq.mainEntity.map((q: {name: string; acceptedAnswer: {text: string}}) => [q.name, q.acceptedAnswer.text])).toEqual(copies.ko.faq);
   const koText = ko.replace(/<[^>]+>/g, "");
   for (const [question, answer] of copies.ko.faq) expect(koText).toContain(question), expect(koText).toContain(answer);
@@ -216,4 +230,16 @@ it.each(["fr", "it", "es", "ja"] as const)("translates every field of the page a
     expect(field.label).not.toBe(labels[index]);
     expect(field.options).toHaveLength(fields("en")[index].options.length);
   });
+});
+
+it.each([
+  ["fr", "gratuite", "Domaine ou organisation"], ["it", "gratuita", "Cantina o ente"], ["es", "gratuita", "Bodega u organización"],
+  ["en", "free", "Winery or organization"], ["ja", "無料", "ワイナリーまたは団体名"], ["ko", "무료", "와이너리 또는 기관명"],
+] as const)("mentions the free listing beside the paid starting price and welcomes organizations in %s", (lang, free, company) => {
+  const { subhead, description, ogDescription, ogAlt } = copies[lang];
+  for (const text of [subhead, description, ogDescription, ogAlt]) {
+    expect(text).toContain("39");
+    expect(text.toLowerCase()).toContain(free);
+  }
+  expect(fields(lang).find(field => field.name === "company")?.label).toBe(company);
 });

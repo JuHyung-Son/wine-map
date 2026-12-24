@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type MouseEvent } from "react";
 import copies from "./businessCopy.json";
 import { Plans } from "./BusinessPlans";
-import { businessInquiry, fields, support, type BusinessLang } from "./businessInquiry";
+import { businessInquiry, fields, planOptions, support, type BusinessLang, type PlanChoice } from "./businessInquiry";
 import { BUSINESS_PAGES } from "../brand";
 import { LANGUAGES } from "../locale";
 
@@ -25,7 +25,7 @@ function LivePreview({copy}: {copy: BusinessCopy}) {
   </section>;
 }
 
-function PreviewForm({copy}: {copy: BusinessCopy}) {
+function PreviewForm({copy, plan, onPlan}: {copy: BusinessCopy; plan: string; onPlan: (plan: string) => void}) {
   const lang = copy.lang as BusinessLang;
   const [draft, setDraft] = useState<ReturnType<typeof businessInquiry>>();
   const details = useRef<HTMLPreElement>(null);
@@ -64,7 +64,7 @@ function PreviewForm({copy}: {copy: BusinessCopy}) {
       {fields(lang).map(field => <label key={field.name}>
         <span>{field.label}{field.required && <strong aria-hidden="true"> *</strong>}</span>
         {field.type === "select" ?
-          <select name={field.name} defaultValue="">
+          <select name={field.name} {...(field.name === "plan" ? { value: plan, onChange: event => onPlan(event.currentTarget.value) } : { defaultValue: "" })}>
             <option value=""></option>
             {field.options.map(option => <option key={option}>{option}</option>)}
           </select> : field.type === "textarea" ?
@@ -102,6 +102,19 @@ const stepDiagrams = ([wine, vintage]: string[]) => [
 export function Business({lang = "en"}: {lang?: BusinessLang}) {
   const copy: BusinessCopy = copies[lang];
   const diagrams = stepDiagrams(copy.table);
+  const [plan, setPlan] = useState("");
+  const preview = useRef<HTMLElement>(null);
+
+  /** Selects the plan and glides to the form. Without JavaScript the link still jumps to #preview. */
+  function choosePlan(event: MouseEvent, choice: PlanChoice) {
+    setPlan(planOptions[lang][choice]);
+    if (!preview.current || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    preview.current.focus({ preventScroll: true });
+    preview.current.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  }
+
   return <div className="page business" lang={lang}>
     <header>
       <a className="brand" href={copy.home}>
@@ -191,16 +204,16 @@ export function Business({lang = "en"}: {lang?: BusinessLang}) {
           </li>)}
         </ol>
       </section>
-      <Plans copy={copy} />
+      <Plans copy={copy} onChoose={choosePlan} />
       {copy.faq.length > 0 && <section className="business-split">
         <h2>{copy.faqHeading}</h2>
         <div>{copy.faq.map(([question, answer]) => <details key={question}>
           <summary>{question}</summary><p>{answer}</p>
         </details>)}</div>
       </section>}
-      <section className="business-split" id="preview">
+      <section className="business-split" id="preview" ref={preview} tabIndex={-1}>
         <div><h2>{copy.formHeading}</h2><p>{copy.formLead}</p></div>
-        <div><PreviewForm copy={copy} /></div>
+        <div><PreviewForm copy={copy} plan={plan} onPlan={setPlan} /></div>
       </section>
     </main>
     <footer>

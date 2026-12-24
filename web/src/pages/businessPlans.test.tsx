@@ -64,7 +64,7 @@ function buttons(node: ReactNode): ReactElement<ButtonProps>[] {
 async function plansPage(lang: BusinessLang = "en", signal = new AbortController().signal) {
   let cycle: Cycle = "monthly", completed = false;
   const openCheckout = await loadCheckout(signal, () => { completed = true; });
-  const view = () => PlansView({ copy: copies[lang], cycle, onCycle: next => { cycle = next; }, openCheckout, completed });
+  const view = () => PlansView({ copy: copies[lang], onChoose: () => {}, cycle, onCycle: next => { cycle = next; }, openCheckout, completed });
   const name = (button: ReactElement<ButtonProps>) => button.props["aria-label"] ?? text(button);
   return {
     html: () => renderToStaticMarkup(view()),
@@ -77,7 +77,9 @@ async function plansPage(lang: BusinessLang = "en", signal = new AbortController
   };
 }
 
-const cards = (html: string) => html.match(/<article.*?<\/article>/gs)!;
+const allCards = (html: string) => html.match(/<article.*?<\/article>/gs)!;
+/** The paid plans; the free card comes first. */
+const cards = (html: string) => allCards(html).slice(1);
 const priceRows = (card: string) => [...card.match(/<dl class="business-prices">(.*?)<\/dl>/s)![1].matchAll(/<div>(.*?)<\/div>/gs)]
   .map(([, row]) => [...row.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)].map(([, value]) => value));
 
@@ -100,6 +102,16 @@ it.each([
 
   page.click(monthly);
   expect(cards(page.html()).map(priceRows)).toEqual([0, 1].map(i => [[perMonth[i]], [perYear[i]]]));
+});
+
+it.each(["en", "ko"] as const)("keeps the free card at $0 in both cycles and out of the checkout in %s", async lang => {
+  stubBrowser(json(config()));
+  const page = await plansPage(lang), { billing, free } = copies[lang];
+  const before = allCards(page.html())[0];
+  expect(priceRows(before)).toEqual([["$0"], [free.noPayment]]);
+  expect(before).not.toContain("<button");
+  page.click(`${billing.yearly} ${billing.free}`);
+  expect(allCards(page.html())[0]).toBe(before);
 });
 
 it.each([

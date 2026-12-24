@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import type { BusinessCopy } from "./Business";
-import { support, type BusinessLang } from "./businessInquiry";
+import { FREE_PLAN, REGION_PLAN, support, type BusinessLang, type PlanChoice } from "./businessInquiry";
 import { loadCheckout, openOnboarding, type Cycle, type OpenCheckout, type Plan } from "./paddleCheckout";
 
 const planIds: Plan[] = ["standard", "pro"];
@@ -8,8 +8,12 @@ const cycles: Cycle[] = ["monthly", "yearly"];
 
 const reveal = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center" });
 
+type OnChoose = (event: MouseEvent, choice: PlanChoice) => void;
+
 type PlansProps = {
   copy: BusinessCopy;
+  /** Opens the inquiry form with this plan selected. */
+  onChoose: OnChoose;
   cycle: Cycle;
   onCycle: (cycle: Cycle) => void;
   /** Set once Paddle is ready. Without it the cards offer only the preview. */
@@ -18,8 +22,9 @@ type PlansProps = {
   completed: boolean;
 };
 
-export function PlansView({copy, cycle, onCycle, openCheckout, completed}: PlansProps) {
-  const {billing} = copy;
+export function PlansView({copy, onChoose, cycle, onCycle, openCheckout, completed}: PlansProps) {
+  const {billing, free, region} = copy;
+  const span = {gridRow: `span ${copy.rows.length + 4}`};
   const chosenFirst: Cycle[] = cycle === "monthly" ? ["monthly", "yearly"] : ["yearly", "monthly"];
   return <section id="plans">
     <div role="status">
@@ -36,7 +41,21 @@ export function PlansView({copy, cycle, onCycle, openCheckout, completed}: Plans
       </button>)}
     </div>
     <div className="business-plans">
-      {copy.plans.slice(1, 3).map((plan, index) => <article key={plan} style={{gridRow: `span ${copy.rows.length + 4}`}}>
+      <article style={span}>
+        <h3>{FREE_PLAN}</h3>
+        <dl className="business-prices">
+          <div><dt>{free.price}</dt><dd>{free.amount}</dd></div>
+          <div><dt>{free.payment}</dt><dd>{free.noPayment}</dd></div>
+        </dl>
+        <div className="business-actions">
+          <a className="btn" href="#preview" onClick={event => onChoose(event, "free")}>{free.cta}</a>
+        </div>
+        <dl>
+          <div><dt>{free.setup}</dt><dd>{free.amount}</dd></div>
+          <div className="business-included"><dt>{free.included}</dt><dd>{free.badge[0]}<span className="business-badge">Verified by winery</span>{free.badge[1]}</dd></div>
+        </dl>
+      </article>
+      {copy.plans.slice(1, 3).map((plan, index) => <article key={plan} style={span}>
         <h3>{plan}</h3>
         <dl className="business-prices">
           {chosenFirst.map(key => {
@@ -61,12 +80,26 @@ export function PlansView({copy, cycle, onCycle, openCheckout, completed}: Plans
         </dl>
       </article>)}
     </div>
+    <div className="business-region">
+      <div>
+        <p className="business-region-eyebrow">{region.eyebrow}</p>
+        <h3>{REGION_PLAN}</h3>
+        <p>{region.text}</p>
+      </div>
+      <div className="business-region-cta">
+        <div>
+          <p className="business-region-price">{region.price}</p>
+          <p className="business-region-note">{region.note}</p>
+        </div>
+        <a className="btn" href="#preview" onClick={event => onChoose(event, "region")}>{region.cta}</a>
+      </div>
+    </div>
     <p>{copy.addons}</p>
     <small>{copy.footnote}</small>
   </section>;
 }
 
-export function Plans({copy}: {copy: BusinessCopy}) {
+export function Plans({copy, onChoose}: {copy: BusinessCopy; onChoose: OnChoose}) {
   const [cycle, setCycle] = useState<Cycle>("monthly");
   const [openCheckout, setOpenCheckout] = useState<OpenCheckout>();
   const [completed, setCompleted] = useState(false);
@@ -79,5 +112,5 @@ export function Plans({copy}: {copy: BusinessCopy}) {
     });
     return () => controller.abort();
   }, [copy.lang]);
-  return <PlansView copy={copy} cycle={cycle} onCycle={setCycle} openCheckout={openCheckout} completed={completed} />;
+  return <PlansView copy={copy} onChoose={onChoose} cycle={cycle} onCycle={setCycle} openCheckout={openCheckout} completed={completed} />;
 }

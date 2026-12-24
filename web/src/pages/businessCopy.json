@@ -2,7 +2,7 @@
   "fr": {
     "eyebrow": "Every wine has a place.",
     "headline": "Montrez en 3D le terroir de vos vins",
-    "subhead": "Présentez votre domaine sur une carte, sur votre site web comme sur l’iPad de votre salle de dégustation. Les offres pour domaines commencent à 39 $ par mois et comprennent une fiche “Verified by winery” sur WineGIS.",
+    "subhead": "Présentez votre domaine sur une carte, sur votre site web comme sur l’iPad de votre salle de dégustation. Commencez par une fiche “Verified by winery” gratuite sur WineGIS, ou choisissez une offre payante dès 39 $ par mois.",
     "primary": "Demander un aperçu gratuit",
     "secondary": "Essayer la carte",
     "proof": [
@@ -67,7 +67,7 @@
       ]
     ],
     "pricingHeading": "Un abonnement simple, sans frais de mise en service",
-    "value": "Avec le paiement annuel, deux mois sont offerts sur toutes les offres.",
+    "value": "Avec le paiement annuel, deux mois sont offerts sur toutes les offres payantes.",
     "plans": [
       "Fonctionnalité",
       "Winery Standard",
@@ -144,6 +144,26 @@
         "after": " et nous la configurerons avec vous."
       }
     },
+    "free": {
+      "price": "Prix",
+      "amount": "0 $",
+      "payment": "Paiement",
+      "noPayment": "Aucune coordonnée bancaire demandée",
+      "cta": "Demander ma fiche gratuite",
+      "setup": "Frais de mise en service",
+      "included": "Inclus",
+      "badge": [
+        "Badge ",
+        ", profil de base de producteur vérifié sur la carte 3D publique et lien vers votre site officiel. Passez à Standard ou Pro quand vous le souhaitez."
+      ]
+    },
+    "region": {
+      "eyebrow": "Associations viticoles · Dégustations professionnelles",
+      "text": "Une formule pour les associations viticoles et les dégustations professionnelles. Contactez-nous et nous établirons un devis adapté à votre projet.",
+      "price": "Sur devis",
+      "note": "Ponctuel, à partir de 500 $",
+      "cta": "Demander un devis"
+    },
     "addons": "Votre région n’est pas encore couverte ou vous souhaitez une vidéo de survol en 3D ? Indiquez-le dans le formulaire d’aperçu pour recevoir un devis ponctuel.",
     "footnote": "WineGIS n’affiche ni publicité ni classement payant. La mention Verified by winery signale les données confirmées par le producteur, à côté des sources géographiques officielles.",
     "faqHeading": "Questions fréquentes",
@@ -154,11 +174,15 @@
       ],
       [
         "Peut-on utiliser WineGIS sur l’iPad d’une salle de dégustation ?",
-        "Oui. Chaque offre pour domaine comprend une adresse dédiée /w/votre-domaine avec un mode plein écran pour les iPad et tablettes du caveau, sans application à installer ni compte à créer."
+        "Oui. Les offres Winery Standard et Winery Pro comprennent une adresse dédiée /w/votre-domaine avec un mode plein écran pour les iPad et tablettes du caveau, sans application à installer ni compte à créer."
       ],
       [
         "Y a-t-il des frais de mise en service ou un engagement minimal ?",
-        "Non. Les deux offres sont sans frais de mise en service (0 $). Choisissez une facturation mensuelle résiliable à tout moment ou une facturation annuelle avec deux mois offerts."
+        "Non. Winery Free est gratuite et les deux offres payantes sont sans frais de mise en service (0 $). Choisissez une facturation mensuelle résiliable à tout moment ou une facturation annuelle avec deux mois offerts."
+      ],
+      [
+        "Peut-on figurer gratuitement sur WineGIS ?",
+        "Oui. Winery Free comprend le badge Verified by winery, un profil de base de producteur vérifié sur la carte 3D publique et un lien vers votre site officiel. Aucune coordonnée bancaire n’est demandée."
       ],
       [
         "La mention Verified by winery est-elle une publicité payante sur WineGIS ?",
@@ -169,9 +193,9 @@
     "formLead": "Indiquez-nous où se trouvent vos vignobles. Nous vérifierons les données disponibles et vous répondrons depuis support@winegis.com sous deux jours ouvrés.",
     "lang": "fr",
     "title": "Cartes 3D pour domaines viticoles · WineGIS",
-    "description": "Intégrez une carte 3D interactive de vos vignobles à votre site ou à l’iPad de votre salle de dégustation. Dès 39 $ par mois, sans frais de mise en service.",
+    "description": "Vos vignobles en 3D sur votre site et l’iPad du caveau. Fiche vérifiée gratuite, ou offres payantes dès 39 $ par mois, sans frais de mise en service.",
     "ogTitle": "Cartes 3D pour domaines viticoles · WineGIS",
-    "ogDescription": "Cartes 3D interactives pour Shopify, Commerce7 et l’iPad du caveau. Dès 39 $ par mois, sans frais de mise en service.",
+    "ogDescription": "Cartes 3D interactives pour Shopify, Commerce7 et l’iPad du caveau. Fiche vérifiée gratuite, ou offres payantes dès 39 $ par mois, sans frais de mise en service.",
     "map": "Carte",
     "nav": [
       "Aperçu",
@@ -228,12 +252,12 @@
       "Vin",
       "Millésime"
     ],
-    "ogAlt": "Cartes 3D de vignobles · Dès 39 $ par mois, sans frais de mise en service"
+    "ogAlt": "Cartes 3D de vignobles · Fiche vérifiée gratuite, ou offres payantes dès 39 $ par mois, sans frais de mise en service"
   },
   "it": {
     "eyebrow": "Every wine has a place.",
     "headline": "Mostra in 3D la terra da cui nasce il tuo vino",
-    "subhead": "Porta la tua tenuta su una mappa, sul sito web e sull’iPad della sala degustazione. I piani per cantine partono da 39 $ al mese e includono una scheda “Verified by winery” su WineGIS.",
+    "subhead": "Porta la tua tenuta su una mappa, sul sito web e sull’iPad della sala degustazione. Inizia con una scheda “Verified by winery” gratuita su WineGIS, oppure scegli un piano a pagamento da 39 $ al mese.",
     "primary": "Richiedi un’anteprima gratuita",
     "secondary": "Prova la mappa",
     "proof": [
@@ -298,7 +322,7 @@
       ]
     ],
     "pricingHeading": "Un abbonamento semplice, senza costi di attivazione",
-    "value": "Con il pagamento annuale, due mesi sono gratuiti con qualsiasi piano.",
+    "value": "Con il pagamento annuale, due mesi sono gratuiti con qualsiasi piano a pagamento.",
     "plans": [
       "Funzionalità",
       "Winery Standard",
@@ -375,6 +399,26 @@
         "after": " e la configureremo insieme."
       }
     },
+    "free": {
+      "price": "Prezzo",
+      "amount": "0 $",
+      "payment": "Pagamento",
+      "noPayment": "Nessun dato di pagamento richiesto",
+      "cta": "Richiedi la scheda gratuita",
+      "setup": "Costi di attivazione",
+      "included": "Incluso",
+      "badge": [
+        "Badge ",
+        ", profilo base di produttore verificato sulla mappa 3D pubblica e link al tuo sito ufficiale. Puoi passare a Standard o Pro quando vuoi."
+      ]
+    },
+    "region": {
+      "eyebrow": "Consorzi e associazioni · Degustazioni professionali",
+      "text": "Una soluzione per consorzi, associazioni di zona e degustazioni professionali. Contattaci e prepareremo un preventivo in base al progetto.",
+      "price": "Su preventivo",
+      "note": "Una tantum, da 500 $",
+      "cta": "Richiedi un preventivo"
+    },
     "addons": "La tua zona non è ancora coperta o desideri un video di sorvolo in 3D? Scrivilo nel modulo di anteprima per ricevere un preventivo una tantum.",
     "footnote": "WineGIS non ospita pubblicità né classifiche a pagamento. Verified by winery contrassegna i dati confermati dal produttore, accanto alle fonti geografiche ufficiali.",
     "faqHeading": "Domande frequenti",
@@ -385,11 +429,15 @@
       ],
       [
         "Possiamo usare WineGIS sull’iPad della sala degustazione?",
-        "Sì. Ogni piano per cantine include un indirizzo dedicato /w/la-tua-cantina con modalità a schermo intero per iPad e tablet, senza app da installare e senza accesso."
+        "Sì. Winery Standard e Winery Pro includono un indirizzo dedicato /w/la-tua-cantina con modalità a schermo intero per iPad e tablet, senza app da installare e senza accesso."
       ],
       [
         "Ci sono costi di attivazione o una durata minima?",
-        "No. Entrambi i piani hanno 0 $ di costi di attivazione. Puoi scegliere la fatturazione mensile, con disdetta in qualsiasi momento, o quella annuale con due mesi gratis."
+        "No. Winery Free è gratuito ed entrambi i piani a pagamento hanno 0 $ di costi di attivazione. Puoi scegliere la fatturazione mensile, con disdetta in qualsiasi momento, o quella annuale con due mesi gratis."
+      ],
+      [
+        "Una cantina può essere presente gratuitamente su WineGIS?",
+        "Sì. Winery Free include il badge Verified by winery, un profilo base di produttore verificato sulla mappa 3D pubblica e un link al tuo sito ufficiale. Non serve alcun dato di pagamento."
       ],
       [
         "Verified by winery è pubblicità a pagamento su WineGIS?",
@@ -400,9 +448,9 @@
     "formLead": "Raccontaci dove si trovano i tuoi vigneti. Verificheremo i dati disponibili e ti risponderemo da support@winegis.com entro due giorni lavorativi.",
     "lang": "it",
     "title": "Mappe 3D dei vigneti per cantine · WineGIS",
-    "description": "Inserisci una mappa 3D interattiva dei vigneti nel sito della cantina o sull’iPad della sala degustazione. Da 39 $ al mese, senza costi di attivazione.",
+    "description": "Vigneti in 3D sul tuo sito e sull’iPad in sala degustazione. Scheda verificata gratuita, o piani a pagamento da 39 $ al mese, senza costi di attivazione.",
     "ogTitle": "Mappe 3D dei vigneti per cantine · WineGIS",
-    "ogDescription": "Mappe 3D interattive per Shopify, Commerce7 e l’iPad della sala degustazione. Da 39 $ al mese, senza costi di attivazione.",
+    "ogDescription": "Mappe 3D interattive per Shopify, Commerce7 e l’iPad della sala degustazione. Scheda verificata gratuita, o piani a pagamento da 39 $ al mese, senza costi di attivazione.",
     "map": "Mappa",
     "nav": [
       "Anteprima",
@@ -459,12 +507,12 @@
       "Vino",
       "Annata"
     ],
-    "ogAlt": "Mappe 3D di vigneti · Da 39 $ al mese, senza costi di attivazione"
+    "ogAlt": "Mappe 3D di vigneti · Scheda verificata gratuita, o piani a pagamento da 39 $ al mese, senza costi di attivazione"
   },
   "es": {
     "eyebrow": "Every wine has a place.",
     "headline": "Muestre en 3D la tierra que hay detrás de sus vinos",
-    "subhead": "Lleve su bodega a un mapa, en su sitio web y en el iPad de la sala de catas. Los planes para bodegas empiezan en 39 $ al mes e incluyen una ficha “Verified by winery” en WineGIS.",
+    "subhead": "Lleve su bodega a un mapa, en su sitio web y en el iPad de la sala de catas. Empiece con una ficha “Verified by winery” gratuita en WineGIS o elija un plan de pago desde 39 $ al mes.",
     "primary": "Solicitar una vista previa gratis",
     "secondary": "Probar el mapa",
     "proof": [
@@ -529,7 +577,7 @@
       ]
     ],
     "pricingHeading": "Una suscripción sencilla, sin cuota de alta",
-    "value": "Con el pago anual, dos meses son gratis en cualquier plan.",
+    "value": "Con el pago anual, dos meses son gratis en cualquier plan de pago.",
     "plans": [
       "Función",
       "Winery Standard",
@@ -606,6 +654,26 @@
         "after": " y lo configuraremos con usted."
       }
     },
+    "free": {
+      "price": "Precio",
+      "amount": "0 $",
+      "payment": "Pago",
+      "noPayment": "Sin datos de pago",
+      "cta": "Solicitar ficha gratuita",
+      "setup": "Cuota de alta",
+      "included": "Incluye",
+      "badge": [
+        "Distintivo ",
+        ", perfil básico de productor verificado en el mapa 3D público y enlace a su sitio web oficial. Puede pasar a Standard o Pro cuando quiera."
+      ]
+    },
+    "region": {
+      "eyebrow": "Asociaciones regionales · Catas profesionales",
+      "text": "Una opción para asociaciones de regiones vinícolas y catas profesionales. Escríbanos y le prepararemos un presupuesto según el alcance.",
+      "price": "Presupuesto a medida",
+      "note": "Pago único, desde 500 $",
+      "cta": "Solicitar presupuesto"
+    },
     "addons": "¿Su región aún no está cubierta o quiere un vídeo de sobrevuelo en 3D? Indíquelo en el formulario de vista previa y le enviaremos un presupuesto único.",
     "footnote": "WineGIS no muestra publicidad ni clasificaciones de pago. Verified by winery señala los datos confirmados por el productor, junto a las fuentes geográficas oficiales.",
     "faqHeading": "Preguntas frecuentes",
@@ -616,11 +684,15 @@
       ],
       [
         "¿Podemos usar WineGIS en el iPad de la sala de catas?",
-        "Sí. Todos los planes para bodegas incluyen una dirección propia /w/su-bodega con modo de pantalla completa para iPad y tabletas, sin instalar aplicaciones ni iniciar sesión."
+        "Sí. Winery Standard y Winery Pro incluyen una dirección propia /w/su-bodega con modo de pantalla completa para iPad y tabletas, sin instalar aplicaciones ni iniciar sesión."
       ],
       [
         "¿Hay cuota de alta o permanencia mínima?",
-        "No. Ambos planes tienen una cuota de alta de 0 $. Puede elegir la facturación mensual, que se cancela cuando quiera, o la anual con dos meses gratis."
+        "No. Winery Free es gratis y ambos planes de pago tienen una cuota de alta de 0 $. Puede elegir la facturación mensual, que se cancela cuando quiera, o la anual con dos meses gratis."
+      ],
+      [
+        "¿Puede una bodega aparecer gratis en WineGIS?",
+        "Sí. Winery Free incluye el distintivo Verified by winery, un perfil básico de productor verificado en el mapa 3D público y un enlace a su sitio web oficial. No se piden datos de pago."
       ],
       [
         "¿Verified by winery es publicidad de pago en WineGIS?",
@@ -631,9 +703,9 @@
     "formLead": "Cuéntenos dónde están sus viñedos. Comprobaremos los datos disponibles y le responderemos desde support@winegis.com en un plazo de dos días laborables.",
     "lang": "es",
     "title": "Mapas 3D de viñedos para bodegas · WineGIS",
-    "description": "Inserte un mapa 3D interactivo de sus viñedos en su sitio web o en el iPad de la sala de catas. Desde 39 $ al mes, sin cuota de alta.",
+    "description": "Sus viñedos en 3D en su sitio web y en el iPad de la sala de catas. Ficha verificada gratuita, o planes de pago desde 39 $ al mes, sin cuota de alta.",
     "ogTitle": "Mapas 3D de viñedos para bodegas · WineGIS",
-    "ogDescription": "Mapas 3D interactivos para Shopify, Commerce7 y el iPad de la sala de catas. Desde 39 $ al mes, sin cuota de alta.",
+    "ogDescription": "Mapas 3D interactivos para Shopify, Commerce7 y el iPad de la sala de catas. Ficha verificada gratuita, o planes de pago desde 39 $ al mes, sin cuota de alta.",
     "map": "Mapa",
     "nav": [
       "Vista previa",
@@ -690,12 +762,12 @@
       "Vino",
       "Añada"
     ],
-    "ogAlt": "Mapas 3D de viñedos · Desde 39 $ al mes, sin cuota de alta"
+    "ogAlt": "Mapas 3D de viñedos · Ficha verificada gratuita, o planes de pago desde 39 $ al mes, sin cuota de alta"
   },
   "en": {
     "eyebrow": "Every wine has a place.",
     "headline": "Show buyers the land behind your wine in 3D",
-    "subhead": "Map your estate on your website and tasting room iPad. Winery plans start at $39 a month and include a “Verified by winery” listing on WineGIS.",
+    "subhead": "Map your estate on your website and tasting room iPad. Start with a free “Verified by winery” listing on WineGIS, or choose a paid plan from $39 a month.",
     "primary": "Request a free preview",
     "secondary": "Try the live map",
     "proof": [
@@ -760,7 +832,7 @@
       ]
     ],
     "pricingHeading": "Simple subscription pricing with no setup fee",
-    "value": "Pay annually for two months free on any plan.",
+    "value": "Pay annually for two months free on any paid plan.",
     "plans": [
       "Feature",
       "Winery Standard",
@@ -837,6 +909,26 @@
         "after": " and we will set it up with you."
       }
     },
+    "free": {
+      "price": "Price",
+      "amount": "$0",
+      "payment": "Payment",
+      "noPayment": "No payment details needed",
+      "cta": "Claim your free listing",
+      "setup": "Setup fee",
+      "included": "Included",
+      "badge": [
+        "",
+        " badge, a basic verified producer profile on the public 3D map, and a link to your official website. Upgrade to Standard or Pro anytime."
+      ]
+    },
+    "region": {
+      "eyebrow": "Regional associations · Trade tastings",
+      "text": "For regional wine associations and trade tasting events. Get in touch and we will quote to fit your scope.",
+      "price": "Custom quote",
+      "note": "One-time from $500",
+      "cta": "Request a quote"
+    },
     "addons": "Need new terrain built for an uncovered region or a 3D flyover video? Ask in the preview form for a one-time add-on quote.",
     "footnote": "WineGIS carries no display ads or paid rankings. Verified by winery marks producer-confirmed data alongside official geographic sources.",
     "faqHeading": "Common Questions",
@@ -847,11 +939,15 @@
       ],
       [
         "Can we use WineGIS as a tasting room iPad map?",
-        "Yes. Every winery plan includes a dedicated /w/your-winery path with fullscreen mode for cellar door iPads and tablets, with no app install and no login wall."
+        "Yes. Winery Standard and Winery Pro both include a dedicated /w/your-winery path with fullscreen mode for cellar door iPads and tablets, with no app install and no login wall."
       ],
       [
         "Is there a setup fee or minimum contract?",
-        "No. Both plans have a $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
+        "No. Winery Free costs nothing. Both paid plans have a $0 setup fee and month-to-month billing you can cancel anytime, or annual billing with two months free."
+      ],
+      [
+        "Can a winery be listed for free?",
+        "Yes. Winery Free includes the Verified by winery badge, a basic verified producer profile on the public 3D map, and a link to your official website. No payment details are needed."
       ],
       [
         "Does Verified by winery mean paid advertising on WineGIS?",
@@ -862,9 +958,9 @@
     "formLead": "Tell us where your vineyards sit. We will check data coverage and reply from support@winegis.com within two business days.",
     "lang": "en",
     "title": "3D Vineyard Maps for Wineries · WineGIS",
-    "description": "Embed an interactive 3D vineyard map on your winery website or open it on your tasting room iPad, from $39/mo with $0 setup.",
+    "description": "Interactive 3D vineyard maps for your winery website and tasting room iPad. Free verified winery listing, or paid plans from $39/mo with $0 setup.",
     "ogTitle": "3D Vineyard Maps for Wineries · WineGIS",
-    "ogDescription": "Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. From $39/mo, $0 setup.",
+    "ogDescription": "Interactive 3D terrain embeds for Shopify, Commerce7, and cellar door iPads. Free verified winery listing, or paid plans from $39/mo with $0 setup.",
     "map": "Map",
     "nav": [
       "Live preview",
@@ -921,12 +1017,12 @@
       "Wine",
       "Vintage"
     ],
-    "ogAlt": "3D Vineyard Maps · From $39/mo, $0 Setup · winegis.com/business"
+    "ogAlt": "3D Vineyard Maps · Free verified winery listing, or paid plans from $39/mo with $0 setup · winegis.com/business"
   },
   "ja": {
     "eyebrow": "Every wine has a place.",
     "headline": "ワインが育った土地を、3Dでお客様に",
-    "subhead": "ワイナリーの畑を地図にして、ウェブサイトやテイスティングルームのiPadで見せられます。ワイナリー向けプランは月額$39から。WineGISの「Verified by winery」掲載も含まれます。",
+    "subhead": "ワイナリーの畑を地図にして、ウェブサイトやテイスティングルームのiPadで見せられます。まずはWineGISの「Verified by winery」無料掲載から。有料プランは月額$39からです。",
     "primary": "無料プレビューを申し込む",
     "secondary": "地図を試す",
     "proof": [
@@ -991,7 +1087,7 @@
       ]
     ],
     "pricingHeading": "初期費用なしのシンプルな料金プラン",
-    "value": "どのプランも、年払いなら2か月分が無料です。",
+    "value": "有料プランは、年払いなら2か月分が無料です。",
     "plans": [
       "項目",
       "Winery Standard",
@@ -1068,6 +1164,26 @@
         "after": " までご連絡ください。設定をお手伝いします。"
       }
     },
+    "free": {
+      "price": "料金",
+      "amount": "$0",
+      "payment": "お支払い",
+      "noPayment": "お支払い情報の登録は不要",
+      "cta": "無料掲載を申し込む",
+      "setup": "初期費用",
+      "included": "含まれる内容",
+      "badge": [
+        "",
+        " バッジ、公開3D地図の基本的な認証済み生産者プロフィール、公式ウェブサイトへのリンク。StandardやProへはいつでもアップグレードできます。"
+      ]
+    },
+    "region": {
+      "eyebrow": "産地協会・業界向け試飲会",
+      "text": "産地協会や業界向け試飲会のためのプランです。お問い合わせいただければ、内容に合わせてお見積もりします。",
+      "price": "個別見積もり",
+      "note": "1回 $500〜",
+      "cta": "見積もりを依頼"
+    },
     "addons": "未対応の産地の地形制作や、3Dフライオーバー動画をご希望ですか？プレビュー申込フォームにご記入いただければ、単発料金のお見積もりをお送りします。",
     "footnote": "WineGISにはディスプレイ広告も有料ランキングもありません。Verified by winery は、公式の地理データとともに、生産者本人が確認した情報であることを示します。",
     "faqHeading": "よくある質問",
@@ -1078,11 +1194,15 @@
       ],
       [
         "テイスティングルームのiPadでWineGISを使えますか？",
-        "はい。ワイナリー向けの全プランに、iPadやタブレットで全画面表示できる専用アドレス /w/ワイナリー名 が含まれます。アプリのインストールもログインも不要です。"
+        "はい。Winery StandardとWinery Proに、iPadやタブレットで全画面表示できる専用アドレス /w/ワイナリー名 が含まれます。アプリのインストールもログインも不要です。"
       ],
       [
         "初期費用や最低契約期間はありますか？",
-        "ありません。どちらのプランも初期費用$0です。いつでも解約できる月払いか、2か月分が無料になる年払いを選べます。"
+        "ありません。Winery Freeは無料で、2つの有料プランも初期費用$0です。有料プランは、いつでも解約できる月払いか、2か月分が無料になる年払いを選べます。"
+      ],
+      [
+        "ワイナリーを無料で掲載できますか？",
+        "はい。Winery Freeには、Verified by winery バッジ、公開3D地図の基本的な認証済み生産者プロフィール、公式ウェブサイトへのリンクが含まれます。お支払い情報の登録は不要です。"
       ],
       [
         "Verified by winery はWineGISの有料広告ですか？",
@@ -1093,9 +1213,9 @@
     "formLead": "畑の場所をお知らせください。データの対応状況を確認し、2営業日以内に support@winegis.com からご返信します。",
     "lang": "ja",
     "title": "ワイナリー向け3Dワイン産地地図 · WineGIS",
-    "description": "操作できる3Dの畑地図を、ワイナリーのウェブサイトやテイスティングルームのiPadに。月額$39から、初期費用$0。",
+    "description": "操作できる3Dの畑地図を、ワイナリーのウェブサイトやテイスティングルームのiPadに。認証掲載は無料、有料プランは月額$39から、初期費用$0。",
     "ogTitle": "ワイナリー向け3Dワイン産地地図 · WineGIS",
-    "ogDescription": "Shopify、Commerce7、テイスティングルームのiPadで使える3D地図。月額$39から、初期費用$0。",
+    "ogDescription": "Shopify、Commerce7、テイスティングルームのiPadで使える3D地図。認証掲載は無料、有料プランは月額$39から、初期費用$0。",
     "map": "地図",
     "nav": [
       "プレビュー",
@@ -1152,12 +1272,12 @@
       "ワイン",
       "ヴィンテージ"
     ],
-    "ogAlt": "畑の3D地図 · 月額$39から、初期費用$0"
+    "ogAlt": "畑の3D地図 · 認証掲載は無料、有料プランは月額$39から、初期費用$0"
   },
   "ko": {
     "eyebrow": "Every wine has a place.",
     "headline": "바이어와 고객에게 와인이 자란 땅을 3D로 보여주세요",
-    "subhead": "와이너리 웹사이트와 테이스팅 룸 아이패드에서 바로 열리는 3D 산지 지도입니다. 초기 구축비 0원, 약정 없이 월 $39부터 시작할 수 있습니다.",
+    "subhead": "와이너리 웹사이트와 테이스팅 룸 아이패드에서 바로 열리는 3D 산지 지도입니다. 무료 와이너리 인증부터 시작하거나, 초기 구축비와 약정 없이 월 $39부터 유료 요금제를 이용할 수 있습니다.",
     "primary": "무료 프리뷰 신청하기",
     "secondary": "라이브 데모 보기",
     "proof": [
@@ -1222,7 +1342,7 @@
       ]
     ],
     "pricingHeading": "구축비 없는 간단한 구독 요금제",
-    "value": "모든 요금제는 연간 결제 시 2개월 무료입니다.",
+    "value": "유료 요금제는 연간 결제 시 2개월 무료입니다.",
     "plans": [
       "항목",
       "Winery Standard",
@@ -1269,6 +1389,26 @@
         "after": "으로 메일을 보내주세요. 설정을 도와드리겠습니다."
       }
     },
+    "free": {
+      "price": "요금",
+      "amount": "$0",
+      "payment": "결제",
+      "noPayment": "결제 정보 없이 신청",
+      "cta": "무료 인증 신청하기",
+      "setup": "구축비",
+      "included": "포함 내용",
+      "badge": [
+        "",
+        " 배지, 공개 3D 지도의 기본 인증 생산자 프로필, 공식 웹사이트 링크. 언제든 Standard·Pro로 업그레이드할 수 있습니다."
+      ]
+    },
+    "region": {
+      "eyebrow": "산지 협회 · 트레이드 시음 행사",
+      "text": "산지 협회와 트레이드 시음 행사를 위한 구성입니다. 문의하시면 범위에 맞춰 견적을 안내합니다.",
+      "price": "문의 시 견적",
+      "note": "일회성 $500~",
+      "cta": "견적 문의"
+    },
     "addons": "아직 지원하지 않는 산지의 지형 구축이나 3D 플라이오버 영상이 필요하신가요? 프리뷰 신청서에 적어주시면 일회성 추가 견적을 안내해 드립니다.",
     "footnote": "WineGIS에는 디스플레이 광고나 유료 순위가 없습니다. Verified by winery는 공식 지리 데이터와 함께 생산자가 직접 확인한 정보임을 표시합니다.",
     "faqHeading": "자주 묻는 질문",
@@ -1279,11 +1419,15 @@
       ],
       [
         "WineGIS를 테이스팅 룸 아이패드 지도로 쓸 수 있나요?",
-        "네. 모든 와이너리 요금제에는 셀러도어 아이패드와 태블릿용 전체화면 모드를 갖춘 전용 경로 /w/와이너리명이 포함되며, 앱 설치나 로그인이 필요 없습니다."
+        "네. Winery Standard와 Winery Pro에는 셀러도어 아이패드와 태블릿용 전체화면 모드를 갖춘 전용 경로 /w/와이너리명이 포함되며, 앱 설치나 로그인이 필요 없습니다."
       ],
       [
         "구축비나 최소 약정이 있나요?",
-        "없습니다. 두 요금제 모두 구축비가 $0이며, 언제든 해지할 수 있는 월간 결제 또는 2개월 무료인 연간 결제 중에서 고를 수 있습니다."
+        "없습니다. Winery Free는 무료이고, 두 유료 요금제도 구축비가 $0입니다. 유료 요금제는 언제든 해지할 수 있는 월간 결제 또는 2개월 무료인 연간 결제 중에서 고를 수 있습니다."
+      ],
+      [
+        "와이너리를 무료로 등록할 수 있나요?",
+        "네. Winery Free에는 Verified by winery 배지, 공개 3D 지도의 기본 인증 생산자 프로필, 공식 웹사이트 링크가 포함됩니다. 결제 정보 없이 신청할 수 있습니다."
       ],
       [
         "Verified by winery는 WineGIS의 유료 광고인가요?",
@@ -1294,9 +1438,9 @@
     "formLead": "와이너리 이름과 주요 산지를 남겨주시면 데이터 커버리지를 확인해 영업일 기준 2일 이내에 support@winegis.com으로 회신드립니다.",
     "lang": "ko",
     "title": "와이너리를 위한 3D 산지 지도 · WineGIS",
-    "description": "와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "description": "와이너리 웹사이트 임베드와 셀러도어 아이패드용 3D 지도. 무료 와이너리 인증부터 시작하거나, 셋업비 0원에 유료 요금제를 월 $39부터 이용하세요.",
     "ogTitle": "와이너리를 위한 3D 산지 지도 · WineGIS",
-    "ogDescription": "와이너리 웹사이트 임베드와 셀러도어 아이패드 3D 지도를 셋업비 0원, 월 $39부터 바로 시작하세요.",
+    "ogDescription": "와이너리 웹사이트 임베드와 셀러도어 아이패드용 3D 지도. 무료 와이너리 인증부터 시작하거나, 셋업비 0원에 유료 요금제를 월 $39부터 이용하세요.",
     "map": "지도",
     "nav": [
       "라이브 미리보기",
@@ -1353,6 +1497,6 @@
       "와인",
       "빈티지"
     ],
-    "ogAlt": "3D 포도밭 지도 · 월 $39부터, 구축비 $0"
+    "ogAlt": "3D 포도밭 지도 · 무료 와이너리 인증, 유료 요금제 월 $39부터, 구축비 $0"
   }
 }
