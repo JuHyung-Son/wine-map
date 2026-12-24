@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TARGETS } from "../src/config";
+import { REGIONS, TARGETS } from "../src/config";
 import worker, { type Env } from "../src/index";
 import { renderPage } from "../src/page";
 import { advance, STATE_KEY, type State } from "../src/state";
@@ -95,7 +95,13 @@ describe("HTTP", () => {
     const res = await get("/", { headers: { "Accept-Language": "ja-JP,ja;q=0.9" } });
     expect(res.status).toBe(200);
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
-    expect(await res.text()).toContain('<html lang="ja">');
+    const html = await res.text();
+    expect(html).toContain('<html lang="ja">');
+    const policy = res.headers.get("Content-Security-Policy")!;
+    expect(policy).toContain("connect-src 'self' https://winegis.com https://tiles.winegis.com https://server.arcgisonline.com;");
+    const nonce = policy.match(/script-src 'nonce-([^']+)'/)![1];
+    expect(html).toContain(`<script nonce="${nonce}">`);
+    expect((await get("/")).headers.get("Content-Security-Policy")).not.toContain(nonce);
     expect(pickLang("ko", "ja")).toBe("ko");
     expect(pickLang("xx", "fr-FR, en;q=0.5")).toBe("fr");
     expect(pickLang(null, "de-DE, en;q=0.5, it-CH;q=0.8")).toBe("it");
@@ -157,7 +163,7 @@ describe("HTTP", () => {
 });
 
 describe("page", () => {
-  const page = (state: State | null, lang: Lang = "en", now = T0 + 60_000) => renderPage(state, lang, now);
+  const page = (state: State | null, lang: Lang = "en", now = T0 + 60_000) => renderPage(state, lang, now, "test-nonce");
 
   it("shows the summary, components, regions, cache badges, lifetimes and incidents", () => {
     const { state } = advance(null, snapshot(T0, { tiles: "degraded" }, {
@@ -166,11 +172,12 @@ describe("page", () => {
     const html = page(state);
     for (const part of [
       "Some systems are slow", "2026-12-23 12:00 KST", "2026-12-23 03:00 UTC", "8ac90d0<", "20261223-nz", "Global Tile p95", "Edge Cache Hit Ratio",
-      "91.7%", "Imagery p95", "30-Day Uptime", "640 ms", ">MISS<", ">HIT<", ">7d", ">10m", "⚠", "Rioja terrain: 640 ms", "Ongoing",
+      "93.8%", "Imagery p95", "30-Day Uptime", "640 ms", ">MISS<", ">HIT<", ">7d", ">10m", "⚠", "Rioja terrain: 640 ms", "Ongoing",
     ]) expect(html, part).toContain(part);
     expect(html.match(/<rect /g)).toHaveLength(4 * 90);
     expect(html.match(/<path /g)).toHaveLength(4);
-    expect(html.match(/<tr><th scope="row">/g)).toHaveLength(8);
+    expect(html.match(/<tr><th scope="row">/g)).toHaveLength(REGIONS.length);
+    expect(REGIONS).toHaveLength(12);
     expect(html).not.toMatch(/undefined|NaN/);
   });
 
@@ -186,7 +193,10 @@ describe("page", () => {
   it("escapes what the probed hosts say", () => {
     const run = snapshot(T0, { web: "outage" }, { "web-home": { status: "outage", reason: "unexpected type <script>" } });
     run.version = { commit: "<b>x", dataVersion: '"><script>' };
-    expect(page(advance(null, run).state)).not.toMatch(/<script|<b>/);
+    const html = page(advance(null, run).state);
+    expect(html.match(/<script/g)).toHaveLength(1);
+    expect(html).toContain('<script nonce="test-nonce">');
+    expect(html).not.toContain("<b>");
   });
 
   it("has every text in every language", () => {

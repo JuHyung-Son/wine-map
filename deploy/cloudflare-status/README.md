@@ -10,13 +10,13 @@ Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV�
 
 ## 측정 대상과 판정
 
-대상 24개는 `src/config.ts`에 있다. 모두 실제 데이터가 있는 타일이며 2026-12-23(위성은 2026-12-24)에 200 응답과 크기를 확인했다.
+대상 32개는 `src/config.ts`에 있다. 모두 실제 데이터가 있는 타일이며 2026-12-23(위성과 독일·오스트리아·칠레·아르헨티나는 2026-12-24)에 200 응답과 크기를 확인했다.
 
 | 구성 요소 | 대상 | 정상 | 지연 | 장애 |
 | --- | --- | --- | --- | --- |
 | Web App & Core API | `winegis.com/`, `/api/version` | 1초 이하 | 3초 이하 | 3초 초과 |
-| Static Terrain & Vector Tiles | `tiles.winegis.com/current`의 8개 권역 지형 8개, 벡터 4개 | 300ms 미만 | 1초 이하 | 1초 초과 |
-| Satellite Imagery | 지도와 같은 Esri World Imagery CDN(`server.arcgisonline.com`, `{z}/{y}/{x}`)의 권역별 타일 8개 | 1초 이하 | 3초 이하 | 3초 초과 |
+| Static Terrain & Vector Tiles | `tiles.winegis.com/current`의 12개 권역 지형 12개, 벡터 4개 | 300ms 미만 | 1초 이하 | 1초 초과 |
+| Satellite Imagery | 지도와 같은 Esri World Imagery CDN(`server.arcgisonline.com`, `{z}/{y}/{x}`)의 권역별 타일 12개 | 1초 이하 | 3초 이하 | 3초 초과 |
 | Dynamic Terrain Overlays | `/tiles/slope`, `/tiles/aspect` | 3초 이하 | 8초 이하 | 8초 초과 |
 
 - 200이 아닌 응답(204 포함), 빈 본문, 예상과 다른 `Content-Type`, 10초 무응답은 장애다. `/api/version`은 `commit`과 `data_version`도 있어야 한다.
@@ -30,6 +30,21 @@ Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV�
 - 측정 전에 `tiles.winegis.com/`에 `HEAD` 요청을 한 번 보내 연결을 열어 둔다. 첫 타일들의 응답 시간에 연결 시간이 섞이지 않게 하기 위해서다.
 - 가동률은 장애가 아닌 측정의 비율이다. 지연은 가동으로 센다. 날짜는 한국 시간이다.
 - 측정이 16분 넘게 없으면 페이지는 마지막 상태 대신 "측정이 멈춰 현재 상태를 알 수 없습니다"를 표시한다.
+
+## 내 브라우저 실측
+
+페이지의 스크립트(`src/browser.ts`)가 방문자의 브라우저에서 직접 잰다. 페이지를 열 때(5분 자동 새로고침 포함)와 "다시 측정"을 누를 때 실행하며,
+결과는 서버로 보내거나 저장하지 않고 가동률·알림에도 쓰지 않는다.
+
+| 항목 | 방법 |
+| --- | --- |
+| WineGIS 첫 화면 | `https://winegis.com/` 요청 한 번. CORS 헤더가 없어 `no-cors`로 요청하므로 응답이 도착한 시간만 알 수 있고, HTTP 오류는 구분하지 못한다 |
+| 지형 타일 | `tiles.winegis.com` 타일 6장을 동시에 요청해 모두 받을 때까지 |
+| 위성 타일 | Esri World Imagery 타일 6장을 동시에 요청해 모두 받을 때까지 |
+
+- 셋을 차례로 측정한다. 하나라도 200이 아니거나 10초를 넘기면 숫자 대신 실패를 표시한다.
+- `cache: "no-store"`로 브라우저 캐시만 건너뛴다. 주소에 임의의 값을 붙이면 Esri CDN 캐시까지 빗나가 실제 지도보다 느리게 나오므로 붙이지 않는다.
+- 스크립트는 응답마다 새로 만드는 CSP nonce로만 실행된다. 요청할 호스트를 늘리면 `BROWSER_HOSTS`도 고친다.
 
 기록은 KV 키 `state` 하나에 있다. 실행마다 한 번(하루 288번) 써서 무료 플랜 한도(하루 1,000번) 안이다. 읽을 수 없는 값이 있으면
 덮어쓰지 않고 실행을 실패로 남긴다.
@@ -90,7 +105,7 @@ Slack Incoming Webhook은 `text`를 표시한다. Discord처럼 다른 필드를
 
 ## 로컬 실행
 
-실제 운영 주소에 GET 24건을 보낸다. 분석 이벤트는 생기지 않는다.
+실제 운영 주소에 GET 32건을 보낸다. 분석 이벤트는 생기지 않는다.
 
 ```sh
 npm run dev -- --port 8788
