@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
-import { Map, setWorkerUrl, type StyleSpecification } from "maplibre-gl";
+import { addProtocol, Map, setWorkerUrl, type StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, Point, Polygon } from "geojson";
 import { solarPosition } from "../map/sunlight";
+import { registerEsriProtocol } from "../map/esriImagery";
 import { ESRI_IMAGERY } from "../map/imagery";
 import { REGIONS } from "../regions";
 import { estate, regions, type Subregion, type Vineyard } from "./data";
 
 setWorkerUrl(workerUrl);
+registerEsriProtocol({ addProtocol });
 const area = REGIONS["great-southern"];
 const dem = area.elevation!;
 const gi = area.geographicalBoundaries!;

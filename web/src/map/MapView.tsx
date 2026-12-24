@@ -43,6 +43,7 @@ import {
 } from "./style";
 import { appellationLabel, appellationLabelLayers, applyToggles, syncExtrusions, type LayerToggles } from "./extraLayers";
 import { maxParallelImageRequests } from "./imageRequests";
+import { registerEsriProtocol } from "./esriImagery";
 import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
@@ -246,6 +247,7 @@ function creationTools(mobile: MediaQueryList, ...buttons: HTMLElement[]): mapli
 // at the copy Vite emits.
 maplibregl.setWorkerUrl(workerUrl);
 registerRetryProtocol(maplibregl);
+registerEsriProtocol(maplibregl);
 
 const baseStyle = (b: Basemap): StyleSpecification => b === "satellite" ? satelliteStyle() : atlasStyle();
 
