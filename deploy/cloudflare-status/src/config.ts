@@ -43,7 +43,7 @@ const tile = (region: RegionId, name: string, path: string, type = PNG): Target 
 const imagery = (region: RegionId, place: string, z: number, x: number, y: number): Target =>
   ({ id: `imagery-${region}`, component: "imagery", region, role: "imagery", name: `Esri imagery (${place})`, url: `${IMAGERY}/${z}/${y}/${x}`, type: JPEG });
 
-/** Every tile holds data: checked for 200 and size on 2026-12-23, the imagery on 2026-12-24. 24 requests, within the free plan's 50 per run. */
+/** Every tile holds data: checked for 200 and size on 2026-12-23, the imagery on 2026-12-24. 24 requests and one to warm up the connection, within the free plan's 50 per run. */
 export const TARGETS: Target[] = [
   { id: "web-home", component: "web", name: "winegis.com", url: "https://winegis.com/", type: "text/html" },
   { id: "web-version", component: "web", name: "/api/version", url: "https://winegis.com/api/version", type: "application/json" },

@@ -47,12 +47,19 @@ describe("judging", () => {
   it.each([[0, "operational"], [299, "operational"], [300, "degraded"], [1000, "degraded"], [1001, "outage"]] as const)(
     "a static tile in %d ms is %s", (ms, status) => expect(judgeLatency("tiles", ms)).toBe(status));
 
-  it("reads the cache state of Cloudflare, then CloudFront", () => {
+  it("reads the cache state of Cloudflare for our hosts, and of CloudFront for imagery", () => {
     const of = (h: Record<string, string>, c: Target["component"] = "imagery") => cacheState(new Headers(h), c);
-    expect(of({ "cf-cache-status": "HIT", "x-cache": "Miss from cloudfront" })).toBe("HIT");
-    expect(of({ "cf-cache-status": "DYNAMIC" })).toBe("MISS");
+    for (const own of ["BYPASS", "DYNAMIC"]) {
+      expect(of({ "cf-cache-status": own, "x-cache": "Hit from cloudfront" })).toBe("HIT");
+      expect(of({ "cf-cache-status": own, "x-cache": "RefreshHit from cloudfront" })).toBe("HIT");
+      expect(of({ "cf-cache-status": own })).toBeUndefined();
+      expect(of({ "cf-cache-status": own, "x-cache": "Hit from cloudfront" }, "tiles")).toBe("MISS");
+    }
+    expect(of({ "cf-cache-status": "HIT", "x-cache": "Miss from cloudfront" })).toBe("MISS");
+    expect(of({ "cf-cache-status": "HIT", "x-cache": "Miss from cloudfront" }, "tiles")).toBe("HIT");
+    expect(of({ "cf-cache-status": "HIT" })).toBe("HIT");
     expect(of({ "x-cache": "Hit from cloudfront" })).toBe("HIT");
-    expect(of({ "x-cache": "RefreshHit from cloudfront" })).toBe("MISS");
+    expect(of({ "x-cache": "RefreshHit from cloudfront" })).toBe("HIT");
     expect(of({ "x-cache": "Miss from cloudfront" })).toBe("MISS");
     expect(of({})).toBeUndefined();
     expect(of({}, "tiles")).toBe("MISS");
@@ -114,6 +121,25 @@ describe("probe", () => {
 });
 
 describe("probeAll", () => {
+  it.each([["answers", () => new Response(null, { status: 404 })], ["fails", () => { throw new TypeError("refused"); }]])(
+    "warms up the tile host once before any probe, also when that request %s", async (_, warmup) => {
+      const calls: string[] = [];
+      let warm = false;
+      vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+        calls.push(`${init?.method ?? "GET"} ${url}`);
+        if (init?.method === "HEAD") {
+          await new Promise((r) => setTimeout(r, 1));
+          warm = true;
+          return warmup();
+        }
+        if (!warm) throw new Error("probed before the warm-up finished");
+        return png({ "Content-Type": TARGETS.find((t) => t.url === url)!.type });
+      });
+      const snapshot = await probeAll(5);
+      expect(calls).toEqual(["HEAD https://tiles.winegis.com/", ...TARGETS.map((t) => `GET ${t.url}`)]);
+      expect(snapshot.components.tiles).toBe("operational");
+    });
+
   it("keeps the order and never waits for more than six answers at once", async () => {
     let running = 0, most = 0;
     const snapshot = await probeAll(5, TARGETS, async (t) => {
