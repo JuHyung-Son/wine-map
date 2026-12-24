@@ -26,6 +26,7 @@ beforeEach(() => {
       posts.push(JSON.parse(init!.body as string));
       return new Response("ok");
     }
+    if (init?.method === "HEAD") return new Response(null); // the warm-up
     if (broken?.test(url)) return new Response("no", { status: 500 });
     const target = TARGETS.find((t) => t.url === url)!;
     const body = target.id === "web-version" ? '{"commit":"8ac90d01bb","data_version":"20261223-nz"}' : "data";

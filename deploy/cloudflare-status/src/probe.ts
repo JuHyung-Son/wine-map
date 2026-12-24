@@ -40,8 +40,13 @@ const TIMEOUT_MS = 10_000;
 const CONCURRENCY = 6;
 
 export function cacheState(headers: Headers, component: ComponentId): CacheState | undefined {
-  const value = headers.get("cf-cache-status") ?? headers.get("x-cache");
-  if (value) return /\bhit\b/i.test(value) ? "HIT" : "MISS";
+  const cloudflare = headers.get("cf-cache-status"), cdn = headers.get("x-cache");
+  // On another CDN's answer, BYPASS and DYNAMIC describe this Worker's own fetch, not that CDN's cache.
+  const value = component === "imagery"
+    ? cdn ?? (/^(bypass|dynamic)$/i.test(cloudflare ?? "") ? null : cloudflare)
+    : cloudflare ?? cdn;
+  // CloudFront's RefreshHit: served from its cache after checking with the origin.
+  if (value) return /\b(?:refresh)?hit\b/i.test(value) ? "HIT" : "MISS";
   // The tile Worker's answer has the header only when it comes out of the edge cache.
   return component === "tiles" ? "MISS" : undefined;
 }
@@ -117,7 +122,25 @@ export function componentStatus(statuses: Status[]): Status {
   return statuses.every((s) => s === "operational") ? "operational" : "degraded";
 }
 
+/** Opens the connection to the static tiles' host, so that its handshake does not count as the first tiles' latency. */
+async function warmUp(targets: Target[]): Promise<void> {
+  const tile = targets.find((t) => t.component === "tiles");
+  if (!tile) return;
+  try {
+    // Not a tile: that would put it in the edge cache just before its cache state is measured.
+    const response = await fetch(`${new URL(tile.url).origin}/`, {
+      method: "HEAD",
+      cache: "no-store",
+      redirect: "manual",
+      headers: { "User-Agent": "WineGIS-Status/1.0" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    await response.body?.cancel();
+  } catch { /* the probes report a host that is down */ }
+}
+
 export async function probeAll(at: number, targets: Target[] = TARGETS, run: (t: Target) => Promise<Probed> = probe): Promise<Snapshot> {
+  if (run === probe) await warmUp(targets);
   const probed: Probed[] = new Array(targets.length);
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
