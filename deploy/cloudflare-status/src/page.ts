@@ -1,3 +1,4 @@
+import { browserSection } from "./browser";
 import { COMPONENTS, REGIONS, TARGETS, type ComponentId, type RegionId } from "./config";
 import type { Result, Status } from "./probe";
 import { DAY, dayOf, DAYS_KEPT, overall, percentile, summarize, uptime, type Day, type Incident, type Point, type State } from "./state";
@@ -115,11 +116,13 @@ rect.operational{fill:var(--ok)}rect.degraded{fill:var(--slow)}rect.outage{fill:
 .operational>i{background:var(--ok)}.degraded>i{background:#8A5A00}.outage>i{background:var(--down)}td i{font-weight:700}i.degraded{color:#8A5A00}i.outage{color:var(--down)}
 .scroll{overflow-x:auto;padding:6px 20px}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{padding:9px 14px 9px 0;text-align:left;font-weight:400}tbody tr{border-top:1px solid var(--line)}thead th{color:var(--muted);font-size:13px;padding-bottom:4px}tbody th{font-weight:600}.num{font-variant-numeric:tabular-nums}
 .cache{font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;background:#F1ECE6;color:#5A5053}.cache.hit{background:#E4F1E8;color:#1F6039}.warn{color:#8A5A00}.scroll+.muted{margin-top:8px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin:36px 0 12px}.head h2{margin:0}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--wine);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}button:hover{border-color:var(--wine)}button[aria-disabled]{color:var(--muted);border-color:var(--line);cursor:default}output.failed{color:var(--down)}#browser table{white-space:normal}#browser tr>:last-child{padding-right:0}
 .incidents{list-style:none;margin:0}.incidents li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0}.incidents li+li{border-top:1px solid var(--line)}.incidents.card{padding-top:4px;padding-bottom:4px}
 footer{padding:28px 0 48px}
 @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr;gap:18px}h1{font-size:22px}.incidents li{grid-template-columns:1fr;gap:4px}}`;
 
-export function renderPage(state: State | null, lang: Lang, now: number): string {
+export function renderPage(state: State | null, lang: Lang, now: number, nonce: string): string {
   const t = TEXT[lang];
   const stale = !!state && now - state.latest.at > STALE_MS;
   const status = state && !stale ? overall(state.latest) : "unknown";
@@ -128,7 +131,8 @@ export function renderPage(state: State | null, lang: Lang, now: number): string
     `<a href="/?lang=${code}" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="page"' : ""}>${name}</a>`).join("");
   const alternates = [...Object.keys(LANGS).map((code) => [code, `?lang=${code}`]), ["x-default", ""]]
     .map(([code, query]) => `<link rel="alternate" hreflang="${code}" href="https://status.winegis.com/${query}">`).join("");
-  let body = `<p class="muted" style="margin-top:14px">${t.noDataHint}</p>`;
+  const browser = browserSection(t, nonce);
+  let body = `<p class="muted" style="margin-top:14px">${t.noDataHint}</p>\n${browser}`;
   if (state) {
     const s = summarize(state), { at, colo } = state.latest;
     const facts = [
@@ -143,7 +147,8 @@ export function renderPage(state: State | null, lang: Lang, now: number): string
     body = `<dl class="meta">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 <div class="stats">${stats.map(([k, v, w]) => `<div class="card"><span>${k}</span><strong>${v}</strong><span class="muted">${w}</span></div>`).join("")}</div>
 <h2>${t.componentsTitle}</h2>${COMPONENTS.map((c) => componentCard(state, c, t)).join("")}
-<h2>${t.regionsTitle}</h2>${regionTable(state, t)}
+<div class="head"><h2>${t.regionsTitle}</h2><span class="muted">${t.regionsBasis}</span></div>${regionTable(state, t)}
+${browser}
 <h2>${t.incidentsTitle}</h2>${timeline(state.incidents, t)}`;
   }
   return `<!DOCTYPE html>

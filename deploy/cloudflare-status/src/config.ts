@@ -1,8 +1,8 @@
 export type ComponentId = "web" | "tiles" | "imagery" | "overlays";
-export type RegionId = "france" | "italy" | "us" | "portugal" | "spain" | "australia" | "new-zealand" | "south-africa";
+export type RegionId = "france" | "italy" | "us" | "portugal" | "spain" | "germany" | "austria" | "chile" | "argentina" | "australia" | "new-zealand" | "south-africa";
 
 export const COMPONENTS: ComponentId[] = ["web", "tiles", "imagery", "overlays"];
-export const REGIONS: RegionId[] = ["france", "italy", "us", "portugal", "spain", "australia", "new-zealand", "south-africa"];
+export const REGIONS: RegionId[] = ["france", "italy", "us", "portugal", "spain", "germany", "austria", "chile", "argentina", "australia", "new-zealand", "south-africa"];
 
 /** Up to `ok` ms is operational, up to `slow` degraded, above it an outage. */
 export const LATENCY: Record<ComponentId, { ok: number; slow: number }> = {
@@ -43,7 +43,7 @@ const tile = (region: RegionId, name: string, path: string, type = PNG): Target 
 const imagery = (region: RegionId, place: string, z: number, x: number, y: number): Target =>
   ({ id: `imagery-${region}`, component: "imagery", region, role: "imagery", name: `Esri imagery (${place})`, url: `${IMAGERY}/${z}/${y}/${x}`, type: JPEG });
 
-/** Every tile holds data: checked for 200 and size on 2026-12-23, the imagery on 2026-12-24. 24 requests and one to warm up the connection, within the free plan's 50 per run. */
+/** Every tile holds data: checked for 200 and size on 2026-12-23, the imagery and the tiles of Germany, Austria, Chile and Argentina on 2026-12-24. 32 requests and one to warm up the connection, within the free plan's 50 per run. */
 export const TARGETS: Target[] = [
   { id: "web-home", component: "web", name: "winegis.com", url: "https://winegis.com/", type: "text/html" },
   { id: "web-version", component: "web", name: "/api/version", url: "https://winegis.com/api/version", type: "application/json" },
@@ -57,6 +57,10 @@ export const TARGETS: Target[] = [
   tile("portugal", "Portugal terrain (Douro)", "portugal-terrain/11/981/766.png"),
   tile("portugal", "Portugal parcels (Douro)", "portugal-vineyard-parcels/12/1962/1533.mvt", MVT),
   tile("spain", "Rioja terrain", "rioja-terrain/12/2018/1512"),
+  tile("germany", "Germany terrain (Mosel)", "germany-terrain/11/1063/695.png"),
+  tile("austria", "Austria terrain (Wachau)", "austria-terrain/12/2223/1417.png"),
+  tile("chile", "Maipo terrain", "maipo-terrain/12/1242/2455.png"),
+  tile("argentina", "Uco Valley terrain", "uco-valley-terrain/12/1260/2454.png"),
   tile("australia", "Barossa terrain", "barossa-terrain/11/1814/1233.png"),
   tile("new-zealand", "Marlborough terrain", "marlborough-terrain/11/2013/1283.png"),
   tile("south-africa", "Stellenbosch terrain", "stellenbosch-terrain/11/1131/1229.png"),
@@ -67,6 +71,10 @@ export const TARGETS: Target[] = [
   imagery("us", "Napa", 12, 655, 1573),
   imagery("portugal", "Douro", 12, 1962, 1533),
   imagery("spain", "Rioja", 12, 2018, 1512),
+  imagery("germany", "Mosel", 11, 1063, 695),
+  imagery("austria", "Wachau", 12, 2223, 1417),
+  imagery("chile", "Maipo", 12, 1242, 2455),
+  imagery("argentina", "Uco Valley", 12, 1260, 2454),
   imagery("australia", "Barossa", 12, 3628, 2467),
   imagery("new-zealand", "Marlborough", 12, 4026, 2566),
   imagery("south-africa", "Stellenbosch", 12, 2262, 2459),

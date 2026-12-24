@@ -1,4 +1,5 @@
 import { sendAlert } from "./alert";
+import { BROWSER_HOSTS } from "./browser";
 import { renderPage } from "./page";
 import { probeAll } from "./probe";
 import { advance, loadState, overall, STATE_KEY, summarize, type State } from "./state";
@@ -15,7 +16,8 @@ const HEADERS = {
   "Referrer-Policy": "no-referrer",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 };
-const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const csp = (nonce: string) =>
+  `default-src 'none'; script-src 'nonce-${nonce}'; connect-src 'self' ${BROWSER_HOSTS.join(" ")}; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
 
 const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
 
@@ -57,8 +59,9 @@ export default {
     }
     if (url.pathname === "/api/status.json") return json(state);
     const lang = pickLang(url.searchParams.get("lang"), request.headers.get("Accept-Language"));
-    return new Response(renderPage(state, lang, Date.now()), {
-      headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8", "Content-Language": lang, "Content-Security-Policy": CSP, Vary: "Accept-Language" },
+    const nonce = crypto.randomUUID();
+    return new Response(renderPage(state, lang, Date.now(), nonce), {
+      headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8", "Content-Language": lang, "Content-Security-Policy": csp(nonce), Vary: "Accept-Language" },
     });
   },
 } satisfies ExportedHandler<Env>;
