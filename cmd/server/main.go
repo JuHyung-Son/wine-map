@@ -18,7 +18,6 @@ import (
 
 	"winemap/internal/billing"
 	"winemap/internal/contact"
-	"winemap/internal/ign"
 	"winemap/internal/onboarding"
 	"winemap/internal/server"
 	"winemap/internal/share"
@@ -29,8 +28,8 @@ func main() {
 	data := flag.String("data", ".data/build", "pipeline output directory")
 	web := flag.String("web", "web/dist", "built web app directory (empty: API only)")
 	addr := flag.String("addr", "127.0.0.1:8090", "listen address")
-	ignCache := flag.String("ign-cache", ".data/cache/ign", "IGN tile cache directory (empty: relay without disk cache)")
-	ignUpstream := flag.String("ign-upstream", ign.Upstream, "IGN Géoplateforme base URL")
+	// The installed systemd unit still passes this flag; an unknown flag would stop the server from starting.
+	flag.String("ign-cache", "", "ignored; the tile relay was removed")
 	contentDir := flag.String("content", "content", "hand-maintained content directory (producers.json, owners.json)")
 	contactDir := flag.String("contact-dir", ".data/contact", "spool directory of contact-form messages and onboarding mail (moved to S3 on the server)")
 	shareDir := flag.String("share-dir", ".data/shares", "persistent immutable map snapshots")
@@ -77,9 +76,6 @@ func main() {
 		if err := s.LoadContent(*contentDir); err != nil {
 			log.Fatal(err)
 		}
-		relay := ign.New(*ignCache)
-		relay.Upstream = *ignUpstream
-		s.Mount(relay.Routes)
 		s.Mount(contact.New(*contactDir).Routes)
 		s.Mount(share.New(*shareDir).Routes)
 		s.Mount(weather.New().Routes)

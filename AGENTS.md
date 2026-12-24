@@ -62,7 +62,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090  # 기본값은 운�
 
 - **위성**: Esri World Imagery CDN(`server.arcgisonline.com`, z18까지) 하나만 브라우저에서 직접 쓴다(`web/src/map/imagery.ts`). 나라별 정사영상·WMS·WMTS 소스를 추가하지 않는다.
 - **아틀라스**: OpenFreeMap 벡터 스타일 하나만 쓴다(`atlasStyle`). 옛 "일반 지도"(`plan`)는 아틀라스로 합쳤고, 저장된 설정·장면·공유 링크의 `plan`은 아틀라스로 연다.
-- 웹은 서버 중계(`/ign/*`)를 쓰지 않는다. 서버 경로는 배포 전에 열린 화면을 위해 남아 있을 뿐이다.
+- 배경 지도를 우리 서버로 중계하지 않는다.
 - **3D 지형**: 모든 산지가 `view3d: true`이고 `tiles.winegis.com`의 정적 PMTiles를 쓴다. 미국 주요 7개 산지는 USGS 10 m `ava-terrain-*`, 나머지 미국은 `us-ava-terrain`이다. 새 아카이브는 업로드한 뒤 코드를 배포한다.
 - **줌 3단계** (`web/src/map/cartography.ts`): z10 미만은 산지 전체 범위만, z10(`REGION_DETAIL_ZOOM`)부터 공식 하위 구역(AOC·MGA·UGA·AVA 등), z12(`VINEYARD_ZOOM`)부터 개별 밭·필지. 산지 설정에서 하위 구역을 z10보다 먼저 켜지 않는다.
 - **포도밭 필지**(`parcels`)는 기본으로 끄고, 사용자가 켰을 때 z12부터 보인다.
@@ -91,8 +91,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090  # 기본값은 운�
 - 사실만 옮기고 항목마다 출처 URL을 남긴다. 출처 종류(`official`/`secondary`)에 따라 화면 배지가 붙는다. 확인되지 않은 내용은 넣지 않고 비워 둔다.
 - 좌표: Wikidata(CC0)·공공 GIS·소유자 공식 GPS·OSM을 사용하며, 2026-10-20 사용자 지시에 따라 Google Maps 좌표·장소 정보도 조사에 사용할 수 있다. Google Maps는 공식 소유자 실측 자료와 구분하고 출처 URL·확인일·밭 이름/장소 대조 근거를 남긴다. 검색 결과의 와이너리·시음장·광고·유사 이름이나 지도 화면 중심을 밭 위치로 대체하지 않는다. 소유자 GPS는 `coord_evidence`에 근거 URL을 남기며, OSM은 ODbL 출처 표기·가공 좌표 공개 조건을 유지한다.
 - INAO 경계는 참고용이며, 다른 산지의 경계는 해당 데이터의 출처·의미를 따른다. 추정 경계는 `approx: true`로 표시한다. 행정 경계나 지적 필지를 AOC 인정 경계로 설명하지 않는다.
-- 느린 외부 실시간 지도·WMS·타일을 요청 시점에 가져오는 런타임 프록시로 서비스하지 않는다. 반드시 사전에 다운로드·빌드(PMTiles/R2 등)해 로컬이나 캐시에서 제공한다. 새 산지·배경·레이어도 같다. 받기 전에 이용 조건을 확인하고, 사전 구축할 수 없으면 프록시로 우회하지 말고 보고한다. 기존 `/ign/*` 중계에 새 외부 제공처를 추가하지 않는다. 배경은 통합 지도 표준의 두 공용 CDN(Esri·OpenFreeMap)만 브라우저에서 직접 쓴다.
-- IGN 타일은 서비스에 지장을 주지 않게 쓴다. 대량 요청(캐시 미리 채우기)은 초당 5건 이하(`deploy/warm_ign.py`).
+- 느린 외부 실시간 지도·WMS·타일을 요청 시점에 가져오는 런타임 프록시로 서비스하지 않는다. 반드시 사전에 다운로드·빌드(PMTiles/R2 등)해 로컬이나 캐시에서 제공한다. 새 산지·배경·레이어도 같다. 받기 전에 이용 조건을 확인하고, 사전 구축할 수 없으면 프록시로 우회하지 말고 보고한다. 배경은 통합 지도 표준의 두 공용 CDN(Esri·OpenFreeMap)만 브라우저에서 직접 쓴다.
 
 ## 배포와 인프라
 
@@ -100,7 +99,7 @@ npm --prefix web run verify -- --base http://127.0.0.1:8090  # 기본값은 운�
 - 배포 직전 실제 작업 트리에서 `git branch --show-current`가 정확히 `master`이고 `git status --short`가 비었는지 확인한다. `deploy/release.sh`와 `deploy/upload-data.sh` 모두 이를 검사한다. detached HEAD·다른 브랜치에서 코드·콘텐츠 배포나 데이터 업로드·전환을 하지 않는다. 환경변수·직접 AWS/SSM 호출·CI로 우회하지 않는다.
 - 배포 전 `go build ./...`, 웹 빌드와 관련 브라우저 검사를 통과시킨다. 현재 작업 트리를 묶으므로 검사 후 빌드 중에도 수정하지 않는다. 데이터가 없으면 서버가 뜨지 않으므로 첫 배포와 새 데이터가 필요한 변경은 승인된 데이터 업로드 → 코드 순서다.
 - AWS 서울(`ap-northeast-2`) 프로필은 `sonju0427`이다. SSO 만료 시 `sjh`를 사용하고 대상 계정·리소스를 다시 확인한다. 인증 갱신은 변경 승인이 아니다.
-- `deploy/terraform/terraform.tfstate`는 로컬에만 있으므로 삭제·덮어쓰기 금지. apply 전 `plan -out`으로 IAM·보안 그룹·교체 여부를 확인하고 명시 승인을 받는다. `ec2.tf`의 `user_data_replace_on_change = true` 때문에 user data 변경 시 EC2가 교체돼 IGN 캐시와 서버 디스크를 잃는다.
+- `deploy/terraform/terraform.tfstate`는 로컬에만 있으므로 삭제·덮어쓰기 금지. apply 전 `plan -out`으로 IAM·보안 그룹·교체 여부를 확인하고 명시 승인을 받는다. `ec2.tf`의 `user_data_replace_on_change = true` 때문에 user data 변경 시 EC2가 교체돼 서버 디스크를 잃는다.
 - DNS·메일·OIDC 변경은 [배포 안내](README.md#배포-aws-서울-deploy)를 따른다. apex TXT의 인증값과 SPF를 함께 보존하고 기존 MX·DMARC 충돌과 리전당 하나인 SES 활성 수신 규칙 교체를 확인한다. SMTP 키는 state에 남기지 않는다. 운영자 주소는 SES 봉투 수신자로만 쓰고 헤더에 넣지 않는다.
 
 ## 검색 등록·분석

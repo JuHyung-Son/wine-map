@@ -30,7 +30,7 @@ resource "aws_security_group" "server" {
     prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront.id]
   }
 
-  # IGN Géoplateforme, S3, SSM, OS updates
+  # Weather and Paddle APIs, S3, SSM, OS updates
   egress {
     from_port   = 0
     to_port     = 0
@@ -121,7 +121,7 @@ resource "aws_instance" "server" {
   # A newer AMI must not replace the server on every plan; OS packages
   # update in place (dnf-automatic, see user_data).
   lifecycle {
-    # user_data_replace_on_change = true이므로 템플릿과 실제 서버 값이 다르면 plan이 EC2 교체(디스크·IGN 캐시 소실)를 잡는다.
+    # user_data_replace_on_change = true이므로 템플릿과 실제 서버 값이 다르면 plan이 EC2 교체(디스크 소실)를 잡는다.
     # 다른 리소스(IAM 등) apply가 서버 교체에 끌려가지 않도록 무시한다. user_data 변경은 의도적으로 -replace로만 반영한다.
     ignore_changes = [ami, user_data]
   }

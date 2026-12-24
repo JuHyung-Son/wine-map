@@ -1,7 +1,6 @@
 # The Go server sets Cache-Control on every cacheable response, so CloudFront
 # follows the origin: HTML no-cache, hashed assets immutable, most of the API and
-# /data/*.geojson 5 min, /api/us-vineyards and /tiles/* 1 day, /ign/wmts and
-# /ign/tms 7 days, /ign/maps/* 30 days.
+# /data/*.geojson 5 min, /api/us-vineyards and /tiles/* 1 day.
 data "aws_cloudfront_cache_policy" "origin_headers_qs" {
   name = "UseOriginCacheControlHeaders-QueryStrings"
 }
@@ -17,7 +16,7 @@ data "aws_cloudfront_origin_request_policy" "all_viewer" {
 locals {
   # Everything under these paths is the same for every visitor and ignores the
   # query string. HTML never lives here, so it stays on the default behavior.
-  shared_paths = ["/tiles/*", "/ign/*", "/data/*", "/assets/*", "/fonts/*"]
+  shared_paths = ["/tiles/*", "/data/*", "/assets/*", "/fonts/*"]
 
   # Opt-in: every /tiles/* path from the Cloudflare Worker (deploy/cloudflare-tiles).
   # It serves only what R2 holds, so upload every archive (deploy/upload-r2.sh)

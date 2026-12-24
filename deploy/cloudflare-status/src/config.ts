@@ -31,17 +31,19 @@ export interface Target {
 }
 
 const TILES = "https://tiles.winegis.com/current/tiles";
-const IMAGERY = "https://winegis.com/ign";
+/** The host and path the map loads (web/src/map/imagery.ts). */
+const IMAGERY = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile";
 const PNG = "image/png";
 const JPEG = "image/jpeg";
 const MVT = "application/vnd.mapbox-vector-tile";
 
 const tile = (region: RegionId, name: string, path: string, type = PNG): Target =>
   ({ id: `tiles-${path.split("/").slice(0, -3).join("-")}`, component: "tiles", region, name, url: `${TILES}/${path}`, type, ...(type === PNG ? { role: "terrain" as const } : {}) });
-const imagery = (region: RegionId, name: string, path: string): Target =>
-  ({ id: `imagery-${region}`, component: "imagery", region, role: "imagery", name, url: `${IMAGERY}/${path}`, type: JPEG });
+/** Esri puts the row before the column: z/y/x. */
+const imagery = (region: RegionId, place: string, z: number, x: number, y: number): Target =>
+  ({ id: `imagery-${region}`, component: "imagery", region, role: "imagery", name: `Esri imagery (${place})`, url: `${IMAGERY}/${z}/${y}/${x}`, type: JPEG });
 
-/** Every tile holds data: checked for 200 and size on 2026-12-23. 25 requests, within the free plan's 50 per run. */
+/** Every tile holds data: checked for 200 and size on 2026-12-23, the imagery on 2026-12-24. 24 requests, within the free plan's 50 per run. */
 export const TARGETS: Target[] = [
   { id: "web-home", component: "web", name: "winegis.com", url: "https://winegis.com/", type: "text/html" },
   { id: "web-version", component: "web", name: "/api/version", url: "https://winegis.com/api/version", type: "application/json" },
@@ -59,19 +61,15 @@ export const TARGETS: Target[] = [
   tile("new-zealand", "Marlborough terrain", "marlborough-terrain/11/2013/1283.png"),
   tile("south-africa", "Stellenbosch terrain", "stellenbosch-terrain/11/1131/1229.png"),
 
-  {
-    id: "imagery-esri", component: "imagery", name: "Esri World Imagery", type: JPEG,
-    url: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1440/2103",
-  },
-  // Through the site's own relay, as visitors load them.
-  imagery("france", "IGN orthophotos (Beaune)", "wmts/ORTHOIMAGERY.ORTHOPHOTOS/14/8413/5760.jpg"),
-  imagery("italy", "Piemonte orthophotos (Barolo)", "maps/it-piemonte-imagery/12/2138/1479.jpg"),
-  imagery("us", "USGS imagery (Napa)", "maps/us-imagery/12/655/1573"),
-  imagery("portugal", "Esri imagery (Douro)", "maps/world/12/1962/1533"),
-  imagery("spain", "PNOA imagery (Rioja)", "maps/es-imagery/12/2018/1512"),
-  imagery("australia", "Esri imagery (Barossa)", "maps/world/12/3628/2467"),
-  imagery("new-zealand", "New Zealand imagery (Marlborough)", "maps/nz-imagery/12/4026/2566"),
-  imagery("south-africa", "Esri imagery (Stellenbosch)", "maps/world/12/2262/2459"),
+  // Straight from Esri's CDN, as visitors load them.
+  imagery("france", "Beaune", 14, 8413, 5760),
+  imagery("italy", "Barolo", 12, 2138, 1479),
+  imagery("us", "Napa", 12, 655, 1573),
+  imagery("portugal", "Douro", 12, 1962, 1533),
+  imagery("spain", "Rioja", 12, 2018, 1512),
+  imagery("australia", "Barossa", 12, 3628, 2467),
+  imagery("new-zealand", "Marlborough", 12, 4026, 2566),
+  imagery("south-africa", "Stellenbosch", 12, 2262, 2459),
 
   { id: "overlay-slope", component: "overlays", name: "Slope (Beaune)", url: "https://winegis.com/tiles/slope/14/8413/5760.png", type: PNG },
   { id: "overlay-aspect", component: "overlays", name: "Aspect (Beaune)", url: "https://winegis.com/tiles/aspect/14/8413/5760.png", type: PNG },

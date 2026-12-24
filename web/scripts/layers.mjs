@@ -8,7 +8,7 @@ const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-page.on("response", (r) => r.status() >= 400 && !/geopf|\/ign\//.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
+page.on("response", (r) => r.status() >= 400 && !/geopf/.test(r.url()) && errors.push(`${r.status()} ${r.url()}`));
 await page.goto(`${base}/?debug`);
 await page.waitForSelector(".region-chips .chip");
 await page.waitForFunction(() => !!window.__map, null, { timeout: 30000 }); // map chunk loads lazily

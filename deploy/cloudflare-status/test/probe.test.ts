@@ -31,6 +31,16 @@ describe("targets", () => {
     }
     expect(TARGETS.length).toBeLessThan(45); // plus KV and the webhook: 50 subrequests
   });
+
+  it("load imagery from Esri's z/y/x tiles, over the place of the region's terrain tile", () => {
+    for (const r of REGIONS) {
+      const url = (role: Target["role"]) => TARGETS.find((t) => t.region === r && t.role === role)!.url;
+      const esri = url("imagery").match(/^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/World_Imagery\/MapServer\/tile\/(\d+)\/(\d+)\/(\d+)$/);
+      const [z, y, x] = esri!.slice(1).map(Number);
+      const [tz, tx, ty] = url("terrain").match(/\/(\d+)\/(\d+)\/(\d+)(?:\.png)?$/)!.slice(1).map(Number);
+      expect([x >> (z - tz), y >> (z - tz)], r).toEqual([tx, ty]);
+    }
+  });
 });
 
 describe("judging", () => {
@@ -79,7 +89,7 @@ describe("probe", () => {
     const boundary = answer(png({ "Cache-Control": "public, s-maxage=3600" }));
     expect((await probe(TILE, boundary.now)).result.ttlWarning).toBeUndefined();
     const imagery = answer(new Response("jpeg", { headers: { "Content-Type": "image/jpeg", "Cache-Control": "max-age=60" } }));
-    expect((await probe(target("imagery-esri"), imagery.now)).result.ttlWarning).toBeUndefined();
+    expect((await probe(target("imagery-france"), imagery.now)).result.ttlWarning).toBeUndefined();
   });
 
   it.each([

@@ -15,7 +15,6 @@ const report = (context, values) => {
   }
 };
 // Raster imagery is not under test here. Keep real app vectors, glyphs and API data.
-const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a1ZkAAAAASUVORK5CYII=', 'base64');
 // Reference views with real labels, independent of overview zoom and viewport.
 const cases = [
   ['부르고뉴', 'Bonnes-Mares', 'Bonnes-Mares', [4.95, 47.16], 'village-label'],
@@ -69,7 +68,6 @@ try {
     page.setDefaultTimeout(25000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.route(/\/ign\/(wmts|maps)\//, route => route.fulfill({contentType: 'image/png', body: pixel}));
     await page.goto(base + '/?debug&lang=' + lang);
     await page.waitForFunction(() => !!window.__map?.getLayer('aoc-fill'));
     assert.equal(await page.locator('html').getAttribute('lang'), lang);

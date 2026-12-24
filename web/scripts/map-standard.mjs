@@ -1,6 +1,6 @@
 // Unified map standard (AGENTS.md): one Esri satellite, one OpenFreeMap Atlas, static 3D terrain, parcels off by default.
 // Saves the named views, then opens every region on both basemaps. Fails on console or page errors, failed map tiles,
-// and any request to the server's /ign relay.
+// and any request to the removed /ign relay.
 //   CHROME=… node web/scripts/map-standard.mjs [base_url] [out_dir] [views | sweep | sweep:1/3 | view-name]
 // US_AVA_TERRAIN=<server> takes the us-ava-terrain tiles from that server while the archive is not on the tile host yet.
 import assert from "node:assert/strict";
@@ -59,7 +59,7 @@ async function open(query, storage = {}, context) {
 const settle = page => page.waitForFunction(() => { const m = window.__map; return m.loaded() && m.areTilesLoaded() && !m.isMoving(); }, null, { timeout: 30000, polling: 200 });
 const check = (seen, name) => {
   assert.deepEqual(seen.problems, [], name);
-  assert.deepEqual(seen.relay, [], `${name}: server relay requests`);
+  assert.deepEqual(seen.relay, [], `${name}: removed relay requests`);
 };
 const rasters = page => page.evaluate(() => Object.entries(window.__map.getStyle().sources)
   .filter(([id, s]) => s.type === "raster" && !["slope", "aspect"].includes(id)).map(([id]) => id));

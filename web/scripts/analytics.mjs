@@ -12,7 +12,6 @@ for (const locale of ['ko','en']) {
  await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if (u.hostname==='winegis.com') {
-     if (u.pathname.startsWith('/ign/')) return route.fulfill({status:204,body:''});
      if (u.pathname==='/api/contact') return route.fulfill({status:contactStatus,contentType:'application/json',body:contactStatus===200?'{}':'{"error":"test failure"}'});
      const response=await context.request.fetch(local+u.pathname+u.search,{method:req.method()});
      return route.fulfill({response});

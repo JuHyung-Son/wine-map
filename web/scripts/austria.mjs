@@ -1,4 +1,4 @@
-// Austria: basemap.at imagery with the shared overview beyond the border, and Rieden outside the
+// Austria: the shared Esri imagery across the border, and Rieden outside the
 // bundled catalogue that open from the map, the search box and a link, loading one file per state.
 //   CHROME=… node web/scripts/austria.mjs [baseURL] [shot dir] [check,check]
 import assert from "node:assert/strict";
@@ -16,7 +16,7 @@ const open = async query => {
   const seen = { files: [], tiles: new Map(), errors: [] };
   page.on("pageerror", e => seen.errors.push(e.message));
   page.on("response", r => {
-    const file = r.url().match(/assets\/(burgenland|niederoesterreich)-/)?.[1], tile = r.url().match(/\/ign\/maps\/([^/]+)\//)?.[1];
+    const file = r.url().match(/assets\/(burgenland|niederoesterreich)-/)?.[1], tile = new URL(r.url()).hostname === "server.arcgisonline.com" && "esri";
     if (file) seen.files.push(file);
     if (tile && r.ok()) seen.tiles.set(tile, (seen.tiles.get(tile) ?? 0) + 1);
   });
