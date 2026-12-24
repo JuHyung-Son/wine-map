@@ -60,9 +60,10 @@ export function WeatherHaze({ effect, pitch, night }: { effect: FxEffect; pitch:
   const cloud = `rgba(${night ? "44,52,68" : "112,120,132"},${alpha.cloud})`, mist = night ? "140,150,168" : "232,236,240";
   return (
     <div className="weather-haze" aria-hidden="true" style={{
-      background: `linear-gradient(rgba(${mist},${alpha.top}), rgba(${mist},${alpha.bottom})), linear-gradient(${cloud}, ${cloud})`,
-    }}>
-      {alpha.puff > 0 && <div style={{ "--puff": `rgba(${mist},${alpha.puff})` } as CSSProperties} />}
+      "--cloud": cloud, "--top": `rgba(${mist},${alpha.top})`, "--bottom": `rgba(${mist},${alpha.bottom})`,
+      "--puff": `rgba(${mist},${alpha.puff})`,
+    } as CSSProperties}>
+      {alpha.puff > 0 && <div />}
     </div>
   );
 }

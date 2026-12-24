@@ -1,8 +1,12 @@
+/* Lies exactly over the map, also in the film editor, where the map is smaller than the app. */
+.weather-overlay { position: absolute; inset: 0; pointer-events: none; }
+/* mapExport.ts draws the same veil into images and films. */
 .weather-haze {
   position: absolute;
   inset: 0;
   z-index: 1;
   overflow: hidden;
+  background: linear-gradient(var(--top), var(--bottom)), linear-gradient(var(--cloud), var(--cloud));
   pointer-events: none;
 }
 /* Mist: one tile further to the left than the screen, so the drift can loop. */

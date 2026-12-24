@@ -1,7 +1,7 @@
 import {downloadMedia} from './mediaSave';
 import type { Map as MLMap } from 'maplibre-gl';
 import { fullPixelRatio } from './map/pixelRatio';
-import { captureMap, drawExport, mapCredits, type Crop } from './mapExport';
+import { captureMap, drawExport, drawWeather, mapCredits, type Crop } from './mapExport';
 
 export function filmMimeType(supports: (type: string) => boolean = type => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type)) {
   return ['video/mp4;codecs=avc1.640033', 'video/mp4;codecs=avc1.420033', 'video/mp4;codecs=avc1.420028', 'video/mp4;codecs=avc1'].find(supports);
@@ -44,7 +44,14 @@ export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: A
     if(crop.w*scaleX<output.w-2 || crop.h*scaleY<output.h-2)throw new Error('export resolution exceeds canvas limit');
     const pixels={x:Math.round(crop.x*scaleX),y:Math.round(crop.y*scaleY),w:output.w,h:output.h};
     const canvas=document.createElement('canvas');canvas.width=output.w;canvas.height=output.h;
-    const initial=drawExport(captured,pixels,showCredits?mapCredits(map):'',note,showCredits,canvas);
+    const weather=(ctx:CanvasRenderingContext2D)=>{
+      ctx.save();
+      ctx.setTransform(scaleX,0,0,scaleY,-pixels.x,-pixels.y);
+      drawWeather(ctx,map);
+      ctx.restore();
+    };
+    const compose=(image:HTMLCanvasElement)=>drawExport(image,pixels,showCredits?mapCredits(map):'',note,showCredits,canvas,weather);
+    const initial=compose(captured);
     if(!initial||signal.aborted)throw new Error('capture');
     const capture=filmStream(canvas);
     stream=capture.stream;
@@ -71,7 +78,7 @@ export async function recordFilm(map: MLMap, crop: Crop, note: string, signal: A
         due=next;
       }
       try{
-        const frame=drawExport(source,pixels,showCredits?mapCredits(map):'',note,showCredits,canvas);
+        const frame=compose(source);
         if(!frame)throw new Error('crop too small');
         track?.requestFrame();
         if(arrival==='awaiting-frame'){

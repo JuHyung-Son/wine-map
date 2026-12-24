@@ -37,11 +37,54 @@ export function watchExportErrors(map: MLMap) {
 }
 /** Another basemap is a new capture session too; the errors of the hidden one must not poison it. */
 export const forgetExportErrors = (map: MLMap) => { failedMaps.delete(map); };
-export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = false): Promise<HTMLCanvasElement> {
+
+/** The wind, cloud and mist that lie over the map as elements of their own, or null without any. */
+function weatherOver(map: MLMap) {
+  const app = map.getContainer().parentElement?.closest('.app');
+  const haze = app?.querySelector<HTMLElement>('.weather-haze'), wind = app?.querySelector<HTMLCanvasElement>('.wind-flow');
+  return haze || wind ? { haze, wind } : null;
+}
+/** Draws what weatherOver finds. One unit of `ctx` is a CSS pixel of the map. */
+export function drawWeather(ctx: CanvasRenderingContext2D, map: MLMap) {
+  const over = weatherOver(map);
+  if (!over) return;
+  const { haze, wind } = over;
+  const { clientWidth: width, clientHeight: height } = map.getCanvas();
+  if (haze) {
+    const style = getComputedStyle(haze), color = (name: string) => style.getPropertyValue(name).trim();
+    const mist = ctx.createLinearGradient(0, 0, 0, height);
+    mist.addColorStop(0, color('--top')); mist.addColorStop(1, color('--bottom'));
+    for (const fill of [color('--cloud'), mist]) { ctx.fillStyle = fill; ctx.fillRect(0, 0, width, height); }
+    const drift = haze.firstElementChild;
+    if (drift) {
+      const puff = color('--puff'), clear = puff.replace(/[\d.]+\)$/, '0)');
+      // The tile of WeatherFx.css, wherever its animation has it now.
+      for (let x = drift.getBoundingClientRect().left - haze.getBoundingClientRect().left; x < width; x += 900) {
+        const cloudlet = ctx.createRadialGradient(x + 450, height * .35, 0, x + 450, height * .35, 450);
+        cloudlet.addColorStop(0, puff); cloudlet.addColorStop(1, clear);
+        ctx.fillStyle = cloudlet; ctx.fillRect(x, 0, 900, height);
+      }
+    }
+  }
+  if (wind?.width && wind.height) ctx.drawImage(wind, 0, 0, width, height);
+}
+
+/** Longer than MapLibre's label fades and paint transitions (300 ms each). */
+const STEADY_MS = 1000;
+/** `overlays` adds the pins and the weather; `weather` is a picture of the latter taken earlier. */
+export function captureMap(map: MLMap, signal: AbortSignal, overlays = false, weather?: HTMLCanvasElement): Promise<HTMLCanvasElement> {
   return new Promise((resolve, reject) => {
-    const cleanup = () => { clearTimeout(timer); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
+    let steadySince: number | undefined;
+    const cleanup = () => { clearTimeout(timer); map.off('render', steady); map.off('render', render); map.off('idle', ready); map.off('error', fail); signal.removeEventListener('abort', fail); };
     const fail = () => { cleanup(); reject(new Error('capture')); };
     const ready = () => { map.once('render', render); map.triggerRepaint(); };
+    // Time playback changes the style every few frames, so "idle" may never come. The picture is just as complete
+    // once every tile has been there for a while and the camera rests.
+    const steady = () => {
+      if (!map.loaded() || !map.areTilesLoaded() || map.isMoving()) { steadySince = undefined; return; }
+      steadySince ??= performance.now();
+      if (performance.now() - steadySince >= STEADY_MS) render();
+    };
     const render = () => {
       if (failedMaps.has(map)) return fail();
       if (!map.loaded() || !map.areTilesLoaded() || map.isMoving()) {
@@ -55,7 +98,7 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
         const ctx = copy.getContext('2d');
         if (!ctx || !copy.width || !copy.height) return fail();
         ctx.drawImage(source, 0, 0);
-        if (includeMarkers) {
+        if (overlays) {
           const bounds = source.getBoundingClientRect();
           // DOM marker positions include MapLibre's terrain projection and anchor offsets.
           for (const marker of map.getContainer().querySelectorAll<HTMLElement>('.annotation-marker')) {
@@ -74,13 +117,20 @@ export function captureMap(map: MLMap, signal: AbortSignal, includeMarkers = fal
             ctx.beginPath(); ctx.arc(16, 15, 5, 0, Math.PI * 2); ctx.fillStyle = 'white'; ctx.fill();
             ctx.restore();
           }
+          if (weather) ctx.drawImage(weather, 0, 0, copy.width, copy.height);
+          else if (weatherOver(map)) {
+            ctx.save();
+            ctx.scale(source.width / source.clientWidth, source.height / source.clientHeight);
+            drawWeather(ctx, map);
+            ctx.restore();
+          }
         }
         ctx.getImageData(0, 0, 1, 1); // Reject a canvas tainted by a non-CORS source.
         cleanup(); resolve(copy);
       } catch { fail(); }
     };
     const timer = setTimeout(fail, 20000);
-    map.once('idle', ready); map.on('error', fail); signal.addEventListener('abort', fail, { once: true });
+    map.on('render', steady); map.once('idle', ready); map.on('error', fail); signal.addEventListener('abort', fail, { once: true });
     if (signal.aborted) fail(); else map.triggerRepaint();
   });
 }
@@ -92,6 +142,15 @@ export async function capturePNG(map: MLMap, signal: AbortSignal, scale = 2) {
   const ratio = Math.min(scale, 4096 / Math.max(clientWidth, clientHeight));
   if (ratio <= map.getPixelRatio()) return captureMap(map, signal, true);
 
+  // The new size restarts the wind, which would leave its canvas empty.
+  let weather: HTMLCanvasElement | undefined;
+  if (weatherOver(map)) {
+    weather = document.createElement('canvas');
+    weather.width = Math.round(clientWidth * ratio); weather.height = Math.round(clientHeight * ratio);
+    const ctx = weather.getContext('2d')!;
+    ctx.scale(ratio, ratio);
+    drawWeather(ctx, map);
+  }
   let restored = false;
   const restore = () => {
     if (restored) return;
@@ -101,7 +160,7 @@ export async function capturePNG(map: MLMap, signal: AbortSignal, scale = 2) {
   signal.addEventListener('abort', restore, { once: true });
   try {
     map.setPixelRatio(ratio);
-    return await captureMap(map, signal, true);
+    return await captureMap(map, signal, true, weather);
   } finally {
     signal.removeEventListener('abort', restore);
     restore();
@@ -128,13 +187,14 @@ export function mapCredits(map: MLMap, renderedSources?: ReadonlySet<string>): s
   return unique.join(' · ');
 }
 
-export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: string, note: string, showCredits = false, out = document.createElement('canvas')): HTMLCanvasElement | null {
+export function drawExport(source: HTMLCanvasElement, crop: Crop, credits: string, note: string, showCredits = false, out = document.createElement('canvas'), overlay?: (ctx: CanvasRenderingContext2D) => void): HTMLCanvasElement | null {
   // Recording reuses its canvas; resetting width/height reallocates the backing buffer.
   if (out.width !== Math.round(crop.w)) out.width = Math.round(crop.w);
   if (out.height !== Math.round(crop.h)) out.height = Math.round(crop.h);
   if (out.width < 160 || out.height < 120) return null;
   const ctx = out.getContext('2d')!;
   ctx.drawImage(source, crop.x, crop.y, crop.w, crop.h, 0, 0, out.width, out.height);
+  overlay?.(ctx);
   if (!showCredits) return out;
   return drawAttributionBar(out, [`WineGIS · winegis.com | ${note} | ${credits}`]);
 }

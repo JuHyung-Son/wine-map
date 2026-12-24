@@ -26,7 +26,7 @@ const RIBBON = 2.8, RIM_EXTRA = 1.6;
 const CORES = ["rgba(226,243,212,0.8)", "rgba(255,246,218,0.88)", "rgba(255,226,164,0.92)"];
 const ARROW_GAP = 64;
 
-export type WindMap = Camera & Pick<MLMap, "isMoving" | "on" | "off">;
+export type WindMap = Camera & Pick<MLMap, "isMoving" | "on" | "off"> & Partial<Pick<MLMap, "getPixelRatio">>;
 const DRY: RainField = [];
 interface Wind { grid: WindGrid; date: string; hours: WindHours }
 
@@ -217,7 +217,10 @@ export function mountWindFlow(canvas: HTMLCanvasElement, map: WindMap, onStatus:
     if (!input || moving) return;
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
-    ratio = input.level === "lite" ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
+    const screen = window.devicePixelRatio || 1, drawn = map.getPixelRatio?.() ?? screen;
+    ratio = input.level === "lite" ? 1 : Math.min(1.5, screen);
+    // The map only has more pixels than the screen for an export or a film, which needs trails as sharp as the map.
+    if (drawn > screen) ratio = drawn;
     const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(height * ratio);
     // Assigning a size reallocates the canvas even when it is the same.
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
