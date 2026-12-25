@@ -25,13 +25,13 @@ async function open(width, height, lang, query = "") {
   });
   await page.goto(`${base}/?debug&region=burgundy&lang=${lang}${query}`);
   await page.waitForFunction(() => window.__map?.isStyleLoaded(), null, { timeout: 60000 });
-  await page.locator(".weather-ctrl button").waitFor();
+  await page.locator(".weather-pill").waitFor();
   return page;
 }
 const settled = page => page.waitForFunction(() => window.__map.loaded() && window.__map.areTilesLoaded() && !window.__map.isMoving()
   && document.getAnimations().every(a => a.playState !== "running"), null, { timeout: 60000 });
 const sheet = page => page.locator(".sunlight-sheet");
-const toggle = page => page.locator(".weather-ctrl button");
+const toggle = page => page.locator(".weather-pill");
 const background = locator => locator.evaluate(el => getComputedStyle(el).backgroundColor);
 
 async function layout(page, width, height, id) {

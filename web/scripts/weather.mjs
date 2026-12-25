@@ -102,11 +102,11 @@ try {
     await page.screenshot({ path: `${out}/${lang}-3d-rain.png` });
 
     // Switching the weather off takes everything with it, and on brings everything back.
-    await page.locator(".sunlight-toggle").click();
+    await page.locator(".weather-pill").click();
     await haze.waitFor({ state: "detached" });
     assert.equal(await hasRain(page), false);
     assert.equal(await page.locator("canvas.wind-flow").count(), 0);
-    await page.locator(".sunlight-toggle").click();
+    await page.locator(".weather-pill").click();
     await haze.waitFor();
     await page.locator("canvas.wind-flow").waitFor();
     assert.equal(await hasRain(page), true);
@@ -210,7 +210,7 @@ try {
   await embed.page.waitForFunction(() => window.__map.getPitch() > 10 && !window.__map.isMoving());
   await embed.page.locator(".terrain-ctrl button").click();
   await embed.page.waitForFunction(() => window.__map.getPitch() === 0);
-  await embed.page.locator(".sunlight-toggle").click();
+  await embed.page.locator(".weather-pill").click();
   await embed.page.locator(".weather-haze").waitFor({ state: "detached" });
   await embed.page.close();
 

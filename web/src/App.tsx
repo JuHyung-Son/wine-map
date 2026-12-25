@@ -1,7 +1,8 @@
 import { overviewPoints } from "./map/overviewPoints";
 import {DEFAULT_LEGEND_FILTERS, legendControls, type LegendFilterState} from "./map/legendFilters";
 import { SunlightControl } from "./components/SunlightControl";
-import { useWeather } from "./components/useWeather";
+import { useWeather, type Weather } from "./components/useWeather";
+import { WeatherPill } from "./components/WeatherPill";
 import { useRegionRain } from "./components/useRegionRain";
 import { RainFx, WeatherHaze } from "./components/WeatherFx";
 import { WindFlow, type WindStatus } from "./components/WindFlow";
@@ -148,6 +149,7 @@ function useLazyIndex<T>(fetchIndex: () => Promise<T>) {
 }
 
 const emptyProducers: ProducerBrief[] = [];
+const NO_WEATHER: Weather = { status: "none" };
 const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.";
 
 export function App({incomingScene, portfolio}: {
@@ -254,6 +256,7 @@ export function App({incomingScene, portfolio}: {
   const terrainMode = regionTerrain(terrainRequested, cfg, avas === undefined);
   // Waiting for AVA coverage must not toggle 3D off and back on (two camera moves).
   const terrain = terrainMode ?? terrainRequested;
+  const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [sunCamera, setSunCamera] = useState({ bearing: 0, pitch: 0 });
   const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
   const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
@@ -277,7 +280,6 @@ export function App({incomingScene, portfolio}: {
   const live = sunlight.on && sunlight.date === "live";
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    if (!sunlight.on) return;
     const tick = () => setNow(Date.now());
     tick();
     const timer = window.setInterval(tick, 60_000);
@@ -287,7 +289,16 @@ export function App({incomingScene, portfolio}: {
   const [filmScene, setFilmScene] = useState<{ sunlight?: Scene["sunlight"]; weather?: Scene["weather"] }>({});
   // Films only show the weather their scene asks for: any other would change the light.
   const shownWeather = filming ? filmScene.weather : ALL_WEATHER;
-  const weather = useWeather(sunlight.on && !!shownWeather, sunView, live, sunCenter.lat, sunCenter.lng);
+  // Embeds offer the weather with 3D only.
+  const weatherShown = (!embed || terrain || sunlight.on) && !filming && !webglFallback;
+  // One request serves both: the panel's moment when it has one, otherwise the present for the pill.
+  const dated = sunlight.on && !isSeasonDate(sunView.date);
+  const moment = useMemo(() => dated ? sunView : resolveSun({ ...sunlight, date: "live" }, sunCenter.lng, now), [dated, sunView, sunlight, sunCenter.lng, now]);
+  const loadedWeather = useWeather(filming ? dated && !!shownWeather : weatherShown && annotationMap !== null, moment, live, sunCenter.lat, sunCenter.lng);
+  const weather = dated ? loadedWeather : NO_WEATHER;
+  const weatherPill = weatherShown && (
+    <WeatherPill weather={dated && !live ? NO_WEATHER : loadedWeather} on={sunlight.on} onToggle={() => setSunlight(s => ({ ...s, on: !s.on }))} />
+  );
   // Season presets have no year, so nothing that needs an actual moment.
   const sunInstant = sunlight.on && shownWeather && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
   const rainAreas = useMemo(() => rainCells(avas?.entries.filter(ava => ava.region === "us-ava").map(ava => ava.bbox)), [avas]);
@@ -399,7 +410,6 @@ export function App({incomingScene, portfolio}: {
     hasFocus: deepLink.focus !== undefined,
     guideSeen: guideSeen(),
   }));
-  const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [mapLoaded, setMapLoaded] = useState(false);
   useEffect(() => {
     const u = new URL(location.href);
@@ -1339,6 +1349,14 @@ export function App({incomingScene, portfolio}: {
     {cp.status === "loading" && <span className="champagne-load-status" role="status">{translate("필지 불러오는 중…")}</span>}
     {cp.status === "error" && <span className="champagne-load-status" role="alert">{translate("일부 필지를 불러오지 못했습니다.")} <button onClick={cp.retry}>{translate("다시 시도")}</button></span>}
   </>;
+  /** On phones the region button shares its row with the weather and winery pills. */
+  const topRow = (navigation: React.ReactNode) => narrow ? (
+    <div className="mobile-row">
+      <div className="region-slot">{navigation}</div>
+      {weatherPill}
+      {!filming && <BusinessPill />}
+    </div>
+  ) : navigation;
   const helpMenu = (
     <HelpMenu inDrawer={narrow}
       onTour={() => {
@@ -1451,7 +1469,7 @@ export function App({incomingScene, portfolio}: {
             clearExtra();
           }}
         />
-        {text((narrow || !panelOpen || feat?.kind === "region") && index && (
+        {topRow(text((narrow || !panelOpen || feat?.kind === "region") && index && (
           <RegionNavigation narrow={narrow} drawerOpen={!!drawer} onExplore={() => setDrawer("regions")} name={cfg.name} lead={!overview && storyChips}>
           <nav ref={regionChipsRef} className="region-chips" aria-label={translate("지역 바로가기")}>
             <RegionPicker region={region} overview={overview} onCountry={showCountry} onRegion={switchRegion} />
@@ -1485,7 +1503,7 @@ export function App({incomingScene, portfolio}: {
             </>}
           </nav>
           </RegionNavigation>
-        ))}
+        )))}
       </div>}
 
       {hint === "label" && !webglFallback && !coach && !filming && !drawer && !panelOpen && (
@@ -1709,7 +1727,7 @@ export function App({incomingScene, portfolio}: {
         {shownWeather?.wind && <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fxLevel} rain={rain} wind={groundWind} onStatus={setWindStatus} />}
       </>}
       </div>
-      {(!embed || terrain || sunlight.on) && !filming && !webglFallback && (
+      {weatherShown && (
         <SunlightControl state={sunlight} view={sunView} onChange={setSunlight} weather={weather} now={now}
           map={annotationMap} narrow={narrow} bearing={sunCamera.bearing} lat={sunCenter.lat} lng={sunCenter.lng} windStatus={windStatus} />
       )}
@@ -1740,7 +1758,7 @@ export function App({incomingScene, portfolio}: {
       {text(stats && <StatsPanel tree={tree} onClose={() => setStats(false)} onPickId={pickId} />)}
 
       {!embed && !narrow && <div className="top-right"><BusinessPill /><LanguageMenu />{helpMenu}</div>}
-      {!embed && narrow && !filming && <BusinessPill />}
+      {(embed || !narrow) && weatherPill}
       {text(showCoach({ requested: coach, catalogReady: !!index, hasSelection: !!(selected || feat), webglFallback, mapLoaded }) && <Suspense fallback={null}><Coach narrow={narrow} onClose={() => setCoach(false)} /></Suspense>)}
 
       {!embed && annotationMap && !filming && <ShareActions map={annotationMap} captureScene={captureScene}

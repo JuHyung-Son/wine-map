@@ -1147,8 +1147,7 @@ input:focus-visible,
 .export-ctrl button,
 .quick-ctrl button,
 .film-ctrl button,
-.scene-ctrl button,
-.weather-ctrl button {
+.scene-ctrl button {
   display: grid !important;
   place-items: center;
   color: var(--ink-soft);
@@ -1156,32 +1155,10 @@ input:focus-visible,
 
 .terrain-ctrl button[aria-pressed="true"],
 .profile-ctrl button[aria-pressed="true"],
-.weather-ctrl button[aria-pressed="true"],
-.weather-ctrl button[aria-pressed="true"]:not(:disabled):hover,
 .terrain-ctrl button[aria-pressed="true"]:not(:disabled):hover,
 .profile-ctrl button[aria-pressed="true"]:not(:disabled):hover {
   background: var(--wine);
   color: #fff;
-}
-
-/* Empty while the weather control is unavailable. Unclipped so its label can sit beside the toolbar. */
-.weather-ctrl:empty { display: none; }
-.maplibregl-ctrl-group.weather-ctrl { overflow: visible; }
-.maplibregl-ctrl-group.weather-ctrl button { position: relative; border-radius: 10px; }
-@media (hover: hover) {
-  .weather-ctrl button[aria-pressed="false"]:is(:hover, :focus-visible)::after {
-    content: attr(aria-label);
-    position: absolute;
-    right: calc(100% + 8px);
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(34, 22, 26, 0.92);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-  }
 }
 
 .hover-popup .maplibregl-popup-content {
@@ -2580,7 +2557,7 @@ html:not([lang="ko"]) .place-ko { display: none; }
 .library-open small { display: block; color: #85776c; margin-bottom: 4px; }
 .library .muted { font-size: 12px; }
 .library-error { position: absolute; z-index: 12; top: 170px; left: 50%; transform: translateX(-50%); width: min(90%, 420px); padding: 16px; background: #fffdfa; box-shadow: 0 2px 12px #0003; }
-.canopy-error { position: absolute; top: 88px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
+.canopy-error { position: absolute; top: 106px; right: 58px; z-index: 3; max-width: 340px; padding: 10px 12px; background: #fffdf8; color: #343a2f; border-radius: 12px; font-size: 12px; }
 @media (max-width: 720px) { .canopy-error { top: 194px; right: 12px; } }
 @media (max-width: 360px) { .canopy-error { top: 238px; } }
 
@@ -2657,7 +2634,7 @@ html:not([lang="ko"]) .place-ko { display: none; }
     display: flex;
     bottom: calc(40vh + 24px);
   }
-  .app:is(.with-panel, :has(.story-card)) .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.creation-tools, .weather-ctrl),
+  .app:is(.with-panel, :has(.story-card)) .maplibregl-ctrl-bottom-right > .maplibregl-ctrl:not(.creation-tools),
   .app:is(.with-panel, :has(.story-card)) .annotation-ctrl {
     display: none;
   }
@@ -3492,16 +3469,36 @@ html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "N
   .top-left { right: 12px; --search-w: min(var(--panel-w) - 24px, 100vw - 376px); }
   .top-left .search { width: var(--search-w); margin-right: calc(var(--panel-w) - 24px - var(--search-w)); }
   .top-left :is(.story-entry, .region-chips) { margin-top: 44px; }
-  .canopy-error { top: 104px; right: 12px; }
+  /* That is the weather pill's row. */
+  .top-left .region-chips { margin-right: 172px; }
+  .canopy-error { right: 12px; }
+}
+/* Too narrow for the chips beside the weather pill: one more row down. */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .top-left :is(.story-entry, .region-chips) { margin-top: 90px; }
+  .top-left .region-chips { margin-right: 0; }
+  .canopy-error { top: 150px; }
 }
 .business-pill:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 @media (max-width: 720px) {
-  /* Right end of the region-chip row, below the search bar. */
-  .business-pill { position: absolute; top: 56px; right: 10px; z-index: 4; min-height: 34px; padding: 0 12px; }
-  .top-left .region-explore { max-width: calc(100vw - 132px); }
-  /* The Japanese pill label is wider. */
-  .top-left .region-explore:lang(ja) { max-width: calc(100vw - 162px); }
+  /* Below the search bar: the region button takes what the weather and winery pills leave. */
+  .mobile-row { display: flex; align-items: flex-start; gap: 7px; align-self: stretch; }
+  .top-left > .mobile-row { pointer-events: none; }
+  .mobile-row > .region-slot { flex: 1; min-width: 0; container-type: inline-size; }
+  .mobile-row :is(.region-explore, .business-pill, .weather-pill) { pointer-events: auto; }
+  .mobile-row :is(.business-pill, .weather-pill) { flex: none; margin-top: 2px; }
+  .business-pill { min-height: 34px; padding: 0 12px; }
+  /* The name stays; the hint beside it needs room, more of it in the longer languages. */
+  @container (max-width: 145px) { .region-explore .region-hint { display: none; } }
+  @container (max-width: 195px) { .region-explore:lang(ja) .region-hint { display: none; } }
+  @container (max-width: 225px) { .region-explore:is(:lang(fr), :lang(it), :lang(es), :lang(en)) .region-hint { display: none; } }
   .region-explore strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  .mobile-row { gap: 5px; }
+  .mobile-row :is(.region-explore, .business-pill) { padding: 0 9px; }
+  .mobile-row .region-explore { gap: 5px; }
+  .mobile-row .weather-pill { gap: 4px; padding: 0 7px 0 6px; }
 }
 .drawer-business { display: flex; flex-direction: column; gap: 2px; margin: 0 14px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--wine); font-size: 14px; font-weight: 600; text-decoration: none; }
 .drawer-business small { color: var(--ink-soft); font-size: 12px; font-weight: 400; }

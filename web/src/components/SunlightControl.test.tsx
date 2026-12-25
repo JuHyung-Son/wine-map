@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "../locale";
 import { defaultSunlight } from "../map/sunlight";
-import { onMapTap, SunlightControl, WeatherSheet, WeatherToggle } from "./SunlightControl";
+import { onMapTap, SunlightControl, WeatherSheet } from "./SunlightControl";
 import type { Weather } from "./useWeather";
 
 afterEach(() => {
@@ -26,17 +26,6 @@ function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra:
 
 it("keeps the date and slider out of the tab order while disabled", () => {
   expect(render(false)).not.toContain("<input");
-});
-
-it.each([
-  ["ko", "날씨"], ["en", "Weather"], ["ja", "天気"], ["fr", "Météo"], ["it", "Meteo"], ["es", "Tiempo"],
-] as const)("names the icon-only toolbar button in %s", async (locale, label) => {
-  await setLocale(locale);
-  const html = renderToStaticMarkup(<WeatherToggle on={false} onToggle={() => {}} />);
-  expect(html).toContain(`aria-label="${label}"`);
-  expect(html).toContain('aria-pressed="false"');
-  expect(html.replace(/<[^>]*>/g, "")).toBe("");
-  expect(renderToStaticMarkup(<WeatherToggle on onToggle={() => {}} />)).toContain('aria-pressed="true"');
 });
 
 it.each([

@@ -52,7 +52,7 @@ try {
    const toggle=page.locator('.creation-toggle');
    const tools=page.locator('#creation-actions');
    assert.equal(await tools.isVisible(),false);
-   for(const selector of ['.creation-toggle','.profile-ctrl button','.weather-ctrl button','.terrain-ctrl button','.maplibregl-ctrl-zoom-in','.maplibregl-ctrl-zoom-out','.maplibregl-ctrl-compass']) {
+   for(const selector of ['.creation-toggle','.profile-ctrl button','.terrain-ctrl button','.maplibregl-ctrl-zoom-in','.maplibregl-ctrl-zoom-out','.maplibregl-ctrl-compass']) {
     const box=await page.locator(selector).boundingBox();
     assert(box && box.width===36 && box.height===36,selector);
    }

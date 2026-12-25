@@ -435,10 +435,6 @@ export function MapView(props: Props) {
     tc.button.disabled = !state.current.terrainAvailable;
     map.addControl(tc, "bottom-right");
     terrainCtl.current = tc;
-    // SunlightControl portals its button into this slot, between 2D/3D and the profile tool.
-    const weatherSlot = document.createElement("div");
-    weatherSlot.className = "maplibregl-ctrl maplibregl-ctrl-group weather-ctrl";
-    map.addControl({ onAdd: () => weatherSlot, onRemove: () => weatherSlot.remove() }, "bottom-right");
     if (!props.embed) {
       const pc = new ProfileControl(() => state.current.onToggleDraw());
       map.addControl(pc, "bottom-right");
