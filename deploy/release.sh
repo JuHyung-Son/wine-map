@@ -33,13 +33,14 @@ echo "release $sha"
 aws s3 cp --only-show-errors "$out/release.tgz" "s3://$WINEMAP_BUCKET/releases/$sha.tar.gz"
 # Record previous/new code and data only after the server health check succeeds.
 on_server "previous=\$(readlink -f /srv/winemap/current); previous_data=\$(readlink -f /srv/winemap/data/current); /usr/local/bin/winemap-deploy $sha && echo $built_at \$previous $commit \$previous_data \$(readlink -f /srv/winemap/data/current) >> /srv/winemap/releases/deployments.log"
-# HTML entry points (the server's handleStatic routes) and the API, whose code
-# ships here and whose responses can live a day at the edges (/api/us-vineyards
-# up to 8 with stale-while-revalidate). Tiles and /data/* stay cached: /assets/*
-# is hashed and /data/*.geojson revalidates after 5 minutes. By hand, only when
-# a release changes them under the same URL: "/fonts/*" (immutable, not hashed),
-# "/tiles/*" (tile rendering, 1 day).
-# Exact paths where possible: CloudFront rate-limits wildcard invalidations.
-html=(/ '/?*' /index.html /about /guide /privacy /terms /refund /contact /releases /business
-  '/fr/*' '/it/*' '/es/*' '/en/*' '/ja/*' '/ko/*' '/s/*' /p/demo /w/demo /demo/singlefile)
-invalidate_cdn "${html[@]}" '/api/*'
+# One path per deploy: the first 1,000 invalidation paths a month are free.
+# Only the API needs it. Its code ships here and its responses can live a day at
+# the edges (/api/us-vineyards up to 8 with stale-while-revalidate). HTML is
+# no-cache, so the edges check it with the server on every request, and
+# /data/*.geojson expires after 5 minutes.
+# Not "/*": it costs the same, but the server has only the current release's
+# /assets/*, and tabs opened before the deploy still load the previous release's
+# lazy chunks from the edges.
+# By hand, only when a release changes them under the same URL: "/fonts/*"
+# (immutable, not hashed), "/tiles/*" (tile rendering, 1 day).
+invalidate_cdn '/api/*'
