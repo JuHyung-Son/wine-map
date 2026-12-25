@@ -11,7 +11,7 @@ export const LATENCY: Record<ComponentId, { ok: number; slow: number }> = {
   // One server in Seoul, reached from wherever Cloudflare runs the cron.
   web: { ok: 1000, slow: 3000 },
   imagery: { ok: 1000, slow: 3000 },
-  // Rendered per request: 1.0-2.8 s was normal on 2026-12-23.
+  // Set when these were rendered per request (1.0-2.8 s on 2026-12-23); static tiles since.
   overlays: { ok: 3000, slow: 8000 },
 };
 
@@ -79,6 +79,6 @@ export const TARGETS: Target[] = [
   imagery("new-zealand", "Marlborough", 12, 4026, 2566),
   imagery("south-africa", "Stellenbosch", 12, 2262, 2459),
 
-  { id: "overlay-slope", component: "overlays", name: "Slope (Beaune)", url: "https://winegis.com/tiles/slope/14/8413/5760.png", type: PNG },
-  { id: "overlay-aspect", component: "overlays", name: "Aspect (Beaune)", url: "https://winegis.com/tiles/aspect/14/8413/5760.png", type: PNG },
+  { id: "overlay-slope", component: "overlays", name: "Slope (Beaune)", url: `${TILES}/slope/14/8413/5760.png`, type: PNG },
+  { id: "overlay-aspect", component: "overlays", name: "Aspect (Beaune)", url: `${TILES}/aspect/14/8413/5760.png`, type: PNG },
 ];
