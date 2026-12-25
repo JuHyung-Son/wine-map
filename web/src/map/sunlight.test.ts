@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   playSun,
-  defaultSunlight, equationOfTime, formatSunlight, hillshadeDirection, lastWeatherDate, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
+  DEFAULT_SUNLIGHT, equationOfTime, formatSunlight, hillshadeDirection, lastWeatherDate, readSunlightParam, resolveSun, SEASON_DATES, solarClock, solarInstant,
   solarPosition, sunCompass, SUN_MAX, SUN_MIN, SUN_STEP, sunLightPosition, writeSunlightParam,
 } from "./sunlight";
 
@@ -109,9 +109,11 @@ describe("sunlight controls", () => {
     expect(readSunlightParam("live")?.date).toBe("live");
   });
 
-  it("starts disabled at 15:00 in the local summer", () => {
-    expect(defaultSunlight(47)).toEqual({ on: false, date: "0621", minutes: 900 });
-    expect(defaultSunlight(-34)).toEqual({ on: false, date: "1221", minutes: 900 });
+  it("starts switched off and opens on the present", () => {
+    expect(DEFAULT_SUNLIGHT.on).toBe(false);
+    const opened = { ...DEFAULT_SUNLIGHT, on: true }, now = Date.parse("2026-12-24T12:00:00Z");
+    expect(writeSunlightParam(opened)).toBe("live");
+    expect(resolveSun(opened, 5, now)).toEqual({ on: true, ...solarClock(now, 5) });
   });
 
   it("round-trips every selectable clock value", () => {
@@ -122,7 +124,7 @@ describe("sunlight controls", () => {
       }
     }
     expect(readSunlightParam("0321-0610")).toEqual({ date: "0321", minutes: 370 });
-    expect(writeSunlightParam(defaultSunlight(47))).toBe("0621-1500");
+    expect(writeSunlightParam({ on: false, date: "0621", minutes: 900 })).toBe("0621-1500");
   });
 
   it.each([null, "", "0221-1500", "0621-550", "0621-0560", "0621-2400", "1221-1960",
@@ -131,7 +133,7 @@ describe("sunlight controls", () => {
   });
 
   it("formats dates and padded times without using the browser timezone", () => {
-    const state = { ...defaultSunlight(47), minutes: 360 };
+    const state = { on: false, date: "0621", minutes: 360 } as const;
     expect(formatSunlight(state, "ko")).toBe("6월 21일 · 06:00");
     expect(formatSunlight(state, "ja")).toBe("6月21日 · 06:00");
     expect(formatSunlight(state, "en")).toBe("Jun 21 · 06:00");

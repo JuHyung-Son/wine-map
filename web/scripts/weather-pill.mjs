@@ -84,8 +84,13 @@ async function run([width, height, lang, { query = "", name = "", temperature = 
     assert.equal(await pill.getAttribute("aria-expanded"), "true");
     assert.equal((await pill.innerText()).replace(/\s+/g, " ").trim(), shown, "opening keeps the temperature");
     assert.equal(await pill.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(107, 37, 55)");
+    assert.equal(await page.locator(".sunlight-live").getAttribute("aria-pressed"), "true", "opens on Live");
+    await page.waitForURL("**sun=live*");
+    if (temperature !== null) await page.locator(".sunlight-weather").getByText(`${temperature}.0°C`).waitFor();
     await page.waitForTimeout(700);
-    if (temperature !== null && !name) assert.equal(requests.length, before, "opening asks for nothing new");
+    // The rain asks once for every region in view. The panel itself reuses the pill's answer, so no address comes twice.
+    const opened = requests.slice(before);
+    if (temperature !== null && !name) assert.equal(new Set(opened).size, opened.length, "the panel reuses the pill's weather");
     found.push(...await covered(page, ".sunlight-card"), ...await covered(page, ".weather-pill"));
     await page.screenshot({ path: `${shots}/${id}-open.png` });
     await pill.click();

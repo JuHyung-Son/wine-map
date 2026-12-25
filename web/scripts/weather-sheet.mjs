@@ -62,9 +62,7 @@ async function languages(lang, width, height) {
   await toggle(page).tap();
   const tabs = page.getByRole("tab");
   assert.deepEqual(await tabs.allTextContents(), LABELS[lang]);
-  assert.match(await page.locator(".sunlight-date > span").textContent(), /\S/, "an empty date still shows a prompt");
-  await layout(page, width, height, `${id} prompt`);
-  await page.locator(".sunlight-live").tap();
+  assert.equal(await page.locator(".sunlight-live").getAttribute("aria-pressed"), "true", "opens on Live");
   await page.locator(".sunlight-line").waitFor();
   assert.match(await page.locator(".sunlight-date > span").textContent(), /^\d{4}-\d\d-\d\d$/);
   assert.equal(await background(tabs.first()), WINE);
@@ -81,6 +79,9 @@ async function languages(lang, width, height) {
   await page.screenshot({ path: `${shots}/${id}-sun.png` });
   await page.locator("#sunlight-slider").fill("1380");
   await layout(page, width, height, `${id} night`);
+  await tabs.first().tap();
+  assert.match(await page.locator(".sunlight-date > span").textContent(), /\S/, "a season still shows a prompt");
+  await layout(page, width, height, `${id} prompt`);
   await page.close();
   console.log(id, `${box.height}px, map ${Math.round((1 - box.height / height) * 100)}%`);
 }

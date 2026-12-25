@@ -9,7 +9,7 @@ import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
 import { rainCells } from "./map/regionRain";
 import { windInstant, type GroundWind } from "./map/windField";
-import { defaultSunlight, playSun, readSunlightParam, isSeasonDate, resolveSun, SUN_TICK_MS, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
+import { DEFAULT_SUNLIGHT, playSun, readSunlightParam, isSeasonDate, resolveSun, SUN_TICK_MS, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
 import { MapLegend } from "./components/MapLegend";
 import {HighlightContext,HighlightList} from "./components/Highlights";
@@ -259,14 +259,8 @@ export function App({incomingScene, portfolio}: {
   const [webglFallback, setWebglFallback] = useState(() => !webgl2Available());
   const [sunCamera, setSunCamera] = useState({ bearing: 0, pitch: 0 });
   const [sunCenter, setSunCenter] = useState({ lat: cfg.box[1], lng: cfg.box[0] });
-  const [sunChoice, setSunChoice] = useState<SunlightState | null>(() =>
-    initialSun ? { ...initialSun, on: true } : null);
-  // Follow the local summer until the first choice, then keep it across 2D trips.
-  const sunDefault = useMemo(() => defaultSunlight(sunCenter.lat), [sunCenter.lat]);
-  const sunlight = sunChoice ?? sunDefault;
-  const setSunlight = useCallback((next: React.SetStateAction<SunlightState>) => {
-    setSunChoice(prev => typeof next === "function" ? next(prev ?? sunDefault) : next);
-  }, [sunDefault]);
+  // A chosen day stays while the panel is closed.
+  const [sunlight, setSunlight] = useState<SunlightState>(() => initialSun ? { ...initialSun, on: true } : DEFAULT_SUNLIGHT);
   useEffect(() => {
     if (!annotationMap) return;
     const update = () => {
@@ -294,7 +288,7 @@ export function App({incomingScene, portfolio}: {
   // One request serves both: the panel's moment when it has one, otherwise the present for the pill.
   const dated = sunlight.on && !isSeasonDate(sunView.date);
   const moment = useMemo(() => dated ? sunView : resolveSun({ ...sunlight, date: "live" }, sunCenter.lng, now), [dated, sunView, sunlight, sunCenter.lng, now]);
-  const loadedWeather = useWeather(filming ? dated && !!shownWeather : weatherShown && annotationMap !== null, moment, live, sunCenter.lat, sunCenter.lng);
+  const loadedWeather = useWeather(filming ? dated && !!shownWeather : weatherShown && annotationMap !== null, moment, !dated || live, sunCenter.lat, sunCenter.lng);
   const weather = dated ? loadedWeather : NO_WEATHER;
   const weatherPill = weatherShown && (
     <WeatherPill weather={dated && !live ? NO_WEATHER : loadedWeather} on={sunlight.on} onToggle={() => setSunlight(s => ({ ...s, on: !s.on }))} />
@@ -1277,7 +1271,7 @@ export function App({incomingScene, portfolio}: {
     setRegion(scene.region);
     setViewOptions({region:scene.region, legend:scene.legend});
     setFilmScene({sunlight:scene.sunlight, weather:scene.weather});filmed.current=0;
-    setSunChoice(sceneSun(scene));
+    setSunlight(sceneSun(scene) ?? DEFAULT_SUNLIGHT);
     await settleStyle(signal);
   };
   const openSavedScene=async(scene:Scene)=>{
@@ -1303,7 +1297,7 @@ export function App({incomingScene, portfolio}: {
     const padding=m.getPadding();
     filmRestore.current=async()=>{
       setViewOptions(viewOptions);
-      setSunChoice(sunChoice);
+      setSunlight(sunlight);
       setRegion(region);setBasemap(basemap);setAnalysis(analysis);setLayers(layers);setTerrain(terrain);await setLocale(locale,false);
       setSelectedId(selectedId);setFeat(feat);setExtraName(extraName);setPickHL(pickHL);setCollapsed(collapsed);setStory(story);
       setFocus(null);setDrawing(drawing);setPins(pins);setViewingSnapshot(viewingSnapshot);
