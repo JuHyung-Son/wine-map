@@ -8,10 +8,9 @@ import {bindProducerScale,metricScale} from "./producerScale";
 import {bindSelection,type SelectionCache,type SelectionGeometry} from "./selection";
 import {bindVineyardViewport} from "./vineyardViewport";
 import {specificAVAs} from "./avaSelection";
-import {readVisibleLegend, type VisibleLegend} from "./legend";
+import {bindLegend, type VisibleLegend} from "./legend";
 import { track } from "../analytics";
 import { trackMapPerf } from "./mapPerf";
-import { onSettled } from "./settled";
 import { forgetExportErrors } from "../mapExport";
 import { webgl2Available } from "./webgl";
 import { WebglFallback } from "./WebglFallback";
@@ -49,6 +48,8 @@ import { registerEsriProtocol } from "./esriImagery";
 import { registerRetryProtocol } from "./retry";
 import { applyTilesOriginToStyle } from "./tileOrigin";
 import { franceOverview } from "./franceLayers";
+import { skipIdleSources } from "./idleSources";
+import { pairOverlappingTerrainTiles } from "./terrainTiles";
 import { bindViewportSources, fetchAVA, showDeferredLayers, type LoadedSources } from "./viewportSources";
 import { bordeauxStack } from "./bordeauxStack";
 import { avaLabelHit, chooseMapHit, type MapHit } from "./pickHit";
@@ -257,11 +258,11 @@ const VIEW_3D = { pitch: 60, bearing: -78 };
 
 const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-/** Move a boolean feature-state flag on the climat polygons from one id to another. */
-function setFillState(map: maplibregl.Map, key: "hover", from: string | null, to: string | null) {
+/** Moves the hover flag from one climat to another, on its polygons ("aoc") or its outline. */
+function moveHover(map: maplibregl.Map, sourceLayer: "aoc" | "outline", from: string | null, to: string | null) {
   if (from === to || !map.getSource("climats")) return;
-  if (from) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: from }, { [key]: false });
-  if (to) map.setFeatureState({ source: "climats", sourceLayer: "aoc", id: to }, { [key]: true });
+  if (from) map.setFeatureState({ source: "climats", sourceLayer, id: from }, { hover: false });
+  if (to) map.setFeatureState({ source: "climats", sourceLayer, id: to }, { hover: true });
 }
 
 export function MapView(props: Props) {
@@ -379,6 +380,8 @@ export function MapView(props: Props) {
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
     trackMapPerf(map, props.config.id);
     viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
+    skipIdleSources(map);
+    pairOverlappingTerrainTiles(map);
     map.on("moveend", event => {
       const { config, filming, onManualRegion } = state.current;
       if (!event.originalEvent || filming || !onManualRegion) return;
@@ -510,15 +513,14 @@ export function MapView(props: Props) {
     };
     const setHover = (id: string | null) => {
       if (id === hovered || !map.getLayer("aoc-hover")) return;
+      moveHover(map, "outline", hovered, id);
       hovered = id;
-      const f: maplibregl.FilterSpecification = ["==", ["get", "id"], id ?? NO_SELECTION];
-      map.setFilter("aoc-hover", f);
       // Fill only vineyard-sized climats: a village or regional AOC (or a
       // village's whole 1er area) covers kilometres and would flash across
       // the plain whenever the cursor crosses a gap between climats.
       const e = id ? state.current.entries.get(id) : undefined;
       const field = !!e && (e.grade === "premier" || e.grade === "grand") && e.kind !== "aggregate";
-      setFillState(map, "hover", hoverFill, field ? id : null);
+      moveHover(map, "aoc", hoverFill, field ? id : null);
       hoverFill = field ? id : null;
     };
     const showHover = (h: Hit | null) => {
@@ -868,14 +870,7 @@ export function MapView(props: Props) {
 
   useEffect(() => {
     const map=mapRef.current;
-    if(!map || !props.onLegend) return;
-    const update=()=>{if(map.getStyle()) props.onLegend?.(readVisibleLegend(map));};
-    // Unavailable background tiles must not delay legends for loaded overlays.
-    let pending:ReturnType<typeof setTimeout> | undefined;
-    const schedule=()=>{if(pending===undefined) pending=setTimeout(()=>{pending=undefined;update();},100);};
-    const detach=onSettled(map,update); map.on("moveend",update); map.on("sourcedata",schedule);
-    update();
-    return ()=>{detach();map.off("moveend",update);map.off("sourcedata",schedule);clearTimeout(pending);};
+    if(map && props.onLegend) return bindLegend(map,props.onLegend);
   },[props.onLegend]);
 
   // Load the LiDAR canopy automatically in supported regions while 3D terrain is active.

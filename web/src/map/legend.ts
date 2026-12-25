@@ -1,10 +1,11 @@
 import { PALETTE as P, CARTOGRAPHY as C, REGION_DETAIL_ZOOM } from "./cartography";
 import {withLegendKeys} from "./legendFilters";
 import {terroirLegend} from "./terroirLayers";
-import type {Map as MLMap} from 'maplibre-gl';
+import type {Map as MLMap, MapSourceDataEvent} from 'maplibre-gl';
 import {GEOLOGY_LAYERS, AVA_REGIONS, REGION_LIST, regionGeographies, type LegendRow} from '../regions';
 import {LITH_COLOR, LITH_LEGEND} from './extraLayers';
-import type {Basemap} from './style';
+import {onSettled} from './settled';
+import {ANALYSIS_BOUNDS, type Basemap} from './style';
 import {PARCEL_LAYER_IDS, parcelColor} from './vineyardParcels';
 import {FRANCE_GRAND_CRU_COLOR, FRANCE_OVERVIEW_END} from './franceLayers';
 
@@ -24,9 +25,9 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
  const features=ids.length?map.queryRenderedFeatures({layers:ids}):[];
  const layers=new Set(features.map(f=>f.layer.id));
  for(const kind of ['slope','aspect']) {
-  const id=`analysis-${kind}`,layer=map.getLayer(id),source=map.getStyle().sources[kind];
-  if(!layer || map.getLayoutProperty(id,'visibility')==='none' || zoom<10 || source?.type!=='raster' || !source.bounds) continue;
-  const b=map.getBounds(),[w,s,e,n]=source.bounds;
+  const id=`analysis-${kind}`;
+  if(!map.getLayer(id) || map.getLayoutProperty(id,'visibility')==='none' || zoom<10) continue;
+  const b=map.getBounds(),[w,s,e,n]=ANALYSIS_BOUNDS;
   if(b.getWest()<e && b.getEast()>w && b.getSouth()<n && b.getNorth()>s) layers.add(id);
  }
  const avas=features.filter(f=>f.layer.id==='ava-fill'||f.layer.id==='ava-outline');
@@ -42,6 +43,29 @@ export function readVisibleLegend(map:MLMap):VisibleLegend {
   ...(units.length?{unitOrigins:[...new Set(units.map(f=>String(f.properties.origin_id)))].sort()}:{}),
   ...(france.length?{franceRegions:[...new Set(france.map(f=>String(f.properties.region)))].sort(),franceDetail,franceGrandCru:franceDetail&&france.some(f=>f.properties.grand_cru===true),
    franceCru:franceDetail&&france.some(f=>CRU_IDS.has(String(f.properties.id)))}:{})};
+}
+
+/** Reports the legend of what the map shows whenever the camera rests. Reading it queries the whole view. */
+export function bindLegend(map:MLMap, report:(legend:VisibleLegend)=>void) {
+ let pending:ReturnType<typeof setTimeout>|undefined;
+ const schedule=()=>{pending??=setTimeout(read,100);};
+ const read=()=>{
+  clearTimeout(pending);pending=undefined;
+  if(!map.getLayer('aoc-fill')) return; // no style yet, or the map is gone
+  // Look again rather than wait for "moveend": map.stop() ends a gesture without one.
+  if(map.isMoving()) schedule();
+  else report(readVisibleLegend(map));
+ };
+ // "moveend" comes before the frame that swaps the tiles, and cached tiles fire no event of their own.
+ // Start over each time: dragging the compass moves the camera by one jump, with its own "moveend", per frame.
+ const moved=()=>{clearTimeout(pending);pending=undefined;schedule();};
+ // Imagery and relief tiles change no legend. Switching a raster layer on or off does, and that event has no tile.
+ const loaded=(e:MapSourceDataEvent)=>{if(!e.tile || !e.source.type.startsWith('raster')) schedule();};
+ // "idle" may never come: a background tile can hang, and time playback restyles the map all the time.
+ const detach=onSettled(map,read);
+ map.on('moveend',moved);map.on('sourcedata',loaded);
+ read();
+ return ()=>{detach();map.off('moveend',moved);map.off('sourcedata',loaded);clearTimeout(pending);};
 }
 
 export function visibleLegendRows(visible:VisibleLegend, base:Basemap, analysisItems:Record<string,[string,string][]>):LegendRow[] {

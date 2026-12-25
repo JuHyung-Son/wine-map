@@ -1390,7 +1390,7 @@ export function App({incomingScene, portfolio}: {
         rhoneOutlines={rh?.outlines}
         franceAvailable={franceByRegion.size > 0}
         onViewport={cp.setViewport}
-        onLegend={updateLegend}
+        onLegend={filming ? undefined : updateLegend /* hidden in a film */}
         legendFilters={legendFilters}
         analysis={analysis}
         compare={compareIds}

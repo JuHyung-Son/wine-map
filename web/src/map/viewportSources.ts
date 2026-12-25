@@ -19,6 +19,7 @@ export const DATA_EXTENTS: Record<string, BBox> = {
   "/data/barossa-subregions.geojson": [138.82, -34.78, 139.2, -34.35],
   "/data/barossa.geojson": [138.74, -34.81, 139.27, -34.3],
   "/data/bordeaux-appellations.geojson": [-1.07, 44.38, 0.32, 45.46],
+  "/data/champagne-crus.geojson": [3.86, 48.82, 4.29, 49.25],
   "/data/chianti-classico-boundary.geojson": [11.12, 43.33, 11.56, 43.71],
   "/data/etna-doc-reference.geojson": [14.89, 37.58, 15.17, 37.91],
   "/data/galicia-boundary.geojson": [-8.95, 41.8, -6.73, 42.92],
@@ -157,8 +158,8 @@ export function deferSources<T extends SourceSpecification>(sources: Record<stri
 const MAX_ZOOM = 24;
 
 /**
- * Keeps the layers of files that have not been requested out of every zoom. MapLibre updates, tiles and redraws a
- * visible layer's source even when it is empty, and far from their regions there are about a hundred such sources.
+ * Keeps the layers of files that have not been requested out of every zoom. MapLibre goes through
+ * every visible layer on each frame and credits its source even when it is empty, and there are about a hundred.
  */
 export function deferLayers(layers: LayerSpecification[], loaded: LoadedSources): LayerSpecification[] {
   const lazy = new Set(VIEWPORT_SOURCES.map(s => s.id));

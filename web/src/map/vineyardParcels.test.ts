@@ -42,7 +42,7 @@ it("follows the layer card on a live map without touching the catalogued vineyar
 
 it("explains drawn parcels in the legend as parcels, not appellations", () => {
   const map = {
-    getZoom: () => 13, getLayer: () => ({ isHidden: () => false }), getStyle: () => ({ sources: {} }), getLayoutProperty: () => "none",
+    getZoom: () => 13, getLayer: () => ({ isHidden: () => false }), getLayoutProperty: () => "none",
     queryRenderedFeatures: () => [{ layer: { id: "portugal-vineyard-parcels-fill" }, properties: {} }],
   } as unknown as MLMap;
   const rows = visibleLegendRows(readVisibleLegend(map), "satellite", {});

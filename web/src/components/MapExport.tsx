@@ -19,8 +19,10 @@ interface Props {
 }
 
 export function MapExport({ map, onClose, title, basemap, rows, hidden, partnerLabel }: Props) {
-  // Freeze the legend with the captured viewport while the editor is open.
-  const [swatches] = useState(() => activeSwatches(rows, hidden));
+  // Freeze the legend with the captured viewport. The camera may still move when the editor opens.
+  const [swatches, setSwatches] = useState<ReturnType<typeof activeSwatches>>([]);
+  const legend = useRef({ rows, hidden });
+  legend.current = { rows, hidden };
   const locale = useLocale();
   const mobile=mobileMediaSave();
   const [prepared,setPrepared]=useState<{canvas:HTMLCanvasElement;file:File}|null>(null);
@@ -41,6 +43,7 @@ export function MapExport({ map, onClose, title, basemap, rows, hidden, partnerL
     const abort = new AbortController();
     track('media_open',{media_type:'image'});
     capturePNG(map, abort.signal).then(canvas => {
+      setSwatches(activeSwatches(legend.current.rows, legend.current.hidden));
       setSource(canvas); setCrop({ x: 0, y: 0, w: canvas.width, h: canvas.height }); setCredits(mapCredits(map, new Set(map.queryRenderedFeatures().map(f => f.source))));
     }).catch(() => { if (!abort.signal.aborted) {track('media_export',{action:'generate',media_type:'image',result:'error',error_code:'map_capture_failed'});setError(translate('지도를 저장할 수 없습니다. 로딩 상태를 확인하고 새로고침 후 다시 시도해 주세요.'));} });
     return () => { abort.abort(); (previous?.closest('[inert]') ? document.querySelector<HTMLElement>('.search-bar > button') : previous)?.focus(); };
