@@ -98,20 +98,33 @@ describe("sun-direction relief", () => {
     else expect(mock.setLayoutProperty).not.toHaveBeenCalled();
   });
 
-  it.each(["atlas", "satellite"] as const)("dims winter nights and restores daylight on %s", base => {
-    const { map, mock } = fixture(base === "atlas");
-    const night = { ...noon, date: "1221" as const, minutes: 360 };
-    applySunlight(map, night, base);
+  const night = { ...noon, date: "1221", minutes: 360 } as const;
+
+  it("dims winter nights and restores daylight on satellite", () => {
+    const { map, mock } = fixture();
+    applySunlight(map, night, "satellite");
     expect(mock.addLayer.mock.calls[0][0]).toMatchObject({paint: {"hillshade-exaggeration": 0}});
     expect(mock.getLayer("sunlight-twilight")).toBe(true);
     expect(mock.setLight).toHaveBeenLastCalledWith(expect.objectContaining({intensity: 0}));
-    applySunlight(map, noon, base);
+    applySunlight(map, noon, "satellite");
     expect(mock.getLayer("sunlight-twilight")).toBe(false);
     expect(mock.setPaintProperty.mock.calls[1][2]).toBeGreaterThan(0.8);
-    applySunlight(map, night, base);
+    applySunlight(map, night, "satellite");
     expect(mock.setPaintProperty).toHaveBeenCalledWith(SUN_HILLSHADE_ID, "hillshade-exaggeration", 0);
-    clearSunlight(map, base);
+    clearSunlight(map, "satellite");
     expect(mock.getLayer("sunlight-twilight")).toBe(false);
+  });
+
+  it("keeps Atlas bright with its ordinary relief at night, and swaps in the sun relief by day", () => {
+    const { map, mock } = fixture(true);
+    for (const [view, relief] of [[night, "visible"], [noon, "none"], [night, "visible"]] as const) {
+      applySunlight(map, view, "atlas", 100);
+      expect(mock.setLayoutProperty).toHaveBeenLastCalledWith("hillshade", "visibility", relief);
+      expect(mock.getLayer("sunlight-twilight")).toBe(false);
+    }
+    expect(mock.setPaintProperty).toHaveBeenLastCalledWith(SUN_HILLSHADE_ID, "hillshade-exaggeration", 0);
+    clearSunlight(map, "atlas");
+    expect(mock.setLayoutProperty).toHaveBeenLastCalledWith("hillshade", "visibility", "visible");
   });
 
   it("leaves unloaded styles alone and restores each style's own light", () => {

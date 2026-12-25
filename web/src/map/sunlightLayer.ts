@@ -46,7 +46,7 @@ export function applySunlight(map: MLMap, state: SunView, base: Basemap, cloud: 
   const direct = 1 - 0.7 * (cloud ?? 0) / 100;
   const strength = night ? 0 : (1 - 0.2 * elevation / 90) * direct;
   const satellite = base === "satellite";
-  // On Atlas the sun relief takes the place of the ordinary relief.
+  // On Atlas the sun relief takes the place of the ordinary relief by day.
   const before = satellite ? GEOLOGY_LAYERS[0].id : "hillshade";
   if (!map.getLayer(SUN_HILLSHADE_ID)) {
     map.addLayer({
@@ -62,18 +62,20 @@ export function applySunlight(map: MLMap, state: SunView, base: Basemap, cloud: 
         "hillshade-accent-color": "transparent",
       },
     }, before);
-    if (!satellite && map.getLayer("hillshade")) map.setLayoutProperty("hillshade", "visibility", "none");
     previousLight.set(map, map.getLight());
   } else {
     map.setPaintProperty(SUN_HILLSHADE_ID, "hillshade-illumination-direction", direction);
     map.setPaintProperty(SUN_HILLSHADE_ID, "hillshade-exaggeration", strength);
   }
-  if (night && !map.getLayer(TWILIGHT_ID)) {
+  if (!satellite && map.getLayer("hillshade")) map.setLayoutProperty("hillshade", "visibility", night ? "visible" : "none");
+  // Twilight would turn the cream Atlas paper grey.
+  const twilight = night && satellite;
+  if (twilight && !map.getLayer(TWILIGHT_ID)) {
     map.addLayer({
       id: TWILIGHT_ID, type: "fill", source: "wash",
       paint: { "fill-color": "#17254b", "fill-opacity": 0.24 },
     }, before);
-  } else if (!night && map.getLayer(TWILIGHT_ID)) {
+  } else if (!twilight && map.getLayer(TWILIGHT_ID)) {
     map.removeLayer(TWILIGHT_ID);
   }
   map.setLight({ anchor: "map", position: sunLightPosition(azimuth, elevation), intensity: night ? 0 : 0.5 * direct });

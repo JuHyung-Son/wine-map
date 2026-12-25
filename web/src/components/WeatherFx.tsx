@@ -2,6 +2,7 @@ import type { Map as MLMap } from "maplibre-gl";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { RAIN_LAYER_ID, rainLayer } from "../map/rainLayer";
 import type { RainField } from "../map/regionRain";
+import type { Basemap } from "../map/style";
 import { hazeAlpha, type FxEffect } from "../map/weather";
 import type { GroundWind } from "../map/windField";
 import "./WeatherFx.css";
@@ -54,8 +55,9 @@ export function RainFx({ map, rain, wind, level }: Props) {
   return null;
 }
 
-/** Cloud and mist at the map centre, as a thin veil over the map. */
-export function WeatherHaze({ effect, pitch, night }: { effect: FxEffect; pitch: number; night: boolean }) {
+/** Cloud and mist at the map centre, as a thin veil over satellite imagery. It would grey the cream Atlas paper. */
+export function WeatherHaze({ basemap, effect, pitch, night }: { basemap: Basemap; effect: FxEffect; pitch: number; night: boolean }) {
+  if (basemap === "atlas") return null;
   const alpha = hazeAlpha(effect, pitch, night);
   const cloud = `rgba(${night ? "44,52,68" : "112,120,132"},${alpha.cloud})`, mist = night ? "140,150,168" : "232,236,240";
   return (
