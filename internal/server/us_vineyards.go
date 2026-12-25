@@ -297,6 +297,65 @@ func (s *Server) loadNamedVineyards(dir string) error {
 	return s.nameVineyardGeography(entries)
 }
 
+// officialRegister marks plots copied unchanged from a public planting register,
+// unlike "map-registration" shapes traced from a producer's map.
+const officialRegister = "official-register"
+
+// ARTEA Vigneti (Regione Toscana, CC BY) is the only register accepted so far.
+const arteaVigneti = "https://dati.toscana.it/dataset/vigneti-regione-toscana"
+
+// checkRegisterPlots accepts only exact, attributable Chianti Classico plots:
+// each shape has to name the register rows it was built from.
+func checkRegisterPlots(f *geojson.Feature) error {
+	p := f.Properties
+	if p["region"] != "chianti-classico" || p["source"] != "official" || p["source_url"] != arteaVigneti || p["license"] != "CC BY" {
+		return fmt.Errorf("unsupported register, region or license")
+	}
+	// The register gives exact plots; an approximate shape belongs to another method.
+	if approx, ok := p["approx"].(bool); !ok || approx || p["uncertainty_m"] != nil {
+		return fmt.Errorf("register plots are not approximate")
+	}
+	if name, _ := p["register_name"].(string); name == "" || p["meaning"] != "registered_plots_of_same_name" {
+		return fmt.Errorf("missing registered name or meaning")
+	}
+	if snapshot, _ := p["source_snapshot"].(string); snapshot == "" {
+		return fmt.Errorf("missing register snapshot")
+	}
+	ids, _ := p["register_objectids"].([]interface{})
+	if len(ids) == 0 {
+		return fmt.Errorf("missing register rows")
+	}
+	seen := map[float64]bool{}
+	for _, v := range ids {
+		n, ok := v.(float64)
+		if !ok || n < 1 || n != math.Trunc(n) || seen[n] {
+			return fmt.Errorf("invalid register row %v", v)
+		}
+		seen[n] = true
+	}
+	var polygons orb.MultiPolygon
+	switch g := f.Geometry.(type) {
+	case orb.Polygon:
+		polygons = orb.MultiPolygon{g}
+	case orb.MultiPolygon:
+		polygons = g
+	}
+	if len(polygons) == 0 {
+		return fmt.Errorf("register plots must be polygons")
+	}
+	for _, polygon := range polygons {
+		if len(polygon) == 0 {
+			return fmt.Errorf("empty polygon")
+		}
+		for _, ring := range polygon {
+			if len(ring) < 4 || !ring.Closed() || planar.Area(ring) == 0 {
+				return fmt.Errorf("invalid polygon ring")
+			}
+		}
+	}
+	return nil
+}
+
 // Curated producer maps are independent of the anonymous county/OSM layer.
 func (s *Server) loadVineyardGeography(dir string) error {
 	var fc geojson.FeatureCollection
@@ -315,8 +374,14 @@ func (s *Server) loadVineyardGeography(dir string) error {
 		link, _ := f.Properties["source_url"].(string)
 		method, _ := f.Properties["location_method"].(string)
 		registeredChianti := region == "chianti-classico" && method == "map-registration" && source == "official"
+		register := method == officialRegister
+		if register {
+			if err := checkRegisterPlots(f); err != nil {
+				return fmt.Errorf("invalid vineyard register plots %q: %w", id, err)
+			}
+		}
 		u, err := url.Parse(link)
-		if id == "" || d.entries[id] != nil || name == "" || (!registeredChianti && region != "napa" && region != "sonoma" && region != "willamette") || err != nil || u.Scheme != "https" || u.Host == "" || (source != "official" && !(source == "wikidata" && u.Host == "www.wikidata.org") && !(source == "osm" && u.Host == "www.openstreetmap.org") && !(source == "google-maps" && u.Host == "www.google.com" && strings.HasPrefix(u.Path, "/maps/"))) {
+		if id == "" || d.entries[id] != nil || name == "" || (!registeredChianti && !register && region != "napa" && region != "sonoma" && region != "willamette") || err != nil || u.Scheme != "https" || u.Host == "" || (source != "official" && !(source == "wikidata" && u.Host == "www.wikidata.org") && !(source == "osm" && u.Host == "www.openstreetmap.org") && !(source == "google-maps" && u.Host == "www.google.com" && strings.HasPrefix(u.Path, "/maps/"))) {
 			return fmt.Errorf("invalid vineyard geography %q", id)
 		}
 		kind := "boundary"
@@ -329,14 +394,14 @@ func (s *Server) loadVineyardGeography(dir string) error {
 		}
 		b := f.Geometry.Bound()
 		validBounds := b.Min[0] >= -125 && b.Max[0] <= -121 && b.Min[1] >= 37 && b.Max[1] <= 47
-		if registeredChianti {
+		if registeredChianti || register {
 			validBounds = b.Min[0] > 10.8 && b.Max[0] < 11.8 && b.Min[1] > 43 && b.Max[1] < 44
 		}
 		if b.IsEmpty() || !validBounds {
 			return fmt.Errorf("invalid vineyard geography bounds %q", id)
 		}
 		uncertainty, _ := f.Properties["uncertainty_m"].(float64)
-		if method != "" || uncertainty != 0 {
+		if !register && (method != "" || uncertainty != 0) {
 			approx, _ := f.Properties["approx"].(bool)
 			limit := 2000.0
 			if method == "area-estimate" {
@@ -528,7 +593,7 @@ func (s *Server) handleSelectedVineyard(w http.ResponseWriter, r *http.Request) 
 }
 
 // VineyardAttribution credits the sources of the static vineyard tiles.
-const VineyardAttribution = "© OpenStreetMap contributors (ODbL) · Napa County · ITACyL SIGPAC 2025 · DOQ Priorat · official vineyard maps"
+const VineyardAttribution = "© OpenStreetMap contributors (ODbL) · Napa County · ITACyL SIGPAC 2025 · DOQ Priorat · Regione Toscana · ARTEA, Vigneti 2025 (CC BY) · official vineyard maps"
 
 // VineyardContentHashField is the archive metadata key holding the hash of
 // the content files the tiles were built from.

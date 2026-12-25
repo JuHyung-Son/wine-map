@@ -3,6 +3,7 @@ import producers from '../../content/producers.json';
 import vineyards from '../../content/us-vineyards.json';
 import contradeRaw from '../public/data/etna-contrada-reference.geojson?raw';
 import etnaDocRaw from '../public/data/etna-doc-reference.geojson?raw';
+import namedShapesRaw from '../../content/us-vineyard-geography.geojson?raw';
 import boundaryRaw from '../public/data/chianti-classico-boundary.geojson?raw';
 import unitsRaw from '../public/data/italy-geographical-units.geojson?raw';
 
@@ -44,7 +45,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   const located = (region: string) => rows.filter(p => p.region === region && p.lonlat);
   expect(located('chianti-classico')).toHaveLength(310);
   expect(rows.filter(p => p.region === 'chianti-classico')).toHaveLength(315);
-  expect(located('etna')).toHaveLength(103);
+  expect(located('etna')).toHaveLength(104);
   expect(rows.filter(p => p.region === 'etna')).toHaveLength(150);
 
   const added: Record<string, {lonlat: [number, number]; src: string}> = {
@@ -64,6 +65,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
     'etna-directory-caruso': {lonlat: [15.0281485, 37.6173532], src: 'official-directory'},
     'etna-directory-vino-nibali': {lonlat: [15.0664723, 37.521856], src: 'official-directory'},
     'etna-directory-di-francesco': {lonlat: [14.9448543, 37.8788599], src: 'official-directory'},
+    'etna-directory-pennisi': {lonlat: [15.1214718, 37.882962], src: 'official-directory'},
   };
   for (const [id, want] of Object.entries(added)) {
     const row = rows.find(p => p.id === id);
@@ -82,7 +84,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   expect(covers(...colombaio!.lonlat!)).toBe(false);
 
   // Town centroids, a sales shop and ambiguous addresses stay off the map.
-  for (const id of ['etna-directory-pennisi', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'etna-directory-statella', 'etna-directory-papa-maria', 'it-chianti-lacero']) {
+  for (const id of ['etna-directory-azienda-agricola-grasso-salvatore', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'etna-directory-statella', 'etna-directory-papa-maria', 'it-chianti-lacero']) {
     expect(rows.find(p => p.id === id)?.lonlat, id).toBeFalsy();
   }
 });
@@ -117,6 +119,14 @@ it('keeps the Etna DOC approximate and pairs each Contrada area with one referen
 it('does not invent named-vineyard boundaries', () => {
   expect(named.filter(v => v.region === 'etna' && v.geometry_ids?.length)).toHaveLength(0);
   expect(named.filter(v => v.region === 'etna')).toHaveLength(11);
-  expect(named.filter(v => v.region === 'chianti-classico' && v.geometry_ids?.length)).toHaveLength(22);
+  expect(named.filter(v => v.region === 'chianti-classico' && v.geometry_ids?.length)).toHaveLength(29);
   expect(named.filter(v => v.region === 'chianti-classico')).toHaveLength(35);
+  // Register plots are exact copies; only shapes traced from producer maps are approximate.
+  const shapes = (JSON.parse(namedShapesRaw) as {features: {properties: Record<string, unknown>}[]}).features
+    .map(f => f.properties).filter(p => p.region === 'chianti-classico');
+  const register = shapes.filter(p => p.location_method === 'official-register');
+  expect(shapes).toHaveLength(29);
+  expect(register).toHaveLength(7);
+  for (const p of register) expect(p).toMatchObject({approx: false, license: 'CC BY', meaning: 'registered_plots_of_same_name', source_url: 'https://dati.toscana.it/dataset/vigneti-regione-toscana'});
+  expect(shapes.filter(p => p.location_method === 'map-registration' && p.approx === true)).toHaveLength(22);
 });

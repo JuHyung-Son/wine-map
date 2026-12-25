@@ -4786,8 +4786,9 @@
     "source": "official",
     "source_url": "https://www.fontodi.com/en/Vigna-del-Sorbo.html",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-fontodi-vigna-del-sorbo"
+    ],
     "producer": "Fontodi",
     "producer_id": "it-chianti-fontodi"
   },
@@ -4798,8 +4799,9 @@
     "source": "official",
     "source_url": "https://www.fontodi.com/en/Terrazze-San-Leolino.html",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-fontodi-terrazze-san-leolino"
+    ],
     "producer": "Fontodi",
     "producer_id": "it-chianti-fontodi"
   },
@@ -4934,8 +4936,9 @@
     "source": "official",
     "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-castello-di-meleto-vigna-casi"
+    ],
     "producer": "Castello di Meleto",
     "producer_id": "it-chianti-castello-di-meleto",
     "additional_sources": [
@@ -4950,8 +4953,9 @@
     "source": "official",
     "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-castello-di-meleto-vigna-trebbio"
+    ],
     "producer": "Castello di Meleto",
     "producer_id": "it-chianti-castello-di-meleto",
     "additional_sources": [
@@ -4966,8 +4970,9 @@
     "source": "official",
     "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-castello-di-meleto-vigna-poggiarso"
+    ],
     "producer": "Castello di Meleto",
     "producer_id": "it-chianti-castello-di-meleto",
     "additional_sources": [
@@ -4982,8 +4987,9 @@
     "source": "official",
     "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-castello-di-meleto-vigna-san-piero"
+    ],
     "producer": "Castello di Meleto",
     "producer_id": "it-chianti-castello-di-meleto",
     "additional_sources": [
@@ -5012,8 +5018,9 @@
     "source": "official",
     "source_url": "https://www.castellomeleto.it/it/il-progetto-cru",
     "accessed": "2026-10-22",
-    "note": "생산자 자료에 명시된 밭·구획입니다. 위치와 소유 경계는 확인하지 않았습니다.",
-    "geometry_ids": [],
+    "geometry_ids": [
+      "register-it-vineyard-castello-di-meleto-vigna-parabuio"
+    ],
     "producer": "Castello di Meleto",
     "producer_id": "it-chianti-castello-di-meleto",
     "additional_sources": [

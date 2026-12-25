@@ -63,6 +63,88 @@ func TestChiantiRegisteredVineyardBoundary(t *testing.T) {
 	}
 }
 
+func TestChiantiRegisterPlots(t *testing.T) {
+	keep := func(*geojson.Feature) {}
+	set := func(k string, v interface{}) func(*geojson.Feature) {
+		return func(f *geojson.Feature) { f.Properties[k] = v }
+	}
+	shape := func(g orb.Geometry) func(*geojson.Feature) {
+		return func(f *geojson.Feature) { f.Geometry = g }
+	}
+	for _, tc := range []struct {
+		name   string
+		change func(*geojson.Feature)
+		valid  bool
+	}{
+		{"register plots", keep, true},
+		{"single polygon", shape(orb.Polygon{{{11.33, 43.50}, {11.34, 43.50}, {11.34, 43.51}, {11.33, 43.50}}}), true},
+		{"secondary source", set("source", "secondary"), false},
+		{"other dataset", set("source_url", "https://dati.toscana.it/dataset/other"), false},
+		{"lookalike host", set("source_url", "https://dati.toscana.it.example.com/dataset/vigneti-regione-toscana"), false},
+		{"producer map", set("source_url", "https://www.fontodi.com/"), false},
+		{"other license", set("license", "unspecified"), false},
+		{"Etna", set("region", "etna"), false},
+		{"Napa", set("region", "napa"), false},
+		{"marked approximate", set("approx", true), false},
+		{"approx not stated", func(f *geojson.Feature) { delete(f.Properties, "approx") }, false},
+		{"with an uncertainty", set("uncertainty_m", 20), false},
+		{"relabelled as map registration", set("location_method", "map-registration"), false},
+		{"without a method", set("location_method", ""), false},
+		{"claims ownership", set("meaning", "ownership_boundary"), false},
+		{"no registered name", set("register_name", ""), false},
+		{"no snapshot", func(f *geojson.Feature) { delete(f.Properties, "source_snapshot") }, false},
+		{"no rows", set("register_objectids", []int{}), false},
+		{"repeated row", set("register_objectids", []int{7, 7}), false},
+		{"non-numeric row", set("register_objectids", []string{"7"}), false},
+		{"point", shape(orb.Point{11.33, 43.50}), false},
+		{"no polygons", shape(orb.MultiPolygon{}), false},
+		{"open ring", shape(orb.Polygon{{{11.33, 43.50}, {11.34, 43.50}, {11.34, 43.51}, {11.33, 43.51}}}), false},
+		{"zero area", shape(orb.Polygon{{{11.33, 43.50}, {11.34, 43.50}, {11.35, 43.50}, {11.33, 43.50}}}), false},
+		{"outside Chianti", shape(orb.Polygon{{{12.33, 43.50}, {12.34, 43.50}, {12.34, 43.51}, {12.33, 43.50}}}), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			f := geojson.NewFeature(orb.MultiPolygon{
+				{{{11.33, 43.50}, {11.34, 43.50}, {11.34, 43.51}, {11.33, 43.50}}},
+				{{{11.35, 43.50}, {11.36, 43.50}, {11.36, 43.51}, {11.35, 43.50}}},
+			})
+			f.Properties = geojson.Properties{"id": "register-test-vineyard", "name": "Test Vineyard", "region": "chianti-classico", "source": "official", "source_url": arteaVigneti, "license": "CC BY", "location_method": "official-register", "approx": false, "meaning": "registered_plots_of_same_name", "register_name": "Test Vineyard (T)", "register_objectids": []int{7, 8}, "source_snapshot": "Vigneti2025"}
+			tc.change(f)
+			fc := geojson.NewFeatureCollection()
+			fc.Append(f)
+			region, _ := f.Properties["region"].(string)
+			rows := []NamedVineyard{{ID: "named-test-vineyard", Name: "Test Vineyard", Region: region, Source: "official", SourceURL: "https://www.fontodi.com/", Accessed: "2026-12-25", GeometryIDs: []string{"register-test-vineyard"}}}
+			for name, value := range map[string]interface{}{"us-vineyard-geography.geojson": fc, "us-vineyards.json": rows} {
+				raw, err := json.Marshal(value)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(dir, name), raw, 0644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			s := &Server{}
+			err := s.loadNamedVineyards(dir)
+			if !tc.valid {
+				if err == nil {
+					t.Fatal("invalid register plots accepted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			v := s.vineyards.named["named-test-vineyard"]
+			if v.LocationKind != "boundary" || v.LocationMethod != "official-register" || v.UncertaintyM != 0 || v.BBox == nil {
+				t.Fatalf("lost register provenance: %+v", v)
+			}
+			if len(s.vineyards.features) != 2 {
+				t.Fatal("expected the plots and one canonical label")
+			}
+		})
+	}
+}
+
 func TestChiantiCollectedLocations(t *testing.T) {
 	dir := t.TempDir()
 	var catalog []NamedVineyard
@@ -98,9 +180,19 @@ func TestChiantiCollectedLocations(t *testing.T) {
 	if err := s.loadNamedVineyards(dir); err != nil {
 		t.Fatal(err)
 	}
-	boundaries, points := 0, 0
+	boundaries, points, registered := 0, 0, 0
 	for _, v := range s.vineyards.named {
-		if !strings.HasPrefix(v.ID, "named-it-") || v.Region != "chianti-classico" || v.LocationMethod != "map-registration" {
+		if !strings.HasPrefix(v.ID, "named-it-") || v.Region != "chianti-classico" {
+			continue
+		}
+		if v.LocationMethod == officialRegister {
+			if v.BBox == nil || v.LocationKind != "boundary" || v.UncertaintyM != 0 {
+				t.Fatalf("register plots served as approximate: %s", v.ID)
+			}
+			registered++
+			continue
+		}
+		if v.LocationMethod != "map-registration" {
 			continue
 		}
 		if v.BBox == nil || v.UncertaintyM <= 0 {
@@ -115,7 +207,7 @@ func TestChiantiCollectedLocations(t *testing.T) {
 			t.Fatalf("unexpected geometry kind: %s", v.ID)
 		}
 	}
-	if boundaries != 18 || points != 4 {
-		t.Fatalf("got %d boundaries and %d points", boundaries, points)
+	if boundaries != 18 || points != 4 || registered != 7 {
+		t.Fatalf("got %d boundaries, %d points and %d register plots", boundaries, points, registered)
 	}
 }

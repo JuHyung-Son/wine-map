@@ -1664,6 +1664,7 @@
   "포도밭 위치 · 재배 구역": "Vineyard locations · growing areas",
   "밭의 대표 위치입니다. 점은 식재 범위나 밭의 경계를 뜻하지 않습니다.": "This is a representative vineyard location. The point does not indicate the planted area or vineyard boundaries.",
   "출처 지도에서 확인한 밭의 경계입니다. 참고용이며 공식 측량·소유 경계가 아닙니다.": "Vineyard boundaries documented in the cited source map. These are reference boundaries, not surveyed or ownership boundaries.",
+  "토스카나주 농업 등록부(ARTEA Vigneti 2025)에 같은 이름으로 등록된 재배 구획입니다. 등록부에 생산자 이름이 없어 밭 이름과 위치로 연결했습니다. 특정 와인에 쓰는 밭의 범위나 소유 경계를 뜻하지 않습니다.": "Plots registered under the same name in Tuscany’s agricultural register (ARTEA Vigneti 2025). The register does not name producers, so the plots were matched by vineyard name and location. They do not show which vines supply a particular wine, or who owns the land.",
   "위치·경계 출처": "Location / boundary source",
   "위치·경계 데이터 내려받기": "Download location / boundary data",
   "생산자 위치": "Producer location",
