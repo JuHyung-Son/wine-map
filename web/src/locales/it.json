@@ -1664,6 +1664,7 @@
   "포도밭 위치 · 재배 구역": "Posizione dei vigneti · aree di coltivazione",
   "밭의 대표 위치입니다. 점은 식재 범위나 밭의 경계를 뜻하지 않습니다.": "È una posizione rappresentativa del vigneto. Il punto non indica la superficie vitata né i confini del vigneto.",
   "출처 지도에서 확인한 밭의 경계입니다. 참고용이며 공식 측량·소유 경계가 아닙니다.": "Confini del vigneto documentati nella mappa citata come fonte. Sono confini indicativi, non rilevati ufficialmente né di proprietà.",
+  "토스카나주 농업 등록부(ARTEA Vigneti 2025)에 같은 이름으로 등록된 재배 구획입니다. 등록부에 생산자 이름이 없어 밭 이름과 위치로 연결했습니다. 특정 와인에 쓰는 밭의 범위나 소유 경계를 뜻하지 않습니다.": "Appezzamenti registrati con lo stesso nome nel registro agricolo della Toscana (ARTEA Vigneti 2025). Il registro non riporta i produttori: l’abbinamento si basa sul nome del vigneto e sulla posizione. Non indicano le vigne usate per un determinato vino né i confini di proprietà.",
   "위치·경계 출처": "Fonte di posizione / confine",
   "위치·경계 데이터 내려받기": "Scarica i dati di posizione / confine",
   "생산자 위치": "Posizione del produttore",

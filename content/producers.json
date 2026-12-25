@@ -178537,15 +178537,23 @@
     "name": "PENNISI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://www.vinipennisi.com/",
     "sources": [
       "https://thewinesofetna.com/producers/pennisi/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1928"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1928",
+      "https://www.vinipennisi.com/en",
+      "https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-24",
+    "address": "Via Santa Caterina 13, 95012 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.1214718,
+      37.882962
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_SICI · ANNCSU (Agenzia delle Entrate / Istat), CC BY 4.0, INDIR_SICI_20261201.csv, C297, access 28784212, method 4. Exact match to the business address in the producer site’s schema.org data, checked 2026-12-24. Not a surveyed winery entrance or vineyard.",
     "wines": []
   },
   {
