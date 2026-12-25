@@ -1,5 +1,5 @@
 import type { ExpressionSpecification as Expr, Map as MLMap } from "maplibre-gl";
-import { mapStops, CRU_KEYS, ZONE_KEYS } from "./cartography";
+import { mapStops, CRU_KEYS, OUTLINE_ZOOM, ZONE_KEYS } from "./cartography";
 import { PRIORAT_LEGEND_KEYS } from "../priorat";
 import { GRADES, gradeIndex } from "../grades";
 import { REGION_LIST, regionGeographies, type LegendRow, type RegionConfig } from "../regions";
@@ -97,6 +97,19 @@ for (const r of REGION_LIST) {
   }
 }
 
+const outlines = ["ava-outline", "bx-parent-outline", ...[...classificationFills].map(id => id.replace(/-fill$/, "") + "-outline")]
+  .flatMap(id => [id, id + "-casing"]);
+
+/** Without fills the outlines are the only boundaries left, so they also cover the overview zooms. */
+function setOutlineZooms(map: MLMap, boundary: LegendFilterState["boundary"]) {
+  const [from, to] = boundary === "outline" ? [OUTLINE_ZOOM, 0] : [0, OUTLINE_ZOOM];
+  for (const id of outlines) {
+    const layer = map.getLayer(id);
+    // Finer tiers and files that are not loaded yet start at other zooms.
+    if (layer?.minzoom === from) map.setLayerZoomRange(id, to, layer.maxzoom!);
+  }
+}
+
 export function legendControls(visible: string[]) {
   return {
     boundary: visible.some(id => classificationFills.has(id) || classificationFills.has(id.replace(/-outline$/, "-fill")) ||
@@ -119,6 +132,7 @@ export function resetLegendPaint(map: MLMap) {
 }
 
 export function applyLegendFilters(map: MLMap, _region: RegionConfig, f: LegendFilterState, layers: LayerToggles) {
+  setOutlineZooms(map, f.boundary);
   const saved = originals.get(map) ?? new Map<string, number | Expr | undefined>();
   originals.set(map, saved);
   const masks = new Map<string, Expr[] | true>();

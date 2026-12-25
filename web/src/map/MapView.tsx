@@ -275,6 +275,10 @@ export function MapView(props: Props) {
   const resetHover = useRef(() => {});
   const state = useRef(props);
   state.current = props;
+  const filterLegend = (map: MLMap) => {
+    const { config, legendFilters, layers } = state.current;
+    applyLegendFilters(map, config, legendFilters, layers);
+  };
   const terrainCtl = useRef<TerrainControl | null>(null);
   const terrainFromPitch = useRef(false);
   const profileCtl = useRef<ProfileControl | null>(null);
@@ -379,7 +383,7 @@ export function MapView(props: Props) {
     map.getCanvas().addEventListener("webglcontextlost", onContextLost);
     map.once("load", () => { if (!removed) state.current.onMapLoaded?.(true); });
     trackMapPerf(map, props.config.id);
-    viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current());
+    viewportSources.current = bindViewportSources(map, loadedSources.current, location.origin, () => loadAVA.current(), () => filterLegend(map));
     skipIdleSources(map);
     pairOverlappingTerrainTiles(map);
     map.on("moveend", event => {
@@ -823,6 +827,7 @@ export function MapView(props: Props) {
         loadedSources.current.set("ava", url);
         (map.getSource("ava") as maplibregl.GeoJSONSource | undefined)?.setData(url);
         showDeferredLayers(map, "ava");
+        filterLegend(map);
         worker = new Worker(new URL("./avaGeometry.worker.ts",import.meta.url),{type:"module"});
         worker.onmessage = event => {
           worker?.terminate();
@@ -939,8 +944,7 @@ export function MapView(props: Props) {
     // MapLibre emits style.load on both full replacement and style diffs.
     const reload = () => {
       resetLegendPaint(map);
-      const { config, legendFilters, layers } = state.current;
-      applyLegendFilters(map, config, legendFilters, layers);
+      filterLegend(map);
     };
     map.on("style.load", reload);
     return () => { map.off("style.load", reload); };

@@ -193,9 +193,9 @@ async function boundaryTiles(name: string): Promise<VectorSourceSpecification | 
 
 /**
  * Loads each file when the camera comes near it. Region buttons do not filter data; only the view does.
- * `loadAVA` owns the AVA request because two sources share it.
+ * `loadAVA` owns the AVA request because two sources share it. `onShow` runs once the layers of a file have their own zooms.
  */
-export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: string, loadAVA: () => void) {
+export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: string, loadAVA: () => void, onShow = () => {}) {
   let flying = false;
   const asking = new Set<string>();
   const show = (id: string, url: string, tiles?: VectorSourceSpecification) => {
@@ -206,6 +206,7 @@ export function bindViewportSources(map: MLMap, loaded: LoadedSources, origin: s
     if (typeof data === "string") void source.setData(data);
     else showVectorTiles(map, id, data, sourceLayer);
     showDeferredLayers(map, id);
+    onShow();
   };
   const load = (view: BBox, zoom: number) => {
     for (const { id, url, toggled } of sourcesNear(view, zoom)) {

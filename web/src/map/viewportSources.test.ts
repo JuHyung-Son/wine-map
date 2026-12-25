@@ -142,10 +142,12 @@ describe("bindViewportSources", () => {
   });
 
   it("loads the destination of a flight at once and ignores regions under the arc", () => {
-    const { map, camera, fire, setData } = fakeMap([4.5, 46.9, 5.2, 47.3], 9.3);
-    const { flyingTo } = bindViewportSources(map, new Map(), ORIGIN, vi.fn());
+    const { map, camera, fire, setData, layer } = fakeMap([4.5, 46.9, 5.2, 47.3], 9.3);
+    const shown: unknown[] = []; // the zoom each onShow finds on a layer of the file
+    const { flyingTo } = bindViewportSources(map, new Map(), ORIGIN, vi.fn(), () => shown.push(layer("barossa-fill").minzoom));
     flyingTo(REGIONS.barossa.box, 10);
     expect(setData("barossa-boundary")).toHaveBeenCalledTimes(1);
+    expect(shown).toContain(0);
     camera.view = [-20, -45, 160, 50]; camera.zoom = 3;
     fire("move");
     expect(setData("rioja-boundary")).not.toHaveBeenCalled();

@@ -1,9 +1,12 @@
-import type { Map as MLMap } from "maplibre-gl";
-import { expect, it } from "vitest";
+import type { LayerSpecification, Map as MLMap } from "maplibre-gl";
+import { expect, it, vi } from "vitest";
 import { REGIONS } from "../regions";
+import { OUTLINE_ZOOM } from "./cartography";
 import { DEFAULT_LAYERS } from "./extraLayers";
 import { visibleLegendRows } from "./legend";
+import { compose, EMPTY_FC, EMPTY_PICK, satelliteStyle } from "./style";
 import { applyLegendFilters, DEFAULT_LEGEND_FILTERS as defaults, legendControls, legendToggleTargets, resetLegendPaint } from "./legendFilters";
+import { VIEWPORT_SOURCES } from "./viewportSources";
 
 function fixture(initial: Record<string, unknown>) {
   const paint = { ...initial };
@@ -132,4 +135,31 @@ it("masks a district casing with its stroke and restores live opacity after outl
   for (const key of ["bx-outline","bx-outline-casing"]) expect(JSON.stringify(paint[key])).toContain('"medoc"');
   applyLegendFilters(map,REGIONS.bordeaux,defaults,DEFAULT_LAYERS);
   expect(paint).toEqual({"bx-fill":scaled,"bx-outline":0.9,"bx-outline-casing":0.45});
+});
+
+it("draws the overview outlines from every zoom in outline mode only", () => {
+  const style = compose(satelliteStyle(), "satellite", {
+    origin: "http://127.0.0.1:8090", selected: null, terrain: true, franceAvailable: true, regions: EMPTY_FC, analysis: "none", compare: [],
+    profile: EMPTY_FC, pick: EMPTY_PICK, layers: DEFAULT_LAYERS, chateaux: EMPTY_FC, domaines: EMPTY_FC,
+    loadedSources: new Map(VIEWPORT_SOURCES.map(s => [s.id, s.url])),
+  });
+  const original = new Map(style.layers.map(l => [l.id, [l.minzoom, l.maxzoom]]));
+  const live = new Map<string, LayerSpecification>(style.layers.map(l => [l.id, { ...l }]));
+  const setLayerZoomRange = vi.fn((id: string, minzoom: number, maxzoom?: number) => { Object.assign(live.get(id)!, { minzoom, ...(maxzoom == null ? {} : { maxzoom }) }); });
+  const map = { getLayer: (id: string) => live.get(id), getPaintProperty: () => 1, setPaintProperty: () => {}, setLayerZoomRange } as unknown as MLMap;
+  const zooms = () => new Map([...live].map(([id, l]) => [id, [l.minzoom, l.maxzoom]]));
+  const apply = (boundary: "fill" | "outline") => applyLegendFilters(map, REGIONS.champagne, { ...defaults, boundary }, DEFAULT_LAYERS);
+  apply("fill");
+  expect(setLayerZoomRange).not.toHaveBeenCalled();
+  apply("outline");
+  const lowered = zooms();
+  for (const name of ["cp-commune", "aoc", "france", "bx", "bx-parent", "rh", "ava", "priorat", "rioja-boundary", "galicia-subzones-geography"]) {
+    for (const id of [name + "-outline", name + "-outline-casing"]) expect(lowered.get(id), id).toEqual([0, original.get(id)![1]]);
+  }
+  expect(lowered.get("cp-cru-outline")![0]).toBe(0);
+  expect(lowered.get("france-outline")![1]).toBe(12);
+  // Picks, hovers, selections and the finer tiers keep their own zooms.
+  for (const [id, zoom] of original) if (!/-outline(-casing)?$/.test(id) || zoom[0] !== OUTLINE_ZOOM || id.startsWith("selection-")) expect(lowered.get(id), id).toEqual(zoom);
+  apply("fill");
+  expect(zooms()).toEqual(original);
 });
