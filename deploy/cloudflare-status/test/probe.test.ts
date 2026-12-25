@@ -41,6 +41,12 @@ describe("targets", () => {
       expect([x >> (z - tz), y >> (z - tz)], r).toEqual([tx, ty]);
     }
   });
+
+  it("load the slope and aspect overlays from the static tiles' host, as the map does", () => {
+    for (const kind of ["slope", "aspect"]) {
+      expect(target(`overlay-${kind}`).url).toBe(`https://tiles.winegis.com/current/tiles/${kind}/14/8413/5760.png`);
+    }
+  });
 });
 
 describe("judging", () => {
