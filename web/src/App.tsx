@@ -1713,7 +1713,7 @@ export function App({incomingScene, portfolio}: {
       {narrow && !filming && <MapLegend {...legendProps} rows={legendRows} narrow />}
       <div className="weather-overlay">
       {weather.status === "ready" && shownWeather?.clouds && !webglFallback && (
-        <WeatherHaze effect={weatherEffect(weather.sample)} pitch={sunCamera.pitch}
+        <WeatherHaze basemap={basemap} effect={weatherEffect(weather.sample)} pitch={sunCamera.pitch}
           night={solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes).elevation <= 0} />
       )}
       {sunInstant !== null && annotationMap && !webglFallback && <>

@@ -97,7 +97,9 @@ try {
     await page.locator(".sunlight-card input[type=radio]").nth(region === "barossa" ? 1 : 3).check();
     await slider.fill("1200");
     await page.locator(".sunlight-hint").waitFor();
-    await page.waitForFunction(id => window.__map.getLayer("sunlight-twilight") &&
+    // The page is on Atlas here: night keeps its ordinary relief and adds no twilight.
+    await page.waitForFunction(id => !window.__map.getLayer("sunlight-twilight") &&
+      window.__map.getLayoutProperty("hillshade", "visibility") === "visible" &&
       window.__map.getPaintProperty(id, "hillshade-exaggeration") === 0, layer);
     assert.equal(await page.locator(".sunlight-compass g").count(), 0);
     await idle();
