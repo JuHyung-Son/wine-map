@@ -131,6 +131,7 @@ it("switches a live map to exactly the style of the other basemap, showing one a
     };
     const map = { getLayer: layer, getPaintProperty: (id: string, name: string) => layer(id).paint?.[name],
       setLayoutProperty: set("layout"), setPaintProperty: set("paint"),
+      setLayerZoomRange: (id: string, minzoom: number) => { Object.assign(layer(id), { minzoom }); },
       setSky: (sky: StyleSpecification["sky"]) => { live.sky = sky; } } as unknown as MLMap;
     // Legend filters mask opacities that the other basemap may not set at all, so they come off for the switch.
     applyLegendFilters(map, REGION_LIST[0], filtered, DEFAULT_LAYERS);
