@@ -322609,7 +322609,13 @@
     ],
     "source_type": "official",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "108 Route de Cardesse 64360 Monein",
+    "lonlat": [
+      -0.614564,
+      43.313212
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.jurancon-cauhape.com/les-visites/degustation-au-domaine · Producer address (108 route de Cardesse Quartier Castet 64360 Monein), checked 2026-12-25. BAN housenumber 64393_0840_00108 (Licence Ouverte), 108 Route de Cardesse 64360 Monein. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-domaine-cauhape-chant-des-vignes",
@@ -330830,7 +330836,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "445 Route des Cèdres 69460 Blacé",
+    "lonlat": [
+      4.648861,
+      46.029832
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=79758606200011 · SIRENE registered address (445 ROUTE DES CEDRES 69460 BLACE), checked 2026-12-25. BAN housenumber 69023_0045_00445 (Licence Ouverte), 445 Route des Cèdres 69460 Blacé. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4469024-beaujolais-les-clos-9eec3d4e6",
@@ -340977,7 +340989,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "16 Rue de l'École 39600 Montigny-lès-Arsures",
+    "lonlat": [
+      5.784918,
+      46.924169
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=43880945100026 · SIRENE registered address (CLOS SAINT LAURENT 16 RUE DE L'ECOLE 39600 MONTIGNY-LES-ARSURES), checked 2026-12-25. BAN housenumber 39355_0001_00016 (Licence Ouverte), 16 Rue de l'École 39600 Montigny-lès-Arsures. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4583146-arbois-trois-cepages-1a1390193",
@@ -344691,7 +344709,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "4 Chemin du Tribi 34210 Cesseras",
+    "lonlat": [
+      2.71456,
+      43.321971
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.closdesroques.com/contact · Producer address (4 CHEMIN DU TRIBI 34210 CESSERAS), checked 2026-12-25. BAN housenumber 34075_0300_00004 (Licence Ouverte), 4 Chemin du Tribi 34210 Cesseras. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345486,7 +345510,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "7bis Rue Fournier 34480 Pouzolles",
+    "lonlat": [
+      3.277572,
+      43.482787
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-l-arjolle,12641,400639.asp · RVF public address (7 bis, rue Fournier, 34480 POUZOLLES), checked 2026-12-25. BAN housenumber 34214_0058_00007_bis (Licence Ouverte), 7bis Rue Fournier 34480 Pouzolles. Not a verified entrance.",
     "wines": []
   },
   {
@@ -345660,7 +345690,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "41 Chemin de la Devèze 34190 Montoulieu",
+    "lonlat": [
+      3.808051,
+      43.928579
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://deveze.com/contact-2/ · Producer address (41 chemin de la Devèze 34190 Montoulieu), checked 2026-12-25. BAN housenumber 34171_iaiabf_00041 (Licence Ouverte), 41 Chemin de la Devèze 34190 Montoulieu. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346820,7 +346856,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "160 Avenue de la Gare 34480 Puissalicon",
+    "lonlat": [
+      3.234442,
+      43.460378
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=48241646800015 · SIRENE registered address (DOMAINE LA CROIX BELLE 160 AVENUE DE LA GARE 34480 PUISSALICON), checked 2026-12-25. BAN housenumber 34224_0063_00160 (Licence Ouverte), 160 Avenue de la Gare 34480 Puissalicon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -346904,7 +346946,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1091 Chemin de la Michelle 13390 Auriol",
+    "lonlat": [
+      5.662186,
+      43.383768
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=79485911600012 · SIRENE registered address (1091 CHEMIN DE LA MICHELLE 13390 AURIOL), checked 2026-12-25. BAN housenumber 13007_0247_01091 (Licence Ouverte), 1091 Chemin de la Michelle 13390 Auriol. Not a verified entrance.",
     "wines": []
   },
   {
@@ -347121,7 +347169,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4bis Avenue des Corbières 11220 Ribaute",
+    "lonlat": [
+      2.633408,
+      43.106943
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-les-cascades,12670,4467628.asp · RVF public address (4 bis, avenue des Corbières, 11220 RIBAUTE), checked 2026-12-25. BAN housenumber 11311_0040_00004_bis (Licence Ouverte), 4bis Avenue des Corbières 11220 Ribaute. Not a verified entrance.",
     "wines": []
   },
   {
@@ -347193,7 +347247,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Route de Cesseras 34210 Siran",
+    "lonlat": [
+      2.665355,
+      43.314846
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-ligneres-lathenay.fr/ · Producer address (5 route de Cesseras 34210 SIRAN), checked 2026-12-25. BAN housenumber 34302_0062_00005 (Licence Ouverte), 5 Route de Cesseras 34210 Siran. Not a verified entrance.",
     "wines": []
   },
   {
@@ -347736,7 +347796,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Rue du Tennis 34210 Aigne",
+    "lonlat": [
+      2.796857,
+      43.330781
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "http://www.domaine-sainteleocadie.com/contact · Producer address (4 rue du Tennis 34210 Aigne), checked 2026-12-25. BAN housenumber 34006_0053_00004 (Licence Ouverte), 4 Rue du Tennis 34210 Aigne. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348064,7 +348130,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "6 Rue des 2 Ponts 34700 Saint-Privat",
+    "lonlat": [
+      3.436181,
+      43.754488
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,la-traversee,12670,4411943.asp · RVF public address (6, rue des Deux-Ponts, Hameau Les Salces, 34700 SAINT-PRIVAT), checked 2026-12-25. BAN housenumber 34286_0041_00006 (Licence Ouverte), 6 Rue des 2 Ponts 34700 Saint-Privat. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4411943-terrasses-du-larzac-bb7a8cadb",
@@ -348139,7 +348211,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2 Place du Muscat 34360 Saint-Jean-de-Minervois",
+    "lonlat": [
+      2.832812,
+      43.384176
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=77607817200017 · SIRENE registered address (LE VILLAGE 2 PLACE DU MUSCAT 34360 SAINT-JEAN-DE-MINERVOIS), checked 2026-12-25. BAN housenumber 34269_7hlhd4_00002 (Licence Ouverte), 2 Place du Muscat 34360 Saint-Jean-de-Minervois. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348250,7 +348328,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "523 avenue des écoles. 30190 Bourdic",
+    "lonlat": [
+      4.333793,
+      43.986606
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=41090631700012 · SIRENE registered address (LES COLLINES DE BOURDIC 523 AVENUE DES ECOLES. 30190 BOURDIC), checked 2026-12-25. BAN housenumber 30049_0027_00523 (Licence Ouverte), 523 avenue des écoles. 30190 Bourdic. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348481,7 +348565,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "28 Route de Saint-chaptes 30190 Saint-Dézéry",
+    "lonlat": [
+      4.268513,
+      43.998245
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=44373236700018 · Agence Bio directory address (28 ROUTE DE SAINT-CHAPTES 30190 SAINT DEZERY), checked 2026-12-25. BAN housenumber 30248_0043_00028 (Licence Ouverte), 28 Route de Saint-chaptes 30190 Saint-Dézéry. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348632,7 +348722,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3 Chemin de Ronde 11300 Limoux",
+    "lonlat": [
+      2.2229,
+      43.052235
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://blanquette.fr/fr/content/12-contact · Producer address (3 chem. de Ronde 11300 Limoux), checked 2026-12-25. BAN housenumber 11206_1230_00003 (Licence Ouverte), 3 Chemin de Ronde 11300 Limoux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -348869,7 +348965,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "12 le Plan 30250 Aspères",
+    "lonlat": [
+      4.041335,
+      43.807647
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.masdescabres.com/pages/contact-degustation-au-mas · Producer address (12 Le Plan 30250 ASPERES), checked 2026-12-25. BAN housenumber 30018_1owyhx_00012 (Licence Ouverte), 12 le Plan 30250 Aspères. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407794-languedoc-terres-d-asperes-808ea6eb0",
@@ -349021,7 +349123,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Chemin du Mas Montel 30250 Aspères",
+    "lonlat": [
+      4.040943,
+      43.811699
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=38827257700015 · Agence Bio directory address (2 Chemin du Mas Montel 30250 Asperes), checked 2026-12-25. BAN housenumber 30018_abfg87_00002 (Licence Ouverte), 2 Chemin du Mas Montel 30250 Aspères. Not a verified entrance.",
     "wines": []
   },
   {
@@ -349922,7 +350030,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "660 Chemin de Suronde 49190 Rochefort-sur-Loire",
+    "lonlat": [
+      -0.642348,
+      47.31809
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=81922871900012 · SIRENE registered address (660 CHEMIN DE SURONDE 49190 ROCHEFORT-SUR-LOIRE), checked 2026-12-25. BAN housenumber 49259_0193_00660 (Licence Ouverte), 660 Chemin de Suronde 49190 Rochefort-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402931-anjou-e740aef70",
@@ -351021,7 +351135,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "11 Rue du Calvaire 44690 La Haie-Fouassière",
+    "lonlat": [
+      -1.421416,
+      47.165396
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=33057477300017 · SIRENE registered address (11 RUE DU CALVAIRE 44690 LA HAIE-FOUASSIERE), checked 2026-12-25. BAN housenumber 44070_0021_00011 (Licence Ouverte), 11 Rue du Calvaire 44690 La Haie-Fouassière. Not a verified entrance.",
     "wines": []
   },
   {
@@ -351258,7 +351378,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "20 Rue Saint Edmond 58150 Saint-Andelain",
+    "lonlat": [
+      2.96115,
+      47.309344
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=35244053100015 · SIRENE registered address (20 RUE SAINT EDMOND 58150 SAINT-ANDELAIN), checked 2026-12-25. BAN housenumber 58228_0182_00020 (Licence Ouverte), 20 Rue Saint Edmond 58150 Saint-Andelain. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408534-pouilly-sur-loire-991e9274d",
@@ -351520,7 +351646,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "4 Rue du Moulin à Vent 41120 Candé-sur-Beuvron",
+    "lonlat": [
+      1.288332,
+      47.513663
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-daniel-tevenot,10741,406654.asp · RVF public address (4, rue du Moulin-à-Vent Madon, 41120 CANDÉ-SUR-BEUVRON), checked 2026-12-25. BAN housenumber 41029_0060_00004 (Licence Ouverte), 4 Rue du Moulin à Vent 41120 Candé-sur-Beuvron. Not a verified entrance.",
     "wines": []
   },
   {
@@ -351586,7 +351718,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "22 Rue de Cezin 72340 Marçon",
+    "lonlat": [
+      0.520489,
+      47.713345
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.fresneau.fr/contact/ · Producer address (22 RUE DE CEZIN 72340 MARCON), checked 2026-12-25. BAN housenumber 72183_0040_00022 (Licence Ouverte), 22 Rue de Cezin 72340 Marçon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -351833,7 +351971,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "10 Rue de la barbinière 85110 Chantonnay",
+    "lonlat": [
+      -0.977841,
+      46.64835
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedelabarbiniere.com/mentions-legales · Producer address (10 rue de la Barbinière 85110 Chantonnay), checked 2026-12-25. BAN housenumber 85051_0048_00010 (Licence Ouverte), 10 Rue de la barbinière 85110 Chantonnay. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352015,7 +352159,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "46 Avenue Emile Gounin 37400 Amboise",
+    "lonlat": [
+      0.979431,
+      47.394007
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-de-la-gabilliere-lycee-viticole,10783,407259.asp · RVF public address (Domaine de la Gabillère / Lycée viticole, 46, avenue Emile Gounin, 37400 AMBOISE), checked 2026-12-25. BAN housenumber 37003_0635_00046 (Licence Ouverte), 46 Avenue Emile Gounin 37400 Amboise. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352204,7 +352354,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2311 Chemin de la Rochette 42155 Villemontais",
+    "lonlat": [
+      3.947074,
+      45.995399
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cote-roannaise-neron-rochette.fr/contact/ · Producer address (2311 chemin de la Rochette 42155 Villemontais), checked 2026-12-25. BAN housenumber 42331_0108_02311 (Licence Ouverte), 2311 Chemin de la Rochette 42155 Villemontais. Not a verified entrance.",
     "wines": []
   },
   {
@@ -352313,7 +352469,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "10 Chemin de Montgilet 49610 Les Garennes sur Loire",
+    "lonlat": [
+      -0.50307,
+      47.401677
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=33851195900011 · SIRENE registered address (JUIGNE-SUR-LOIRE 10 CHEMIN DE MONTGILET 49610 LES GARENNES SUR LOIRE), checked 2026-12-25. BAN housenumber 49167_0046_00010 (Licence Ouverte), 10 Chemin de Montgilet 49610 Les Garennes sur Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400668-anjou-8eb6af72a",
@@ -352981,7 +353143,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "204 Route du Tacot 42820 Ambierle",
+    "lonlat": [
+      3.903481,
+      46.1032
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedespalais.com/ · Producer address (204 Route du Tacot 42820 Ambierle), checked 2026-12-25. BAN housenumber 42003_0218_00204 (Licence Ouverte), 204 Route du Tacot 42820 Ambierle. Not a verified entrance.",
     "wines": []
   },
   {
@@ -353284,7 +353452,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Le Colombier 49230 Sèvremoine",
+    "lonlat": [
+      -1.155295,
+      47.148074
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lecolombier.com/ · Producer address (3 Le Colombier - TILLIERES 49230 SEVREMOINE), checked 2026-12-25. BAN housenumber 49301_ujazcd_00003 (Licence Ouverte), 3 Le Colombier 49230 Sèvremoine. Not a verified entrance.",
     "wines": []
   },
   {
@@ -354100,7 +354274,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "5 Grande Rue 37270 Montlouis-sur-Loire",
+    "lonlat": [
+      0.883664,
+      47.392768
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-francois-chidaine,10759,401280.asp · RVF public address (5, Grande-Rue, 37270 MONTLOUIS-SUR-LOIRE), checked 2026-12-25. BAN housenumber 37156_0324_00005 (Licence Ouverte), 5 Grande Rue 37270 Montlouis-sur-Loire. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401280-clos-du-breuil-1759fe1c9",
@@ -354465,7 +354645,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Avenue Antoine Meillet 18370 Châteaumeillant",
+    "lonlat": [
+      2.190458,
+      46.561582
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-geoffrenet-morval,10739,407207.asp · RVF public address (Les Combes, 1, avenue Antoine Meillet, 18370 CHÂTEAU MEILLANT), checked 2026-12-25. BAN housenumber 18057_1205_00001 (Licence Ouverte), 1 Avenue Antoine Meillet 18370 Châteaumeillant. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407207-chateaumeillant-extra-version-a75eed5a2",
@@ -354673,7 +354859,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1397 Rue des Vignes 41130 Meusnes",
+    "lonlat": [
+      1.515693,
+      47.236332
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=42283297200018 · SIRENE registered address (LE MUSA 1397 RUE DES VIGNES 41130 MEUSNES), checked 2026-12-25. BAN housenumber 41139_0170_01397 (Licence Ouverte), 1397 Rue des Vignes 41130 Meusnes. Not a verified entrance.",
     "wines": []
   },
   {
@@ -355271,7 +355463,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "5 Rue de Montifaud 03500 Saulcet",
+    "lonlat": [
+      3.264598,
+      46.331442
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=98946439100014 · SIRENE registered address (5 RUE DE MONTIFAUD 03500 SAULCET), checked 2026-12-25. BAN housenumber 03267_0135_00005 (Licence Ouverte), 5 Rue de Montifaud 03500 Saulcet. Not a verified entrance.",
     "wines": []
   },
   {
@@ -355417,7 +355615,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "302 Chemin de la Butte 49380 Bellevigne-en-Layon",
+    "lonlat": [
+      -0.521191,
+      47.249721
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=33135813500027 · SIRENE registered address (LA ROCHE AUBRY - THOUARCE 302 CHEMIN DE LA BUTTE 49380 BELLEVIGNE-EN-LAYON), checked 2026-12-25. BAN housenumber 49345_0559_00302 (Licence Ouverte), 302 Chemin de la Butte 49380 Bellevigne-en-Layon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401206-anjou-8eb6af72a",
@@ -355835,7 +356039,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2Bis Rue du Stade 49290 Chaudefonds-sur-Layon",
+    "lonlat": [
+      -0.707473,
+      47.32464
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/domaine-luc-et-fabrice-martin,10732,409349.asp · RVF public address (2 bis, rue du Stade, 49290 CHAUDEFONDS-SUR-LAYON), checked 2026-12-25. BAN housenumber 49082_0120_00002_bis (Licence Ouverte), 2Bis Rue du Stade 49290 Chaudefonds-sur-Layon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-409349-coteaux-du-layon-vieilles-vignes-04398d6c4",
@@ -357303,7 +357513,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "12 Chemin des Passerelles 18300 Vinon",
+    "lonlat": [
+      2.855987,
+      47.278663
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=41464207400010 · SIRENE registered address (RECY 12 CHEMIN DES PASSERELLES 18300 VINON), checked 2026-12-25. BAN housenumber 18287_0016_00012 (Licence Ouverte), 12 Chemin des Passerelles 18300 Vinon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4466683-menetou-salon-68ebf0fc5",
@@ -357949,7 +358165,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "4 Le Vau 37320 Esvres",
+    "lonlat": [
+      0.770915,
+      47.304451
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=39942085000014 · Agence Bio directory address (4 LE VAU 37320 ESVRES), checked 2026-12-25. BAN housenumber 37104_oubwb8_00004 (Licence Ouverte), 4 Le Vau 37320 Esvres. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358080,7 +358302,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "3 Rue de la Ronde 03500 Saint-Pourçain-sur-Sioule",
+    "lonlat": [
+      3.290752,
+      46.305993
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=77904870100014 · SIRENE registered address (3 RUE DE LA RONDE 03500 SAINT-POURCAIN-SUR-SIOULE), checked 2026-12-25. BAN housenumber 03254_1460_00003 (Licence Ouverte), 3 Rue de la Ronde 03500 Saint-Pourçain-sur-Sioule. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358095,7 +358323,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "663 Route de la Brenne 37210 Chançay",
+    "lonlat": [
+      0.870887,
+      47.439689
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=43235369600011 · SIRENE registered address (CHARMIGNY 663 ROUTE DE LA BRENNE 37210 CHANCAY), checked 2026-12-25. BAN housenumber 37052_dwa7yt_00663 (Licence Ouverte), 663 Route de la Brenne 37210 Chançay. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358163,7 +358397,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Montée des Estinaudes 42370 Renaison",
+    "lonlat": [
+      3.908652,
+      46.05675
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=38844959700011 · SIRENE registered address (1 MONTEE DES ESTINAUDES 42370 RENAISON), checked 2026-12-25. BAN housenumber 42182_0103_00001 (Licence Ouverte), 1 Montée des Estinaudes 42370 Renaison. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358654,7 +358894,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Avenue Agricol Viala 13550 Noves",
+    "lonlat": [
+      4.902718,
+      43.878759
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=78275082200010 · Agence Bio directory address (1 AVENUE AGRICOL VIALA 13550 NOVES), checked 2026-12-25. BAN housenumber 13066_0006_00001 (Licence Ouverte), 1 Avenue Agricol Viala 13550 Noves. Not a verified entrance.",
     "wines": []
   },
   {
@@ -362082,7 +362328,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1177 Route Pierre Imbert 13260 Cassis",
+    "lonlat": [
+      5.559021,
+      43.217443
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedupaternel.com/fr/visites.htm · Producer address (1177 Route Pierre Imbert 13260 Cassis), checked 2026-12-25. BAN housenumber 13022_0671_01177 (Licence Ouverte), 1177 Route Pierre Imbert 13260 Cassis. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-406002-cassis-4a72f435c",
@@ -362974,7 +363226,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2176 Route de Callas 83920 La Motte",
+    "lonlat": [
+      6.566328,
+      43.513539
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=89274995300014 · SIRENE registered address (2176 ROUTE DE CALLAS 83920 LA MOTTE), checked 2026-12-25. BAN housenumber 83085_0012_02176 (Licence Ouverte), 2176 Route de Callas 83920 La Motte. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4411579-cotes-de-provence-cuvee-classique-4606c08ba",
@@ -363156,7 +363414,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3538 Route Départementale 559 83580 Gassin",
+    "lonlat": [
+      6.573132,
+      43.234701
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-tropez.com/fr · Producer address (3538 RD 559 83580 Gassin), checked 2026-12-25. BAN housenumber 83065_0175_03538 (Licence Ouverte), 3538 Route Départementale 559 83580 Gassin. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4253534-cote-de-provence-7757d2373",
@@ -363756,7 +364020,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2200 route des alpilles 13520 Les Baux-de-Provence",
+    "lonlat": [
+      4.825647,
+      43.737333
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=31045890600016 · SIRENE registered address (2200 ROUTE DES ALPILLES 13520 LES BAUX-DE-PROVENCE), checked 2026-12-25. BAN housenumber 13011_o2ehae_02200 (Licence Ouverte), 2200 route des alpilles 13520 Les Baux-de-Provence. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-401326-coteaux-d-aix-en-provence-la-b709ad2c2",
@@ -365013,7 +365283,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1bis Rue Thiers 66600 Espira-de-l'Agly",
+    "lonlat": [
+      2.835427,
+      42.777748
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-danjou-banessy,12670,4260082.asp · RVF public address (1 bis, rue Thiers, 66600 ESPIRA-DE-L'AGLY), checked 2026-12-25. BAN housenumber 66069_0225_00001_bis (Licence Ouverte), 1bis Rue Thiers 66600 Espira-de-l'Agly. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4260082-cotes-du-roussillon-les-myrs-4d11b6b9d",
@@ -366419,7 +366695,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "350 Chemin Rural n°13 66600 Espira-de-l'Agly",
+    "lonlat": [
+      2.794957,
+      42.782653
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=44908678400047 · SIRENE registered address (LIEU-DIT LO FERRIOL 350 CHE RURAL N 13 66600 ESPIRA-DE-L'AGLY), checked 2026-12-25. BAN housenumber 66069_xoarm1_00350 (Licence Ouverte), 350 Chemin Rural n°13 66600 Espira-de-l'Agly. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367653,7 +367935,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "40bis Avenue des Pyrénées 66300 Villemolaque",
+    "lonlat": [
+      2.839137,
+      42.588845
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,mas-den-founs,12670,4390230.asp · RVF public address (40 bis, avenue des Pyrénées 66300 VILLEMOLAQUE), checked 2026-12-25. BAN housenumber 66226_0100_00040_bis (Licence Ouverte), 40bis Avenue des Pyrénées 66300 Villemolaque. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4390230-cotes-du-roussillon-640d6fede",
@@ -367892,7 +368180,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "3447 Rte des Vignobles 73170 Jongieux",
+    "lonlat": [
+      5.802223,
+      45.732423
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.caveduprieure.fr/6-2/contact/plan-d-acces/ · Producer address (3447 Route des Vignobles 73170 JONGIEUX), checked 2026-12-25. BAN housenumber 73140_0290_03447 (Licence Ouverte), 3447 Rte des Vignobles 73170 Jongieux. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405614-roussette-altesse-2701933c9",
@@ -368337,7 +368631,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "452 Route des enrayons 73800 Chignin",
+    "lonlat": [
+      6.011803,
+      45.52745
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chignin.com/ · Producer address (452 route des enrayons 73800 Chignin), checked 2026-12-25. BAN housenumber 73084_0590_00452 (Licence Ouverte), 452 Route des enrayons 73800 Chignin. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4474634-vin-de-savoie-chignin-vieilles-vignes-0185611f3",
@@ -368531,7 +368831,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "604 Route du Reposoir 73190 Apremont",
+    "lonlat": [
+      5.952173,
+      45.507877
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=48150812500012 · SIRENE registered address (604 ROUTE DU REPOSOIR 73190 APREMONT), checked 2026-12-25. BAN housenumber 73017_0slk0p_00604 (Licence Ouverte), 604 Route du Reposoir 73190 Apremont. Not a verified entrance.",
     "wines": []
   },
   {
@@ -368927,7 +369233,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "91 Rue de la tronche 73250 Fréterive",
+    "lonlat": [
+      6.210243,
+      45.584495
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domainegrisard.fr/contact/ · Producer address (91 rue de la Tronche 73250 Fréterive), checked 2026-12-25. BAN housenumber 73120_0530_00091 (Licence Ouverte), 91 Rue de la tronche 73250 Fréterive. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405613-vin-de-savoie-mondeuse-5cddbb477",
@@ -369536,7 +369848,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1 Place du lavoir 73800 Chignin",
+    "lonlat": [
+      6.003261,
+      45.528548
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,domaine-pascal-et-annick-quenard,10840,400978.asp · RVF public address (1, place du Lavoir, Le Villard 73800 CHIGNIN), checked 2026-12-25. BAN housenumber 73084_0810_00001 (Licence Ouverte), 1 Place du lavoir 73800 Chignin. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400978-vin-de-savoie-gamay-les-beaux-ece10df81",
@@ -370216,7 +370534,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "162 Chemin de la Roque 24240 Pomport",
+    "lonlat": [
+      0.431355,
+      44.793656
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=31901480900010 · SIRENE registered address (162 CHEMIN DE LA ROQUE 24240 POMPORT), checked 2026-12-25. BAN housenumber 24331_d2b8le_00162 (Licence Ouverte), 162 Chemin de la Roque 24240 Pomport. Not a verified entrance.",
     "wines": []
   },
   {
@@ -370738,7 +371062,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "72 Impasse des Vignes 24230 Bonneville-et-Saint-Avit-de-Fumadières",
+    "lonlat": [
+      0.082589,
+      44.871982
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=93419692400013 · SIRENE registered address (72 IMPASSE DES VIGNES 24230 BONNEVILLE-ET-SAINT-AVIT-DE-FUMADIERES), checked 2026-12-25. BAN housenumber 24048_xt643d_00072 (Licence Ouverte), 72 Impasse des Vignes 24230 Bonneville-et-Saint-Avit-de-Fumadières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -370821,7 +371151,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "712 Route de Coulon 82170 Fabas",
+    "lonlat": [
+      1.335272,
+      43.872268
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=50799427500026 · SIRENE registered address (712 ROUTE DE COULON 82170 FABAS), checked 2026-12-25. BAN housenumber 82057_0115_00712 (Licence Ouverte), 712 Route de Coulon 82170 Fabas. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371026,7 +371362,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "179 Chemin de Bernasse 24240 Monbazillac",
+    "lonlat": [
+      0.467299,
+      44.786114
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateaukalian.com/visites · Producer address (179 Chemin de Bernasse 24240 Monbazillac), checked 2026-12-25. BAN housenumber 24274_w3ewi5_00179 (Licence Ouverte), 179 Chemin de Bernasse 24240 Monbazillac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371086,7 +371428,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "100 Route du Chai 46700 Floressas",
+    "lonlat": [
+      1.122883,
+      44.443278
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=51384694900016 · SIRENE registered address (LE BOURG 100 ROUTE DU CHAI 46700 FLORESSAS), checked 2026-12-25. BAN housenumber 46107_9d961n_00100 (Licence Ouverte), 100 Route du Chai 46700 Floressas. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408492-cahors-cuvee-prestige-658c7ab8e",
@@ -371177,7 +371525,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "4 Route du Château 24240 Monbazillac",
+    "lonlat": [
+      0.492742,
+      44.795313
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateau-monbazillac.com/ · Producer address (4 Route du Château 24240 MONBAZILLAC), checked 2026-12-25. BAN housenumber 24274_4mzhki_00004 (Licence Ouverte), 4 Route du Château 24240 Monbazillac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371300,7 +371654,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "786 Route de Tirecul 24240 Monbazillac",
+    "lonlat": [
+      0.476546,
+      44.801049
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://tirecul-la-graviere.fr/ · Producer address (786 Rte de Tirecul 24240 Monbazillac), checked 2026-12-25. BAN housenumber 24274_uy58a8_00786 (Licence Ouverte), 786 Route de Tirecul 24240 Monbazillac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371676,7 +372036,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "425 Impasse des Verdots 24560 Conne-de-Labarde",
+    "lonlat": [
+      0.554511,
+      44.7758
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://maisonwessman-wines.com/fr · Producer address (425 Imp. des Verdots 24560 Conne-de-Labarde), checked 2026-12-25. BAN housenumber 24132_1300_00425 (Licence Ouverte), 425 Impasse des Verdots 24560 Conne-de-Labarde. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371691,7 +372057,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "470 Chemin Joliette 64110 Jurançon",
+    "lonlat": [
+      -0.405712,
+      43.283331
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=93062114900036 · SIRENE registered address (470 CHEMIN JOLIETTE 64110 JURANCON), checked 2026-12-25. BAN housenumber 64284_1149_00470 (Licence Ouverte), 470 Chemin Joliette 64110 Jurançon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371706,7 +372078,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "257 Chemin de Couday 64110 Jurançon",
+    "lonlat": [
+      -0.423024,
+      43.269717
+    ],
+    "coord_src": "rvf-ban-housenumber",
+    "coord_evidence": "https://www.larvf.com/,clos-lapeyre,10860,400508.asp · RVF public address (257, chemin du Couday, La Chapelle-de-Rousse, 64110 JURANÇON), checked 2026-12-25. BAN housenumber 64284_0830_00257 (Licence Ouverte), 257 Chemin de Couday 64110 Jurançon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-400508-lapeyre-sec-20d2c1792",
@@ -371961,7 +372339,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "794 Voie communale de Heux 32100 Larroque-sur-l'Osse",
+    "lonlat": [
+      0.286182,
+      43.99276
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chiroulet.com/nous-contacter · Producer address (794 voie communale de Heux 32100 Larroque-sur-l'Osse), checked 2026-12-25. BAN housenumber 32197_m87mhe_00794 (Licence Ouverte), 794 Voie communale de Heux 32100 Larroque-sur-l'Osse. Not a verified entrance.",
     "wines": []
   },
   {
@@ -371991,7 +372375,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2118 route de meneaux 47230 Feugarolles",
+    "lonlat": [
+      0.347067,
+      44.239025
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=52329991500034 · SIRENE registered address (LD DEBAT 2118 ROUTE DE MENEAUX 47230 FEUGAROLLES), checked 2026-12-25. BAN housenumber 47097_0060_02118 (Licence Ouverte), 2118 route de meneaux 47230 Feugarolles. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372006,7 +372396,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1112 Route de Miradoux 32700 Lectoure",
+    "lonlat": [
+      0.670798,
+      43.942869
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=38166754200017 · Agence Bio directory address (Arton 1112 route de Miradoux 32700 LECTOURE), checked 2026-12-25. BAN housenumber 32208_95wz3n_01112 (Licence Ouverte), 1112 Route de Miradoux 32700 Lectoure. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372021,7 +372417,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "621 Chemin d'Embidoure 32390 Réjaumont",
+    "lonlat": [
+      0.5348,
+      43.810382
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-embidoure.com/ · Producer address (621 Chemin d'Embidoure 32390 Réjaumont), checked 2026-12-25. BAN housenumber 32341_utezx7_00621 (Licence Ouverte), 621 Chemin d'Embidoure 32390 Réjaumont. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372182,7 +372584,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "1202 Route de Galice 47120 Esclottes",
+    "lonlat": [
+      0.161986,
+      44.716073
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedeferrant.com/fr/nous-contacter · Producer address (1202 route de Galice, Domaine de Ferrant 47120 Esclottes), checked 2026-12-25. BAN housenumber 47089_0015_01202 (Licence Ouverte), 1202 Route de Galice 47120 Esclottes. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372227,7 +372635,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1577 Chemin de Scieurac 32100 Condom",
+    "lonlat": [
+      0.431928,
+      43.981046
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://gensac.com/pages/contact · Producer address (1577 chemin de Scieurac 32100 Condom), checked 2026-12-25. BAN housenumber 32107_6130_01577 (Licence Ouverte), 1577 Chemin de Scieurac 32100 Condom. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372242,7 +372656,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "270 Impasse du Buisson 24230 Montazeau",
+    "lonlat": [
+      0.125442,
+      44.89101
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=89993094500014 · Agence Bio directory address (Domaine de Grimardy 270 impasse du buisson 24230 Montazeau), checked 2026-12-25. BAN housenumber 24288_rcca3o_00270 (Licence Ouverte), 270 Impasse du Buisson 24230 Montazeau. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372362,7 +372782,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "404 Route de l'Armagnac 40120 Lacquy",
+    "lonlat": [
+      -0.266313,
+      43.956306
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=82825629700015 · SIRENE registered address (404 ROUTE DE L'ARMAGNAC 40120 LACQUY), checked 2026-12-25. BAN housenumber 40137_0033_00404 (Licence Ouverte), 404 Route de l'Armagnac 40120 Lacquy. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372458,7 +372884,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "255 Chemin des Crêtes 32400 Labarthète",
+    "lonlat": [
+      -0.174131,
+      43.61682
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=35141655700012 · Agence Bio directory address (Domaine de Maouries 255 chemin des crêtes 32400 LABARTHÈTE), checked 2026-12-25. BAN housenumber 32170_0030_00255 (Licence Ouverte), 255 Chemin des Crêtes 32400 Labarthète. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-407403-madiran-cailloux-de-pyren-d91504257",
@@ -372641,7 +373073,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "44 Rue du Geai 24240 Razac-de-Saussignac",
+    "lonlat": [
+      0.297949,
+      44.825409
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=84333508400011 · Agence Bio directory address (44 Rue du Geai 24240 Razac-de-Saussignac), checked 2026-12-25. BAN housenumber 24349_pw0vij_00044 (Licence Ouverte), 44 Rue du Geai 24240 Razac-de-Saussignac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372848,7 +373286,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "915 Route de Barat 81600 Gaillac",
+    "lonlat": [
+      1.864651,
+      43.917491
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=51070300200012 · SIRENE registered address (915 ROUTE DE BARAT 81600 GAILLAC), checked 2026-12-25. BAN housenumber 81099_0120_00915 (Licence Ouverte), 915 Route de Barat 81600 Gaillac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -372914,7 +373358,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "23 Chemin Gaillot 64360 Monein",
+    "lonlat": [
+      -0.534633,
+      43.300453
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=49415474300012 · SIRENE registered address (23 CHEMIN GAILLOT 64360 MONEIN), checked 2026-12-25. BAN housenumber 64393_1075_00023 (Licence Ouverte), 23 Chemin Gaillot 64360 Monein. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4343036-jurancon-osetae-4fe02009a",
@@ -373098,7 +373548,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "672 Chemin des Crêtes 64110 Saint-Faust",
+    "lonlat": [
+      -0.442396,
+      43.242955
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://opendata.agencebio.org/api/gouv/operateurs/?siret=43848855300019 · Agence Bio directory address (672 Chemin des Crêtes 64110 Saint Faust), checked 2026-12-25. BAN housenumber 64478_0100_00672 (Licence Ouverte), 672 Chemin des Crêtes 64110 Saint-Faust. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4285485-jurancon-moelleux-andre-jean-6b89ddfa5",
@@ -373616,7 +374072,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "20 Hameau de Raygades 31340 Villematier",
+    "lonlat": [
+      1.474009,
+      43.81884
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaineroumagnac.fr/page-contact/ · Producer address (20 Hameau de Raygades 31340 VILLEMATIER), checked 2026-12-25. BAN housenumber 31583_4z1xpq_00020 (Licence Ouverte), 20 Hameau de Raygades 31340 Villematier. Not a verified entrance.",
     "wines": []
   },
   {
@@ -373631,7 +374093,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1219 Route d'Arzac 81140 Cahuzac-sur-Vère",
+    "lonlat": [
+      1.945514,
+      43.989616
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=40236411100011 · SIRENE registered address (1219 ROUTE D'ARZAC 81140 CAHUZAC-SUR-VERE), checked 2026-12-25. BAN housenumber 81051_0115_01219 (Licence Ouverte), 1219 Route d'Arzac 81140 Cahuzac-sur-Vère. Not a verified entrance.",
     "wines": []
   },
   {
@@ -373646,7 +374114,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1130 Route des Fortis 81310 Lisle-sur-Tarn",
+    "lonlat": [
+      1.810108,
+      43.886134
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=34813304200013 · SIRENE registered address (LES FORTIS 1130 ROUTE DES FORTIS 81310 LISLE-SUR-TARN), checked 2026-12-25. BAN housenumber 81145_0418_01130 (Licence Ouverte), 1130 Route des Fortis 81310 Lisle-sur-Tarn. Not a verified entrance.",
     "wines": []
   },
   {
@@ -373661,7 +374135,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1 Rue de l'Ancien Puits 16130 Segonzac",
+    "lonlat": [
+      -0.235015,
+      45.628384
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=39250101100028 · SIRENE registered address (BIARD 1 RUE DE L'ANCIEN PUITS 16130 SEGONZAC), checked 2026-12-25. BAN housenumber 16366_0310_00001 (Licence Ouverte), 1 Rue de l'Ancien Puits 16130 Segonzac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -373736,7 +374216,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "2 Passage du Jonc Blanc 24230 Vélines",
+    "lonlat": [
+      0.112896,
+      44.869914
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=88993035000018 · SIRENE registered address (2 PASSAGE DU JONC BLANC 24230 VELINES), checked 2026-12-25. BAN housenumber 24568_0076_00002 (Licence Ouverte), 2 Passage du Jonc Blanc 24230 Vélines. Not a verified entrance.",
     "wines": []
   },
   {
@@ -373781,7 +374267,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2 Chemin de Naudin 82600 Saint-Sardos",
+    "lonlat": [
+      1.135034,
+      43.897521
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=77731392500011 · SIRENE registered address (2 CHEMIN DE NAUDIN 82600 SAINT-SARDOS), checked 2026-12-25. BAN housenumber 82173_0660_00002 (Licence Ouverte), 2 Chemin de Naudin 82600 Saint-Sardos. Not a verified entrance.",
     "wines": []
   },
   {
