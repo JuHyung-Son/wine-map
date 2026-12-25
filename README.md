@@ -714,7 +714,7 @@ CHROME=… node web/scripts/italy-terrain.mjs http://127.0.0.1:8090 .data/build/
 
 ### 프랑스 10개 산지 확장 (로컬 구현)
 
-알자스·보졸레·루아르·쥐라·랑그도크·루시용·프로방스·남서부·사부아·코르시카의 183개 명칭 중 INAO 2026-11-30판으로 다시 빌드하면 174개는 지도에, 9개는 검색·상세에만 표시한다. 생산자 1,327곳 중 224곳에 위치가 있다. [추가한 경계·핀·와인과 보류 목록](docs/france-gaps-2026-12-15.md). `go run ./cmd/pipeline france -inao <SHP 공통 경로> -out <데이터 디렉터리>`로 `france.json`·`france.pmtiles`를 함께 생성한다. [출처·미확보·검증 기록](docs/france-expansion-2026-11-20.md) · [타일 경량화와 원본 한계](docs/france-tile-qa-2026-11-20.md). 운영 배포는 별도다.
+알자스·보졸레·루아르·쥐라·랑그도크·루시용·프로방스·남서부·사부아·코르시카의 183개 명칭 중 INAO 2026-11-30판으로 다시 빌드하면 174개는 지도에, 9개는 검색·상세에만 표시한다. 생산자 1,327곳 중 622곳에 위치가 있다. [추가한 경계·와인](docs/france-gaps-2026-12-15.md) · [최근 핀과 보류 목록](docs/france-gaps-r4-2026-12-24.md). `go run ./cmd/pipeline france -inao <SHP 공통 경로> -out <데이터 디렉터리>`로 `france.json`·`france.pmtiles`를 함께 생성한다. [출처·미확보·검증 기록](docs/france-expansion-2026-11-20.md) · [타일 경량화와 원본 한계](docs/france-tile-qa-2026-11-20.md). 운영 배포는 별도다.
 
 ### 바롤로·바르바레스코 포도밭 데이터 범위 (2026-10-22)
 
