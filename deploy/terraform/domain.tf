@@ -58,7 +58,8 @@ resource "aws_acm_certificate_validation" "site" {
   validation_record_fqdns = [for r in aws_route53_record.cert_validation : r.fqdn]
 }
 
-# www.winegis.com/... -> https://winegis.com/... (301), at the edge
+# www.winegis.com/... -> https://winegis.com/... (301), at the edge. Attached to
+# the default cache behavior only (cloudfront.tf).
 resource "aws_cloudfront_function" "www_redirect" {
   name    = "${var.name}-www-redirect"
   runtime = "cloudfront-js-2.0"

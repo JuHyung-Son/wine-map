@@ -120,6 +120,9 @@ resource "aws_cloudfront_distribution" "site" {
     compress               = true
     cache_policy_id        = data.aws_cloudfront_cache_policy.origin_headers_qs.id
 
+    # Only here, where the HTML is: a page on www redirects before it loads
+    # anything else. Every request to a behavior with a function counts toward
+    # the 2M free executions a month.
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.www_redirect.arn
@@ -190,11 +193,6 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods         = ["GET", "HEAD"]
     compress               = true
     cache_policy_id        = aws_cloudfront_cache_policy.shared["query"].id
-
-    function_association {
-      event_type   = "viewer-request"
-      function_arn = aws_cloudfront_function.www_redirect.arn
-    }
   }
 
   dynamic "ordered_cache_behavior" {
@@ -207,11 +205,6 @@ resource "aws_cloudfront_distribution" "site" {
       cached_methods         = ["GET", "HEAD"]
       compress               = true
       cache_policy_id        = aws_cloudfront_cache_policy.shared["path"].id
-
-      function_association {
-        event_type   = "viewer-request"
-        function_arn = aws_cloudfront_function.www_redirect.arn
-      }
     }
   }
 
