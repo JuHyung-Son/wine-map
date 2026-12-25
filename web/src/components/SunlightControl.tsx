@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type Dispatch, type PointerEvent, type ReactNode, type SetStateAction } from "react";
 import type { Map as MLMap } from "maplibre-gl";
-import { createPortal } from "react-dom";
 import { translate, useLocale } from "../locale";
 import {
   FIRST_WEATHER_DATE, formatSeasonDate, formatSunTime, isIsoDate, isSeasonDate, lastWeatherDate, playSun, SEASON_DATES,
@@ -12,7 +11,7 @@ import type { WindStatus } from "./WindFlow";
 import "./SunlightControl.css";
 
 interface Props {
-  /** The button lives in this map's toolbar; the card opens beside it. */
+  /** A tap on this map closes the phone sheet. */
   map: MLMap | null;
   state: SunlightState;
   view: SunView;
@@ -59,10 +58,9 @@ export function SunlightControl({ map, state, view, onChange, weather, now, bear
     return () => window.clearInterval(timer);
   }, [playing, state.on, reduced, onChange]);
 
-  const close = useCallback(() => {
-    setPlaying(false);
-    onChange(s => ({ ...s, on: false }));
-  }, [onChange]);
+  // The pill closes the panel without knowing about the playback.
+  useEffect(() => { if (!state.on) setPlaying(false); }, [state.on]);
+  const close = useCallback(() => onChange(s => ({ ...s, on: false })), [onChange]);
   useEffect(() => {
     if (narrow && state.on && map) return onMapTap(map, close);
   }, [narrow, state.on, map, close]);
@@ -75,7 +73,6 @@ export function SunlightControl({ map, state, view, onChange, weather, now, bear
   const pick = (next: Partial<SunlightState>) => { setPlaying(false); onChange({ ...state, ...next }); };
   // Moving the clock leaves Live and stays on the day shown.
   const setTime = (minutes: number) => onChange({ ...state, date: view.date, minutes });
-  const slot = map?.getContainer().querySelector(".weather-ctrl");
   const liveButton = (
     <button type="button" className="sunlight-live" aria-pressed={state.date === "live"}
       onClick={() => pick({ date: "live" })}>Live</button>
@@ -147,7 +144,6 @@ export function SunlightControl({ map, state, view, onChange, weather, now, bear
   );
   return (
     <div className={narrow ? "sunlight narrow" : "sunlight"}>
-      {slot && createPortal(<WeatherToggle on={state.on} onToggle={() => pick({ on: !state.on })} />, slot)}
       {state.on && narrow && (
         <WeatherSheet tab={tab} onTab={setTab} onClose={close} readout={readout}>
           {tab === "weather" ? <>
@@ -260,24 +256,6 @@ function CalendarIcon() {
   return (
     <svg className="sunlight-calendar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <rect x="1.5" y="3" width="13" height="11.5" rx="2" /><path d="M1.5 6.8h13M5 1.2v3M11 1.2v3" />
-    </svg>
-  );
-}
-
-export function WeatherToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
-  return (
-    <button type="button" className="sunlight-toggle" aria-pressed={on} aria-label={translate("날씨")}
-      aria-description={translate("날씨와 태양 방향에 따른 경사면 음영")} onClick={onToggle}>
-      <WeatherIcon />
-    </button>
-  );
-}
-
-function WeatherIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path className="sunlight-icon-sun" d="M9 2v1.5M3.3 4.3l1 1M1.5 10H3M14.7 4.3l-1 1M5.6 12.4A4 4 0 1 1 12.7 9" />
-      <path d="M9 20a3.5 3.5 0 0 1-.3-7 5 5 0 0 1 9.5.8A3.1 3.1 0 0 1 18 20Z" />
     </svg>
   );
 }

@@ -1,0 +1,44 @@
+.weather-pill {
+  /* Second row on the right, below the winery link, language and help. */
+  position: absolute;
+  top: 60px;
+  right: 14px;
+  z-index: 4;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  border: 1.5px solid rgba(196, 134, 48, 0.72);
+  border-radius: 999px;
+  background: rgba(252, 250, 245, 0.96);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25), 0 0 0 2.5px rgba(245, 192, 92, 0.16);
+  color: #2c211b;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.weather-pill svg { flex: none; }
+.weather-pill-temp { color: #1f1712; font-weight: 750; font-variant-numeric: tabular-nums; }
+.weather-pill-dot { flex: none; width: 3px; height: 3px; border-radius: 50%; background: #b89b7a; }
+.weather-pill-label { color: #6b2537; font-weight: 700; }
+.weather-pill-live { flex: none; width: 6px; height: 6px; margin-left: 1px; border-radius: 50%; background: #d9822b; box-shadow: 0 0 0 2.5px rgba(217, 130, 43, 0.22); }
+@media (hover: hover) { .weather-pill[aria-pressed="false"]:hover { background: #f6eedd; } }
+.weather-pill:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+/* The panel is open. */
+.weather-pill[aria-pressed="true"] { border-color: #c48630; background: #6b2537; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25), 0 0 0 2.5px rgba(245, 192, 92, 0.4); }
+.weather-pill[aria-pressed="true"] :is(.weather-pill-temp, .weather-pill-label) { color: #fffaf0; }
+
+.app.is-embed .weather-pill { top: 12px; }
+
+@media (max-width: 720px) {
+  .weather-pill { gap: 5px; height: 33px; padding: 0 10px 0 9px; border-color: rgba(196, 134, 48, 0.7); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(245, 192, 92, 0.16); font-size: 12px; letter-spacing: -0.02em; }
+  .mobile-row .weather-pill { position: static; }
+  .weather-pill svg { width: 16px; height: 16px; }
+  .weather-pill-dot { display: none; }
+  .weather-pill-live { width: 5px; height: 5px; margin-left: 0; box-shadow: none; }
+}

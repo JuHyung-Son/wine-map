@@ -9,12 +9,12 @@ const browser = await launch();
 const layer = "sunlight-hillshade";
 const errors = [];
 try {
-  for (const [region, lang, name, center] of [
-    ["burgundy", "en", "Weather", [4.95, 47.16]],
-    ["barolo", "ko", "날씨", [7.94, 44.61]],
-    ["priorat", "ja", "天気", [0.81, 41.19]],
-    ["napa", "en", "Weather", [-122.42, 38.49]],
-    ["barossa", "ko", "날씨", [138.98, -34.53]],
+  for (const [region, lang, center] of [
+    ["burgundy", "en", [4.95, 47.16]],
+    ["barolo", "ko", [7.94, 44.61]],
+    ["priorat", "ja", [0.81, 41.19]],
+    ["napa", "en", [-122.42, 38.49]],
+    ["barossa", "ko", [138.98, -34.53]],
   ].filter(([region]) => !only || only.split(",").includes(region))) {
     const mobile = lang !== "en";
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1220, height: 800 } });
@@ -23,7 +23,7 @@ try {
       const m = window.__map;
       return m?.loaded() && m.areTilesLoaded() && !m.isMoving();
     }, null, { timeout: 60000 });
-    const toggle = page.getByRole("button", { name, exact: true });
+    const toggle = page.locator(".weather-pill");
     const slider = page.locator("#sunlight-slider");
     const play = page.locator(".sunlight-time button");
     const terrain = page.locator(".terrain-ctrl button");
@@ -39,6 +39,9 @@ try {
     page.on("request", r => { if (/\/tiles\/[^/]*terrain/.test(r.url())) requests++; });
     await toggle.click();
     if (mobile) await page.getByRole("tab").last().click();
+    await page.waitForURL("**&sun=live");
+    await page.locator(".sunlight-card input[type=radio]").nth(region === "barossa" ? 3 : 1).check();
+    await slider.fill("900");
     await page.waitForURL("**&sun=" + date + "-1500");
     assert.equal(await slider.getAttribute("aria-valuetext"), "15:00");
     assert.equal(await page.getByRole("radiogroup").locator("input[type=radio]").count(), 4);

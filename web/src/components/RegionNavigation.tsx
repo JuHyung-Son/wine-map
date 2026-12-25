@@ -16,7 +16,7 @@ export function RegionNavigation({ narrow, name, lead, children, drawerOpen, onE
   return (
     <button className="region-explore" aria-haspopup="dialog" aria-expanded={drawerOpen}
       aria-controls="map-drawer" onClick={onExplore}>
-      <strong>{translate(name)}</strong><span>{translate("지역 탐색")}</span><span aria-hidden>›</span>
+      <strong>{translate(name)}</strong><span className="region-hint">{translate("지역 탐색")}</span><span aria-hidden>›</span>
     </button>
   );
 }

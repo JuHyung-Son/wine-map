@@ -4,9 +4,8 @@ import { applySunlight, clearSunlight, SUN_HILLSHADE_ID } from "./sunlightLayer"
 import { GEOLOGY_LAYERS } from "../regions";
 import { atlasStyle, compose, EMPTY_FC, EMPTY_PICK, satelliteStyle, sky } from "./style";
 import { DEFAULT_LAYERS } from "./extraLayers";
-import { defaultSunlight } from "./sunlight";
 
-const noon = { ...defaultSunlight(47.2), on: true, minutes: 720 };
+const noon = { on: true, date: "0621", minutes: 720 } as const;
 function fixture(plan = false) {
   const layers = new Set(plan ? ["hillshade"] : []);
   const mock = {

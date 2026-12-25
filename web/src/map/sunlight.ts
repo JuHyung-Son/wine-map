@@ -20,9 +20,8 @@ export interface SunlightState {
 /** The state with "live" replaced by the actual day and time. */
 export type SunView = SunlightState & { date: SunDay };
 
-export function defaultSunlight(lat: number): SunView {
-  return { on: false, date: lat < 0 ? "1221" : "0621", minutes: 900 };
-}
+/** The weather panel opens on the present until another day is chosen. */
+export const DEFAULT_SUNLIGHT: SunlightState = { on: false, date: "live", minutes: 720 };
 
 export function isSeasonDate(value: unknown): value is SeasonDate {
   return SEASON_DATES.some(date => date === value);

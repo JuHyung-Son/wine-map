@@ -192,7 +192,7 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 
 ### 날씨 패널
 
-- `날씨` 버튼은 2D·3D 모두에서 쓴다. 날씨·바람과 태양 위치·음영을 한 패널에 담는다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1981-01-01부터 9일 뒤까지의 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
+- `날씨` 알약 버튼(`web/src/components/WeatherPill.tsx`)은 2D·3D 모두에서 쓴다. 지도 중심의 현재 기온을 보여주며, 패널이 닫혀 있어도 `useWeather`로 현재 날씨 한 건을 받는다. 자료가 없거나 패널에서 다른 날짜를 고르면 아이콘과 이름만 보인다. 날씨·바람과 태양 위치·음영을 한 패널에 담는다. 패널은 `Live`로 열리고, 다른 날짜나 절기를 고르면 닫았다 다시 열어도 그 선택을 유지한다. 절기 4일은 연도가 없어 태양 위치만 계산하고, `Live`와 1981-01-01부터 9일 뒤까지의 날짜는 그 시각의 날씨를 함께 보여준다. 고도 자료가 없는 산지에서는 음영 없이 날씨만 표시한다.
 - 시간 슬라이더는 현지 태양시다. `web/src/map/sunlight.ts`가 경도와 균시차로 UTC 순간을 구하고, 날씨는 그 순간으로 찾는다. 화면의 현지 시각은 응답의 IANA 시간대로 표시하므로 서머타임도 맞다.
 - `GET /api/weather?lat=&lon=&date=YYYY-MM-DD`(`internal/weather`)는 앞뒤 하루까지의 시간별 날씨를 준다. 현재부터 약 9일 뒤까지는 [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation), 과거는 [NASA POWER](https://power.larc.nasa.gov/)에서 받는다. 둘 다 키가 필요 없고 상업 이용이 가능한 CC BY 4.0이다([MET 라이선스](https://api.met.no/doc/License), [POWER 등록 정보](https://registry.opendata.aws/nasa-power/)). 화면에 출처를 표기한다.
 - 2001-01-02부터는 시간별이고, 1981-01-01~2001-01-01은 하루 평균과 합계만 있다(`resolution`). POWER의 시간별 자료는 2001-01-01 00:00 UTC에 시작하므로, 전날까지 필요한 첫날은 일별로 준다.
@@ -210,6 +210,7 @@ API: `/api/climats`(전체 색인, gzip·ETag), `/api/climat/{id}`(상위·하�
 ```sh
 go run ./cmd/server
 CHROME=/path/to/chrome-headless-shell node web/scripts/weather.mjs http://127.0.0.1:8090 .tmp/weather  # 날씨 응답은 대역 사용
+CHROME=/path/to/chrome-headless-shell node web/scripts/weather-pill.mjs http://127.0.0.1:8090 .tmp/pill  # 기온 버튼 배치·6개 언어, 대역 사용
 CHROME=/path/to/chrome-headless-shell node web/scripts/wind.mjs http://127.0.0.1:8090 .tmp/wind  # 바람, 대역 사용
 CHROME=/path/to/chrome-headless-shell node web/scripts/rain3d.mjs http://127.0.0.1:8090 .tmp/rain3d  # 산지별 3D 비, 실제 과거 날씨 사용(네트워크 필요)
 ```

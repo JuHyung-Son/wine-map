@@ -2,8 +2,8 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from "rea
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "../locale";
-import { defaultSunlight } from "../map/sunlight";
-import { onMapTap, SunlightControl, WeatherSheet, WeatherToggle } from "./SunlightControl";
+import { DEFAULT_SUNLIGHT, resolveSun } from "../map/sunlight";
+import { onMapTap, SunlightControl, WeatherSheet } from "./SunlightControl";
 import type { Weather } from "./useWeather";
 
 afterEach(() => {
@@ -19,7 +19,7 @@ const ready = (instant: string, sample: Partial<Extract<Weather, { status: "read
 });
 function render(on: boolean, reduced = false, minutes = 360, bearing = 0, extra: Partial<Parameters<typeof SunlightControl>[0]> = {}) {
   vi.stubGlobal("window", { matchMedia: () => ({ matches: reduced }) });
-  const state = { ...defaultSunlight(-34), on, date: "0621", minutes } as const;
+  const state = { on, date: "0621", minutes } as const;
   return renderToStaticMarkup(<SunlightControl map={null} state={state} view={state} weather={{ status: "none" }} now={NOW} windStatus="far"
     onChange={() => {}} bearing={bearing} lat={-34} lng={139} narrow={false} {...extra} />);
 }
@@ -28,15 +28,14 @@ it("keeps the date and slider out of the tab order while disabled", () => {
   expect(render(false)).not.toContain("<input");
 });
 
-it.each([
-  ["ko", "날씨"], ["en", "Weather"], ["ja", "天気"], ["fr", "Météo"], ["it", "Meteo"], ["es", "Tiempo"],
-] as const)("names the icon-only toolbar button in %s", async (locale, label) => {
-  await setLocale(locale);
-  const html = renderToStaticMarkup(<WeatherToggle on={false} onToggle={() => {}} />);
-  expect(html).toContain(`aria-label="${label}"`);
-  expect(html).toContain('aria-pressed="false"');
-  expect(html.replace(/<[^>]*>/g, "")).toBe("");
-  expect(renderToStaticMarkup(<WeatherToggle on onToggle={() => {}} />)).toContain('aria-pressed="true"');
+it.each([false, true])("opens on Live with no season chosen (phone: %s)", narrow => {
+  const state = { ...DEFAULT_SUNLIGHT, on: true };
+  const html = render(true, false, 720, 0, { narrow, state, view: resolveSun(state, 139, NOW), weather: ready("2026-12-24T12:00:00Z") });
+  expect(html).toMatch(/class="sunlight-live" aria-pressed="true"/);
+  expect(html).toContain("31.3°C");
+  expect(html).not.toContain('checked=""');
+  expect(render(true)).toMatch(/class="sunlight-live" aria-pressed="false"/);
+  expect(render(true)).toContain('checked=""');
 });
 
 it.each([
@@ -134,7 +133,7 @@ it("says so when the weather is unavailable", () => {
 
 it("has no effect or wind switches, and explains rain and wind for a dated moment only", () => {
   setLocale("en");
-  const dated = { ...defaultSunlight(-34), on: true, date: "2003-08-12", minutes: 720 } as const;
+  const dated = { on: true, date: "2003-08-12", minutes: 720 } as const;
   const html = render(true, false, 720, 0, { state: dated, view: dated, weather: ready("2003-08-12T03:00:00Z"), windStatus: "ready" });
   expect(html).toContain("Rain and snow are shown over wine regions only.");
   // Live, the date chips and playback; nothing to switch parts of the weather off.
@@ -148,7 +147,7 @@ it.each([
   ["ko", "이 시각의 바람 자료는 아직 없습니다."], ["en", "No wind data for this time yet."], ["ja", "この時刻の風のデータはまだありません。"],
 ] as const)("says when nobody has wind for the moment in %s", (locale, note) => {
   setLocale(locale);
-  const state = { ...defaultSunlight(-34), on: true, date: "2021-04-08", minutes: 720 } as const;
+  const state = { on: true, date: "2021-04-08", minutes: 720 } as const;
   expect(render(true, false, 720, 0, { state, view: state, windStatus: "missing" })).toContain(note);
 });
 
@@ -215,7 +214,7 @@ it("always shows a date or a prompt in the phone sheet's date field", () => {
   setLocale("en");
   const field = (html: string) => html.match(/class="sunlight-date".*?<span aria-hidden="true">([^<]*)</)![1];
   expect(field(render(true, false, 720, 0, { narrow: true }))).toBe("Pick a date");
-  const view = { ...defaultSunlight(47), on: true, date: "2026-12-24", minutes: 720 } as const;
+  const view = { on: true, date: "2026-12-24", minutes: 720 } as const;
   expect(field(render(true, false, 720, 0, { narrow: true, state: { ...view, date: "live" }, view }))).toBe("2026-12-24");
 });
 

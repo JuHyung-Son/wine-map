@@ -14,12 +14,10 @@
   box-shadow: var(--float-shadow);
   border-radius: var(--radius);
 }
-.sunlight-icon-sun { stroke: var(--gold); }
 .sunlight-card label:has(:checked) {
   color: white;
   background: var(--wine);
 }
-.sunlight-toggle[aria-pressed="true"] .sunlight-icon-sun { stroke: currentColor; }
 .sunlight-card { width: min(304px, calc(100vw - 72px)); padding: 10px; max-height: min(640px, calc(100dvh - 176px)); overflow-y: auto; }
 .sunlight-card h2, .sunlight-card h3 { margin: 0; font: inherit; font-weight: 600; }
 .sunlight-card h2 { margin-bottom: 6px; font-size: 15px; }
@@ -74,9 +72,9 @@
 /* Above the elevation profile, which spans the bottom of the map. */
 .app.with-profile .sunlight:not(.narrow) { bottom: 266px; }
 .app.with-profile .sunlight:not(.narrow) .sunlight-card { max-height: min(640px, calc(100dvh - 386px)); }
-/* Embeds hang the card from the top; keep it clear of the buttons on the right edge. */
-.app.is-embed .sunlight:not(.narrow) { top: 14px; bottom: auto; }
-.app.is-embed .sunlight:not(.narrow) .sunlight-card { max-height: calc(100dvh - 76px); }
+/* Embeds hang the card from the top, below the weather pill; keep it clear of the buttons on the right edge. */
+.app.is-embed .sunlight:not(.narrow) { top: 58px; bottom: auto; }
+.app.is-embed .sunlight:not(.narrow) .sunlight-card { max-height: calc(100dvh - 120px); }
 
 /* ---------- phones: a sheet along the bottom edge ---------- */
 .app { --weather-h: calc(234px + env(safe-area-inset-bottom)); }

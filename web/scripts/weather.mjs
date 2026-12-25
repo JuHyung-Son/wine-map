@@ -102,11 +102,11 @@ try {
     await page.screenshot({ path: `${out}/${lang}-3d-rain.png` });
 
     // Switching the weather off takes everything with it, and on brings everything back.
-    await page.locator(".sunlight-toggle").click();
+    await page.locator(".weather-pill").click();
     await haze.waitFor({ state: "detached" });
     assert.equal(await hasRain(page), false);
     assert.equal(await page.locator("canvas.wind-flow").count(), 0);
-    await page.locator(".sunlight-toggle").click();
+    await page.locator(".weather-pill").click();
     await haze.waitFor();
     await page.locator("canvas.wind-flow").waitFor();
     assert.equal(await hasRain(page), true);
@@ -136,6 +136,46 @@ try {
     assert.ok(state.requests.every(url => /lat=-?\d+\.\d&lon=-?\d+\.\d&date=/.test(url)), "only a rounded position is sent");
     await page.close();
     console.log(lang, "passed");
+  });
+
+  // Without a link the panel opens on Live. A chosen season stays while the panel is closed, and Live comes back.
+  const opening = [{ width: 1220, height: 800 }, { width: 390, height: 844 }].map(async viewport => {
+    const { page } = await open({ viewport }, "lang=en", rain);
+    const pill = page.locator(".weather-pill"), live = page.locator(".sunlight-live");
+    const tab = async i => { if (viewport.width <= 720) await page.getByRole("tab").nth(i).click(); };
+    const season = page.locator(".sunlight-card input[type=radio]").nth(1); // June 21
+    const reopen = async () => {
+      await pill.click();
+      await page.locator(".sunlight-card").waitFor({ state: "detached" });
+      await page.waitForFunction(() => !new URL(location.href).searchParams.has("sun"));
+      await pill.click();
+    };
+    const isLive = async () => {
+      await page.waitForURL("**sun=live*");
+      await tab(0);
+      assert.equal(await live.getAttribute("aria-pressed"), "true");
+      await page.locator(".sunlight-weather").waitFor();
+      await page.locator(".weather-haze").waitFor();
+      assert.equal(await hasRain(page), true, "live rain falls");
+    };
+    await pill.click();
+    await isLive();
+    await reopen();
+    await isLive();
+    await tab(1);
+    await season.check();
+    await page.waitForURL("**sun=0621-*");
+    await page.locator(".weather-haze").waitFor({ state: "detached" });
+    await page.locator(".weather-pill-temp").waitFor(); // the pill stays in the present
+    await reopen();
+    await page.waitForURL("**sun=0621-*");
+    await tab(1);
+    assert.equal(await season.isChecked(), true);
+    await tab(0);
+    assert.equal(await live.getAttribute("aria-pressed"), "false");
+    await live.click();
+    await isLive();
+    await page.close();
   });
 
   const effects = (async () => {
@@ -210,7 +250,7 @@ try {
   await embed.page.waitForFunction(() => window.__map.getPitch() > 10 && !window.__map.isMoving());
   await embed.page.locator(".terrain-ctrl button").click();
   await embed.page.waitForFunction(() => window.__map.getPitch() === 0);
-  await embed.page.locator(".sunlight-toggle").click();
+  await embed.page.locator(".weather-pill").click();
   await embed.page.locator(".weather-haze").waitFor({ state: "detached" });
   await embed.page.close();
 
@@ -223,7 +263,7 @@ try {
   await sheet.page.close();
   console.log("effects, panning, retry, credits, gap, daily, embed and sheet passed");
   })();
-  await Promise.all([...languages, effects]);
+  await Promise.all([...languages, ...opening, effects]);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
