@@ -11,7 +11,7 @@ export const CLOUD_LAYER_ID = "weather-clouds";
 const FLOATS = 8;
 const NOISE = 128, SHADOW_MAP = 512;
 /** CSS pixels between the points of the sheet that carries the shadows over the ground, and how far it hangs past the screen. */
-const SHEET = 28, HANG = 4;
+const SHEET = 16, HANG = 7;
 
 const VERTEX = `#version 300 es
 uniform mat4 u_matrix;
@@ -94,7 +94,7 @@ out vec2 v_uv;
 void main() {
   gl_Position = u_matrix * vec4(a_place, 1.0);
   // Its points are further apart than those of the terrain, so it is compared with the hills as if it were a little higher.
-  float lift = 14.0 * u_pixel * max(gl_Position.w / u_distance, 0.5);
+  float lift = 20.0 * u_pixel * max(gl_Position.w / u_distance, 0.5);
   vec4 above = u_matrix * vec4(a_place + vec3(0.0, 0.0, lift), 1.0);
   if (above.w > 0.0 && gl_Position.w > 0.0) gl_Position.z = above.z / above.w * gl_Position.w;
   v_uv = (a_place.xy - u_offset * (a_place.z - u_level) - u_middle) / u_reach * 0.5 + 0.5;
@@ -245,7 +245,7 @@ export function cloudLayer(windNow: () => GroundWind | undefined): CustomLayerIn
     gl.bindVertexArray(gpu.ground);
     if (!sheet) {
       const cols = Math.ceil(view.width / SHEET) + 2 * HANG + 1, top = view.top + 12, rows = Math.ceil((view.height - top) / SHEET) + HANG + 1;
-      const places = new Float32Array(cols * rows * 3), faces = new Uint16Array((cols - 1) * (rows - 1) * 6);
+      const places = new Float32Array(cols * rows * 3), faces = new Uint32Array((cols - 1) * (rows - 1) * 6);
       const detail = Math.min(23, Math.floor(Math.log2(view.worldSize)) - 3); // points 8 to 16 pixels apart
       for (let i = 0; i < cols * rows; i++) {
         const { lng, lat } = screenToLngLat(view, (i % cols - HANG) * SHEET, top + Math.floor(i / cols) * SHEET);
@@ -263,7 +263,7 @@ export function cloudLayer(windNow: () => GroundWind | undefined): CustomLayerIn
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, faces, gl.DYNAMIC_DRAW);
       sheet = { count: faces.length };
     }
-    gl.drawElements(gl.TRIANGLES, sheet.count, gl.UNSIGNED_SHORT, 0);
+    gl.drawElements(gl.TRIANGLES, sheet.count, gl.UNSIGNED_INT, 0);
   };
 
   /** Moves the clouds on and lists their puffs from far to near, relative to the map centre. */

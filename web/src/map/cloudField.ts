@@ -56,7 +56,7 @@ export function cloudShadow(azimuth: number, elevation: number, cover: number): 
   // The shadow of a low sun would leave the map.
   const length = 1 / Math.tan(Math.max(elevation, 15) * Math.PI / 180);
   // Under a closed sky the light comes from everywhere.
-  return { x: -Math.sin(bearing) * length, y: Math.cos(bearing) * length, strength: 0.62 * smooth(0, 10, elevation) * (1 - 0.35 * cover) };
+  return { x: -Math.sin(bearing) * length, y: Math.cos(bearing) * length, strength: 0.8 * smooth(0, 10, elevation) * (1 - 0.25 * cover) };
 }
 
 export interface Cloud {
