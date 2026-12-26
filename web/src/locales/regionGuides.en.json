@@ -515,10 +515,10 @@
       ]
     },
     "barolo": {
-      "title": "Barolo Wine Map: 3D Villages, 170 MGAs & Soils",
+      "title": "Barolo Wine Map: 3D Terrain, 11 Villages, 170 MGAs",
       "h1": "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-      "description": "Explore Barolo in 3D across 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation, marl soils and producers.",
-      "intro": "Barolo comes from Nebbiolo grown on Langhe hillsides between 170 and 540 metres south of Alba. This 3D Barolo wine map separates the DOCG zone, all 11 communes, 170 vineyard MGAs and producer pins so you can compare western Tortonian marls around La Morra with eastern Helvetian marls around Serralunga d'Alba. Open the map with no login to trace any village or MGA on the slope.",
+      "description": "Barolo wine map in 3D: the DOCG zone, 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation and marl soils.",
+      "intro": "This 3D Barolo wine map shows the DOCG zone, all 11 communes and 170 vineyard MGAs on the Langhe hills south of Alba, from La Morra to Serralunga d'Alba.",
       "sections": [
         {
           "title": "Where Barolo is made",
@@ -592,9 +592,9 @@
       ]
     },
     "napa-valley": {
-      "title": "Napa Valley Wine Map: AVAs & Winery Locations",
-      "description": "Napa Valley wine map: the Napa Valley AVA and its 17 nested AVAs, Oakville, Rutherford, Stags Leap District and Carneros, with winery locations.",
-      "intro": "Napa Valley is both a familiar wine name and an American Viticultural Area, or AVA: California's first, recognised in 1981. Inside it sit 17 more AVAs, from the cool Los Carneros in the south to warm Calistoga in the north and the mountain districts above the fog. This Napa Valley wine map guide explains how those boundaries relate to each other, what the Napa Valley Vintners and the federal rules say about climate, soil and grapes, and how to tell an appellation outline from a winery address.",
+      "title": "Napa Valley Wine Map: 17 AVAs & Winery Locations",
+      "description": "Napa Valley wine map of the AVA and its 17 nested AVAs, from Los Carneros to Calistoga, including Oakville, Rutherford, Stags Leap District and wineries.",
+      "intro": "See the Napa Valley AVA and its 17 nested AVAs, from cool Los Carneros in the south to warm Calistoga in the north, with winery locations, on one map.",
       "sections": [
         {
           "title": "Read an AVA as a geographical area",
@@ -1167,10 +1167,10 @@
       ]
     },
     "champagne": {
-      "title": "Champagne Wine Map: 3D Grand & Premier Crus",
+      "title": "Champagne Wine Map: 3D Crus and Districts",
       "h1": "Champagne Wine Map: Grand Cru and Premier Cru Villages",
-      "description": "3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, and producers.",
-      "intro": "Champagne is both a wine and a place: a vineyard of about 34,200 hectares and 319 villages, called crus, some 90 miles east of Paris, where the appellation law allows sparkling wine to carry the name. This Champagne wine map shows how that vineyard divides into districts, which villages may print Grand Cru or Premier Cru on a label, and how grapes, soil and cellar rules shape the glass. Use the guide to place a village, a district or a house on the map before you compare bottles.",
+      "description": "Champagne wine map in 3D: the Montagne de Reims, Vallée de la Marne, Côte des Blancs and Côte des Bar, with 17 Grand Cru and 42 Premier Cru villages.",
+      "intro": "This Champagne wine map shows the main districts and which villages may print Grand Cru or Premier Cru on the label: 17 Grand Cru and 42 Premier Cru villages.",
       "sections": [
         {
           "title": "Champagne wine map: where the vineyards lie",

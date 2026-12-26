@@ -515,10 +515,10 @@
       ]
     },
     "barolo": {
-      "title": "Mappa dei vini di Barolo: comuni e 170 MGA in 3D",
+      "title": "Mappa dei vini di Barolo in 3D: 11 comuni, 170 MGA",
       "h1": "Mappa dei vini di Barolo: zona DOCG, comuni e MGA",
-      "description": "Esplora il Barolo in 3D: 11 comuni e 170 MGA di vigneto, da La Morra a Serralunga d’Alba. Confronta altitudine, marne e produttori.",
-      "intro": "Il Barolo nasce dal Nebbiolo coltivato sulle colline delle Langhe, tra 170 e 540 metri, a sud di Alba. Questa mappa 3D dei vini di Barolo distingue la zona DOCG, tutti gli 11 comuni, 170 MGA di vigneto e i segnaposto dei produttori, così puoi confrontare le marne tortoniane a ovest, attorno a La Morra, con quelle elveziane a est, attorno a Serralunga d’Alba. Apri la mappa senza login per seguire qualsiasi comune o MGA sul versante.",
+      "description": "Mappa dei vini di Barolo in 3D: zona DOCG, 11 comuni e 170 MGA di vigneto, da La Morra a Serralunga d’Alba. Confronta l’altitudine dei versanti e le marne.",
+      "intro": "Questa mappa 3D dei vini di Barolo mostra la zona DOCG, tutti gli 11 comuni e 170 MGA di vigneto sulle colline delle Langhe a sud di Alba, da La Morra a Serralunga d’Alba.",
       "sections": [
         {
           "title": "Dove si produce il Barolo",
@@ -592,9 +592,9 @@
       ]
     },
     "napa-valley": {
-      "title": "Mappa dei vini della Napa Valley: AVA e cantine",
-      "description": "Mappa dei vini della Napa Valley: l’AVA Napa Valley e le sue 17 AVA interne, Oakville, Rutherford, Stags Leap District e Carneros, con le cantine.",
-      "intro": "Napa Valley è sia un nome familiare a chi ama il vino sia una American Viticultural Area, o AVA: la prima della California, riconosciuta nel 1981. Al suo interno si trovano altre 17 AVA, dalla fresca Los Carneros, a sud, alla calda Calistoga, a nord, fino ai distretti di montagna sopra la nebbia. Questa guida alla mappa dei vini della Napa Valley spiega come quei confini si rapportano tra loro, che cosa dicono i Napa Valley Vintners e le norme federali su clima, suolo e vitigni, e come distinguere il contorno di una denominazione dall’indirizzo di una cantina.",
+      "title": "Mappa dei vini della Napa Valley: 17 AVA e cantine",
+      "description": "Mappa dei vini della Napa Valley: l’AVA e le sue 17 AVA interne, da Los Carneros a Calistoga, con Oakville, Rutherford, Stags Leap District e le cantine.",
+      "intro": "Scopri su un’unica mappa l’AVA Napa Valley e le sue 17 AVA interne, dalla fresca Los Carneros, a sud, alla calda Calistoga, a nord, con la posizione delle cantine.",
       "sections": [
         {
           "title": "Leggere una AVA come area geografica",
@@ -1167,10 +1167,10 @@
       ]
     },
     "champagne": {
-      "title": "Mappa dei vini della Champagne: i cru in 3D",
+      "title": "Mappa dei vini della Champagne: cru e zone in 3D",
       "h1": "Mappa dei vini della Champagne: villaggi Grand Cru e Premier Cru",
-      "description": "Mappa 3D della Champagne: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 villaggi Grand Cru, 42 Premier Cru e produttori.",
-      "intro": "Champagne è insieme un vino e un luogo: un vigneto di circa 34.200 ettari e 319 villaggi, chiamati cru, a circa 90 miglia a est di Parigi, dove la legge sulla denominazione consente ai vini spumanti di portare questo nome. Questa mappa dei vini della Champagne mostra come il vigneto si divide in zone, quali villaggi possono scrivere Grand Cru o Premier Cru in etichetta e come vitigni, suolo e regole di cantina danno forma al calice. Usa la guida per collocare sulla mappa un villaggio, una zona o una maison prima di confrontare le bottiglie.",
+      "description": "Mappa dei vini della Champagne in 3D: Montagne de Reims, Vallée de la Marne, Côte des Blancs e Côte des Bar, con 17 villaggi Grand Cru e 42 Premier Cru.",
+      "intro": "Questa mappa dei vini della Champagne mostra le zone principali e quali villaggi possono scrivere Grand Cru o Premier Cru in etichetta: 17 villaggi Grand Cru e 42 Premier Cru.",
       "sections": [
         {
           "title": "Mappa dei vini della Champagne: dove si trovano i vigneti",

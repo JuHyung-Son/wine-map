@@ -515,10 +515,10 @@
       ]
     },
     "barolo": {
-      "title": "Carte des vins de Barolo : villages, 170 MGA, sols",
+      "title": "Carte des vins de Barolo 3D : 11 villages, 170 MGA",
       "h1": "Carte des vins de Barolo : zone DOCG, villages et MGA",
-      "description": "Barolo en 3D : 11 communes et 170 MGA viticoles, de La Morra à Serralunga d’Alba. Comparez l’altitude des coteaux, les sols de marne et les producteurs.",
-      "intro": "Le Barolo naît du Nebbiolo cultivé sur les coteaux des Langhe, entre 170 et 540 mètres, au sud d’Alba. Cette carte 3D des vins de Barolo distingue la zone DOCG, les 11 communes, 170 MGA viticoles et les repères des producteurs, afin de comparer les marnes tortoniennes de l’ouest, autour de La Morra, et les marnes helvétiennes de l’est, autour de Serralunga d’Alba. Ouvrez la carte, sans inscription, pour situer n’importe quel village ou MGA sur son coteau.",
+      "description": "Carte des vins de Barolo en 3D : zone DOCG, 11 communes et 170 MGA viticoles, de La Morra à Serralunga d’Alba. Comparez altitude des coteaux et marnes.",
+      "intro": "Cette carte 3D des vins de Barolo montre la zone DOCG, les 11 communes et 170 MGA viticoles sur les collines des Langhe, au sud d’Alba, de La Morra à Serralunga d’Alba.",
       "sections": [
         {
           "title": "Où naît le Barolo",
@@ -592,9 +592,9 @@
       ]
     },
     "napa-valley": {
-      "title": "Carte des vins de la Napa Valley : AVA et domaines",
-      "description": "Carte des vins de la Napa Valley : l’AVA et ses 17 AVA incluses, dont Oakville, Rutherford, Stags Leap District et Carneros, avec les domaines.",
-      "intro": "Napa Valley est à la fois un nom de vin familier et une American Viticultural Area, ou AVA : la première de Californie, reconnue en 1981. Elle renferme 17 autres AVA, du frais Los Carneros, au sud, à la chaude Calistoga, au nord, en passant par les secteurs de montagne au-dessus du brouillard. Ce guide de la carte des vins de la Napa Valley explique comment ces limites s’articulent, ce que les Napa Valley Vintners et la réglementation fédérale disent du climat, des sols et des cépages, et comment distinguer le contour d’une appellation de l’adresse d’un domaine.",
+      "title": "Carte des vins de Napa Valley : 17 AVA et domaines",
+      "description": "Carte des vins de Napa Valley : l’AVA et ses 17 AVA incluses, de Los Carneros à Calistoga, avec Oakville, Rutherford, Stags Leap District et les domaines.",
+      "intro": "Découvrez sur une seule carte l’AVA Napa Valley et ses 17 AVA incluses, du frais Los Carneros, au sud, à la chaude Calistoga, au nord, avec l’emplacement des domaines.",
       "sections": [
         {
           "title": "Lire une AVA comme une aire géographique",
@@ -1167,10 +1167,10 @@
       ]
     },
     "champagne": {
-      "title": "Carte des vins de Champagne : crus et villages 3D",
+      "title": "Carte des vins de Champagne : crus et secteurs 3D",
       "h1": "Carte des vins de Champagne : villages Grand Cru et Premier Cru",
-      "description": "Carte 3D de la Champagne : Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 villages Grand Cru, 42 Premier Cru et producteurs.",
-      "intro": "Le champagne est à la fois un vin et un lieu : un vignoble d’environ 34 200 hectares et 319 villages, appelés crus, à quelque 90 miles à l’est de Paris, où la loi sur l’appellation autorise un vin effervescent à porter ce nom. Cette carte des vins de Champagne montre comment ce vignoble se divise en secteurs, quels villages peuvent inscrire Grand Cru ou Premier Cru sur une étiquette, et comment les cépages, les sols et les règles de cave façonnent le vin dans le verre. Servez-vous de ce guide pour situer un village, un secteur ou une maison sur la carte avant de comparer des bouteilles.",
+      "description": "Carte des vins de Champagne en 3D : Montagne de Reims, Vallée de la Marne, Côte des Blancs et Côte des Bar, avec 17 villages Grand Cru et 42 Premier Cru.",
+      "intro": "Cette carte des vins de Champagne montre les principaux secteurs et les villages qui peuvent inscrire Grand Cru ou Premier Cru sur l’étiquette : 17 villages Grand Cru et 42 villages Premier Cru.",
       "sections": [
         {
           "title": "Carte des vins de Champagne : où se trouve le vignoble",

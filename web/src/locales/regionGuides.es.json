@@ -515,10 +515,10 @@
       ]
     },
     "barolo": {
-      "title": "Mapa de vinos de Barolo 3D: 170 MGA y suelos",
+      "title": "Mapa de vinos de Barolo en 3D: 11 pueblos, 170 MGA",
       "h1": "Mapa de vinos de Barolo: zona DOCG, pueblos y MGA",
-      "description": "Explora Barolo en 3D: 11 municipios y 170 MGA de viñedo, de La Morra a Serralunga d'Alba. Compara altitud, suelos de marga y productores.",
-      "intro": "El Barolo nace de Nebbiolo cultivada en las laderas de las Langhe, entre 170 y 540 metros, al sur de Alba. Este mapa de vinos de Barolo en 3D separa la zona DOCG, los 11 municipios, 170 MGA de viñedo y los marcadores de productores, para que compares las margas tortonienses del oeste, en torno a La Morra, con las margas helvecienses del este, en torno a Serralunga d'Alba. Abre el mapa sin registrarte y sigue cualquier pueblo o MGA sobre la ladera.",
+      "description": "Mapa de vinos de Barolo en 3D: zona DOCG, 11 municipios y 170 MGA de viñedo, de La Morra a Serralunga d'Alba. Compara la altitud y los suelos de marga.",
+      "intro": "Este mapa de vinos de Barolo en 3D muestra la zona DOCG, los 11 municipios y 170 MGA de viñedo en las colinas de las Langhe, al sur de Alba, de La Morra a Serralunga d'Alba.",
       "sections": [
         {
           "title": "Dónde se elabora el Barolo",
@@ -592,9 +592,9 @@
       ]
     },
     "napa-valley": {
-      "title": "Mapa de vinos de Napa Valley: AVA y bodegas",
-      "description": "Mapa de vinos de Napa Valley: la AVA Napa Valley y sus 17 AVA internas, Oakville, Rutherford, Stags Leap District y Carneros, con bodegas.",
-      "intro": "Napa Valley es a la vez un nombre de vino conocido y un American Viticultural Area, o AVA: la primera de California, reconocida en 1981. En su interior hay otras 17 AVA, desde la fresca Los Carneros, al sur, hasta la cálida Calistoga, al norte, y los distritos de montaña por encima de la niebla. Esta guía del mapa de vinos de Napa Valley explica cómo se relacionan esos límites, qué dicen Napa Valley Vintners y las normas federales sobre el clima, el suelo y las uvas, y cómo distinguir el contorno de una denominación de la dirección de una bodega.",
+      "title": "Mapa de vinos de Napa Valley: 17 AVA y bodegas",
+      "description": "Mapa de vinos de Napa Valley: la AVA y sus 17 AVA internas, de Los Carneros a Calistoga, con Oakville, Rutherford, Stags Leap District y las bodegas.",
+      "intro": "Descubre en un solo mapa la AVA Napa Valley y sus 17 AVA internas, desde la fresca Los Carneros, al sur, hasta la cálida Calistoga, al norte, con la ubicación de las bodegas.",
       "sections": [
         {
           "title": "Lee una AVA como un área geográfica",
@@ -1167,10 +1167,10 @@
       ]
     },
     "champagne": {
-      "title": "Mapa 3D de Champagne: Grand Cru y Premier Cru",
+      "title": "Mapa de vinos de Champagne: crus y comarcas en 3D",
       "h1": "Mapa de vinos de Champagne: pueblos Grand Cru y Premier Cru",
-      "description": "Mapa 3D de Champagne: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 pueblos Grand Cru, 42 Premier Cru y productores.",
-      "intro": "Champagne es a la vez un vino y un lugar: un viñedo de unas 34.200 hectáreas y 319 pueblos, llamados crus, a unas 90 millas al este de París, donde la ley de la denominación permite que un espumoso lleve ese nombre. Este mapa de vinos de Champagne muestra cómo se divide el viñedo en comarcas, qué pueblos pueden indicar Grand Cru o Premier Cru en la etiqueta y cómo la uva, el suelo y las normas de elaboración dan forma a la copa. Usa la guía para situar en el mapa un pueblo, una comarca o una maison antes de comparar botellas.",
+      "description": "Mapa de vinos de Champagne en 3D: Montagne de Reims, Vallée de la Marne, Côte des Blancs y Côte des Bar, con 17 pueblos Grand Cru y 42 Premier Cru.",
+      "intro": "Este mapa de vinos de Champagne muestra las comarcas principales y qué pueblos pueden indicar Grand Cru o Premier Cru en la etiqueta: 17 pueblos Grand Cru y 42 Premier Cru.",
       "sections": [
         {
           "title": "Mapa de vinos de Champagne: dónde están los viñedos",

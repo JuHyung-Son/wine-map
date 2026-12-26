@@ -43,17 +43,17 @@ const SNIPPETS = [
   },
   {
     path: "/en/regions/champagne",
-    title: "Champagne Wine Map: 3D Grand & Premier Crus · WineGIS",
-    description: "3D Champagne wine map: Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar, 17 Grand Cru and 42 Premier Cru villages, and producers.",
+    title: "Champagne Wine Map: 3D Crus and Districts · WineGIS",
+    description: "Champagne wine map in 3D: the Montagne de Reims, Vallée de la Marne, Côte des Blancs and Côte des Bar, with 17 Grand Cru and 42 Premier Cru villages.",
     h1: "Champagne Wine Map: Grand Cru and Premier Cru Villages",
-    mentions: ["3D", "Montagne de Reims", "Vallée de la Marne", "Côte des Blancs", "Côte des Bar", "17 Grand Cru", "42 Premier Cru", "producers"],
+    mentions: ["3D", "Montagne de Reims", "Vallée de la Marne", "Côte des Blancs", "Côte des Bar", "17 Grand Cru", "42 Premier Cru"],
   },
   {
     path: "/en/regions/barolo",
-    title: "Barolo Wine Map: 3D Villages, 170 MGAs & Soils · WineGIS",
-    description: "Explore Barolo in 3D across 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation, marl soils and producers.",
+    title: "Barolo Wine Map: 3D Terrain, 11 Villages, 170 MGAs · WineGIS",
+    description: "Barolo wine map in 3D: the DOCG zone, 11 communes and 170 vineyard MGAs, from La Morra to Serralunga d'Alba. Compare hillside elevation and marl soils.",
     h1: "Barolo wine map: DOCG Zone, Villages & MGA Areas",
-    mentions: ["3D", "11 communes", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "marl soils", "producers"],
+    mentions: ["3D", "DOCG zone", "11 communes", "170 vineyard MGAs", "La Morra", "Serralunga d'Alba", "marl soils"],
   },
   {
     path: "/en/regions/rhone",
