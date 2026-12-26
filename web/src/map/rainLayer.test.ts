@@ -1,6 +1,6 @@
 import { MercatorCoordinate, type Map as MLMap } from "maplibre-gl";
 import { expect, it, vi } from "vitest";
-import { attachRain } from "../components/WeatherFx";
+import { attachLayer } from "../components/WeatherFx";
 import { elevationGrid, RAIN_LAYER_ID, rainLayer } from "./rainLayer";
 import { onSettled } from "./settled";
 
@@ -53,7 +53,7 @@ function fakeMap() {
 it("puts the rain back after a new style and takes it off at the end", () => {
   const { map, layers, fire, held } = fakeMap();
   layers.clear(); // the style is not there yet
-  const detach = attachRain(map, rainLayer(() => undefined));
+  const detach = attachLayer(map, rainLayer(() => undefined));
   expect(layers.has(RAIN_LAYER_ID)).toBe(false);
   layers.add("aoc-fill");
   fire("styledata");

@@ -14,7 +14,7 @@ export interface RainCell {
   lat: number;
   lng: number;
 }
-/** A cell with its weather right now, wet or dry. */
+/** A cell with its weather right now, wet or dry, cloudy or clear. */
 export interface CellWeather extends RainCell { effect: FxEffect }
 /**
  * The cells in view, or empty when all of them are dry. Dry ones count too: they keep a wet neighbour's rain off
@@ -97,25 +97,42 @@ function owner<T extends RainCell>(cells: T[], lng: number, lat: number): { cell
 const DRY: FxEffect = { rain: 0, snow: 0, mist: 0, cloud: 0, windSpeed: 0, windToward: 0 };
 
 /**
- * The rain at a UTC instant (ms). A cell without weather yet stays dry. `here` is what the panel shows for the map
+ * The weather of the cells at a UTC instant (ms). A cell without weather yet stays dry and clear. `here` is what the panel shows for the map
  * centre: it also counts for the cell there, so that the rain on screen never contradicts the number next to it.
  */
-export function rainField(cells: RainCell[], hoursOf: (cell: RainCell) => WeatherHours | undefined, instant: number,
-  here?: { lng: number; lat: number; effect: FxEffect }): RainField {
+export function cellWeather(cells: RainCell[], hoursOf: (cell: RainCell) => WeatherHours | undefined, instant: number,
+  here?: { lng: number; lat: number; effect: FxEffect }): CellWeather[] {
   const central = here && owner(cells, here.lng, here.lat)?.cell;
-  const field = cells.map(cell => {
+  return cells.map(cell => {
     if (here && cell === central) return { ...cell, effect: here.effect };
     const hours = hoursOf(cell), sample = hours && weatherAt(hours, instant);
     return { ...cell, effect: sample ? weatherEffect(sample) : DRY };
   });
-  return field.some(({ effect }) => effect.rain + effect.snow > 0) ? field : [];
+}
+
+/** The cells for the rain: all of them, or none when it is dry everywhere. */
+export const rainOf = (cells: CellWeather[]): RainField => cells.some(({ effect }) => effect.rain + effect.snow > 0) ? cells : [];
+
+export const rainField = (...args: Parameters<typeof cellWeather>): RainField => rainOf(cellWeather(...args));
+
+const fadeOut = (away: number) => {
+  const edge = Math.min(1, (1 - away) / 0.2);
+  return edge * edge * (3 - 2 * edge);
+};
+
+/** Cloud cover and strength of rain or snow at a place, both 0..1. Like the rain, clouds keep to the wine regions. */
+export function skyAt(cells: CellWeather[], lng: number, lat: number): { cover: number; wet: number } {
+  const found = owner(cells, lng, lat);
+  if (!found) return { cover: 0, wet: 0 };
+  const { cloud, rain, snow } = found.cell.effect, share = fadeOut(found.away);
+  return { cover: cloud * share, wet: Math.max(rain, snow) * share };
 }
 
 /** The rain or snow at a place, with `strength` 0..1 that fades out at the edge of the region, or null where it is dry. */
 export function rainAt(field: RainField, lng: number, lat: number): { cell: CellWeather; strength: number } | null {
   const found = owner(field, lng, lat);
   if (!found) return null;
-  const { cell, away } = found, edge = Math.min(1, (1 - away) / 0.2);
-  const strength = Math.max(cell.effect.rain, cell.effect.snow) * edge * edge * (3 - 2 * edge);
+  const { cell, away } = found;
+  const strength = Math.max(cell.effect.rain, cell.effect.snow) * fadeOut(away);
   return strength > 0.01 ? { cell, strength } : null;
 }
