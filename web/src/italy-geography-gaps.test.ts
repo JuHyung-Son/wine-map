@@ -5,6 +5,14 @@ import contradeRaw from '../public/data/etna-contrada-reference.geojson?raw';
 import etnaDocRaw from '../public/data/etna-doc-reference.geojson?raw';
 import namedShapesRaw from '../../content/us-vineyard-geography.geojson?raw';
 import boundaryRaw from '../public/data/chianti-classico-boundary.geojson?raw';
+import bolgheriRaw from '../public/data/bolgheri.geojson?raw';
+import montalcinoRaw from '../public/data/montalcino.geojson?raw';
+import montepulcianoRaw from '../public/data/montepulciano.geojson?raw';
+import altoAdigeRaw from '../public/data/alto-adige.geojson?raw';
+import franciacortaRaw from '../public/data/franciacorta.geojson?raw';
+import valpolicellaRaw from '../public/data/valpolicella.geojson?raw';
+import soaveRaw from '../public/data/soave.geojson?raw';
+import coneglianoRaw from '../public/data/conegliano-valdobbiadene.geojson?raw';
 import unitsRaw from '../public/data/italy-geographical-units.geojson?raw';
 
 type Producer = {
@@ -24,7 +32,7 @@ const named = vineyards as Vineyard[];
 const contrade = JSON.parse(contradeRaw) as {features: Feature[]};
 const boundary = JSON.parse(boundaryRaw) as {features: {geometry: {type: string; coordinates: number[][][] | number[][][][]}}[]};
 
-function covers(lon: number, lat: number) {
+function covers(lon: number, lat: number, area = boundary) {
   const pointInRing = (ring: number[][]) => {
     let inside = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -35,7 +43,7 @@ function covers(lon: number, lat: number) {
     return inside;
   };
   const polygon = (coordinates: number[][][]) => pointInRing(coordinates[0]) && coordinates.slice(1).every(hole => !pointInRing(hole));
-  return boundary.features.some(feature => {
+  return area.features.some(feature => {
     if (feature.geometry.type === 'Polygon') return polygon(feature.geometry.coordinates as number[][][]);
     return (feature.geometry.coordinates as number[][][][]).some(polygon);
   });
@@ -45,7 +53,7 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   const located = (region: string) => rows.filter(p => p.region === region && p.lonlat);
   expect(located('chianti-classico')).toHaveLength(310);
   expect(rows.filter(p => p.region === 'chianti-classico')).toHaveLength(315);
-  expect(located('etna')).toHaveLength(104);
+  expect(located('etna')).toHaveLength(116);
   expect(rows.filter(p => p.region === 'etna')).toHaveLength(150);
 
   const added: Record<string, {lonlat: [number, number]; src: string}> = {
@@ -66,6 +74,18 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
     'etna-directory-vino-nibali': {lonlat: [15.0664723, 37.521856], src: 'official-directory'},
     'etna-directory-di-francesco': {lonlat: [14.9448543, 37.8788599], src: 'official-directory'},
     'etna-directory-pennisi': {lonlat: [15.1214718, 37.882962], src: 'official-directory'},
+    'etna-directory-terre-di-nuna': {lonlat: [15.112759, 37.743259], src: 'official-directory'},
+    'etna-directory-oro-detna': {lonlat: [15.095017, 37.701851], src: 'official-directory'},
+    'etna-directory-distilleria-giovi': {lonlat: [14.9844428, 37.850168], src: 'official-directory'},
+    'etna-directory-santa-maria-la-nave': {lonlat: [15.0794391, 37.6577212], src: 'official-directory'},
+    'etna-directory-neri': {lonlat: [15.12662, 37.826822], src: 'official-directory'},
+    'etna-directory-tenute-orestiadi': {lonlat: [15.1539811, 37.7928386], src: 'official-directory'},
+    'etna-directory-antichi-vini-di-sicilia': {lonlat: [15.1469262, 37.7967709], src: 'official-directory'},
+    'etna-directory-terrazze-delletna': {lonlat: [14.9814325, 37.8652833], src: 'official-directory'},
+    'etna-directory-palmento-carranco': {lonlat: [15.0756623, 37.8944814], src: 'official-directory'},
+    'etna-directory-firriato': {lonlat: [15.0622074, 37.8817858], src: 'official-directory'},
+    'etna-directory-cottanera': {lonlat: [15.029575, 37.886166], src: 'official-directory'},
+    'etna-directory-madaudo': {lonlat: [14.9678525, 37.8774822], src: 'official-directory'},
   };
   for (const [id, want] of Object.entries(added)) {
     const row = rows.find(p => p.id === id);
@@ -83,9 +103,24 @@ it('adds only sourced Etna and Chianti producer points and leaves unsourced gaps
   expect(colombaio?.coord_evidence).toContain('24262333');
   expect(covers(...colombaio!.lonlat!)).toBe(false);
 
-  // Town centroids, a sales shop and ambiguous addresses stay off the map.
-  for (const id of ['etna-directory-azienda-agricola-grasso-salvatore', 'etna-directory-ayunta', 'etna-directory-oro-detna', 'etna-directory-neri', 'etna-directory-statella', 'etna-directory-papa-maria', 'it-chianti-lacero']) {
+  // Town centroids, conflicting pins and ambiguous addresses stay off the map.
+  for (const id of ['etna-directory-azienda-agricola-grasso-salvatore', 'etna-directory-ayunta', 'etna-directory-giovanni-rosso', 'etna-directory-berdivino', 'etna-directory-statella', 'etna-directory-papa-maria', 'it-chianti-lacero']) {
     expect(rows.find(p => p.id === id)?.lonlat, id).toBeFalsy();
+  }
+});
+
+it.each([
+  ['bolgheri', bolgheriRaw, 9], ['montalcino', montalcinoRaw, 10], ['montepulciano', montepulcianoRaw, 10],
+  ['alto-adige', altoAdigeRaw, 10], ['franciacorta', franciacortaRaw, 10], ['valpolicella', valpolicellaRaw, 10],
+  ['soave', soaveRaw, 10], ['conegliano-valdobbiadene', coneglianoRaw, 9],
+] as const)('places every sourced %s producer inside its mapped area', (region, raw, count) => {
+  const found = rows.filter(p => p.region === region);
+  expect(found).toHaveLength(count);
+  for (const p of found) {
+    expect(covers(...p.lonlat!, JSON.parse(raw)), p.id).toBe(true);
+    expect(['official-directory', 'osm'], p.id).toContain(p.coord_src);
+    expect(p.coord_evidence, p.id).toMatch(/^https:\/\//);
+    expect(p.address, p.id).toBeTruthy();
   }
 });
 
