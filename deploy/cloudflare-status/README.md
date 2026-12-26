@@ -17,7 +17,7 @@ Cloudflare Worker 하나가 5분마다 서비스를 측정하고, 결과를 KV�
 | Web App & Core API | `winegis.com/`, `/api/version` | 1초 이하 | 3초 이하 | 3초 초과 |
 | Static Terrain & Vector Tiles | `tiles.winegis.com/current`의 12개 권역 지형 12개, 벡터 4개 | 300ms 미만 | 1초 이하 | 1초 초과 |
 | Satellite Imagery | 지도와 같은 Esri World Imagery CDN(`server.arcgisonline.com`, `{z}/{y}/{x}`)의 권역별 타일 12개 | 1초 이하 | 3초 이하 | 3초 초과 |
-| Dynamic Terrain Overlays | `tiles.winegis.com/current`의 경사·향 타일 2개 | 3초 이하 | 8초 이하 | 8초 초과 |
+| Dynamic Terrain Overlays | `tiles.winegis.com/current`의 경사·향 타일 2개 | 300ms 미만 | 1초 이하 | 1초 초과 |
 
 - 200이 아닌 응답(204 포함), 빈 본문, 예상과 다른 `Content-Type`, 10초 무응답은 장애다. `/api/version`은 `commit`과 `data_version`도 있어야 한다.
 - 응답 시간은 마지막 바이트까지다. Worker가 실행된 Cloudflare 위치에서 잰 값이라 방문자의 체감과 다르다. 위치는 페이지의 "측정 위치"에 나온다.

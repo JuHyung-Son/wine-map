@@ -53,6 +53,9 @@ describe("judging", () => {
   it.each([[0, "operational"], [299, "operational"], [300, "degraded"], [1000, "degraded"], [1001, "outage"]] as const)(
     "a static tile in %d ms is %s", (ms, status) => expect(judgeLatency("tiles", ms)).toBe(status));
 
+  it.each([[0, "operational"], [299, "operational"], [300, "degraded"], [1000, "degraded"], [1001, "outage"]] as const)(
+    "a slope or aspect overlay in %d ms is %s", (ms, status) => expect(judgeLatency("overlays", ms)).toBe(status));
+
   it("reads the cache state of Cloudflare for our hosts, and of CloudFront for imagery", () => {
     const of = (h: Record<string, string>, c: Target["component"] = "imagery") => cacheState(new Headers(h), c);
     for (const own of ["BYPASS", "DYNAMIC"]) {
