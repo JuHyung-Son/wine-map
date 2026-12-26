@@ -11,8 +11,8 @@ export const LATENCY: Record<ComponentId, { ok: number; slow: number }> = {
   // One server in Seoul, reached from wherever Cloudflare runs the cron.
   web: { ok: 1000, slow: 3000 },
   imagery: { ok: 1000, slow: 3000 },
-  // Set when these were rendered per request (1.0-2.8 s on 2026-12-23); static tiles since.
-  overlays: { ok: 3000, slow: 8000 },
+  // Same as the static tiles: slope and aspect now come from the same edge-cached R2 tiles.
+  overlays: { ok: 299, slow: 1000 },
 };
 
 /** Shared caches must keep a static tile at least this long (seconds). */
