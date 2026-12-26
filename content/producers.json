@@ -336752,7 +336752,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "88 Route du Tang 69460 Salles-Arbuissonnas-en-Beaujolais",
+    "lonlat": [
+      4.639383,
+      46.050546
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaineberoujon.com/ · Producer address (88, route du Tang 69460 SALLES-ARBUISSONNAS-EN-BEAUJOLAIS), checked 2026-12-26. BAN housenumber 69172_0064_00088 (Licence Ouverte), 88 Route du Tang 69460 Salles-Arbuissonnas-en-Beaujolais. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4260561-beaujolais-villages-490e4290e",
@@ -337128,7 +337134,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "2158 Route du Perou 69910 Villié-Morgon",
+    "lonlat": [
+      4.699913,
+      46.150586
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-daniel-rampon.com/ · Producer address (2158 route du Pérou, Les Marcellins, 69910 Villié-Morgon), checked 2026-12-26. BAN housenumber 69267_0104_02158 (Licence Ouverte), 2158 Route du Perou 69910 Villié-Morgon. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-4415555-fleurie-a55e5d313",
@@ -342060,7 +342072,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "305 Chemin de Santa Maria 20217 Saint-Florent",
+    "lonlat": [
+      9.314595,
+      42.686372
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.closdebernardi.com/contact/ · Producer address (305 Chemin de Santa Maria, 20217 Saint-Florent), checked 2026-12-26. BAN housenumber 2b298_0010_00305 (Licence Ouverte), 305 Chemin de Santa Maria 20217 Saint-Florent. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-402133-patrimonio-bf0abbeac",
@@ -347857,7 +347875,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "3 Rue des Chèvres 39210 Château-Chalon",
+    "lonlat": [
+      5.626819,
+      46.754793
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domaine-credoz.fr/mentions-legales.htm · Producer address (3 rue des Chèvres 39210 CHÂTEAU-CHALON), checked 2026-12-26. BAN housenumber 39114_0035_00003 (Licence Ouverte), 3 Rue des Chèvres 39210 Château-Chalon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -353599,7 +353623,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4 Chemin de Selces 34800 Aspiran",
+    "lonlat": [
+      3.449164,
+      43.571239
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.ribiera.com/contact/ · Producer address (4 Chemin de Selces 34800 Aspiran), checked 2026-12-26. BAN housenumber 34013_0109_00004 (Licence Ouverte), 4 Chemin de Selces 34800 Aspiran. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408429-languedoc-la-vista-2edd28f67",
@@ -353623,7 +353653,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "158 Chemin de la Malepere 11290 Arzens",
+    "lonlat": [
+      2.207517,
+      43.195234
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.rose-paul.fr/contact/ · Producer address (158 Chemin de la Malepère 11290 Arzens), checked 2026-12-26. BAN housenumber 11018_0100_00158 (Licence Ouverte), 158 Chemin de la Malepere 11290 Arzens. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-rose-et-paul-malepere-rouge",
@@ -354473,7 +354509,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1 Route du Mas de Bonnaure 30430 Barjac",
+    "lonlat": [
+      4.340154,
+      44.309355
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://cavecoopbarjac.com/ · Producer address (1 Route du Mas de Bonnaure 30430 Barjac), checked 2026-12-26. BAN housenumber 30029_0299_00001 (Licence Ouverte), 1 Route du Mas de Bonnaure 30430 Barjac. Not a verified entrance.",
     "wines": []
   },
   {
@@ -355067,7 +355109,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "355 Rue du Foyer Communal 34725 Jonquières",
+    "lonlat": [
+      3.479201,
+      43.67223
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://masdupountil.fr/mentions-legales.html · Producer address (355 Rue du foyer Communal 34725 JONQUIÈRES), checked 2026-12-26. BAN housenumber 34122_0024_00355 (Licence Ouverte), 355 Rue du Foyer Communal 34725 Jonquières. Not a verified entrance.",
     "wines": []
   },
   {
@@ -355860,7 +355908,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "1 Rue Jeanne Say 49320 Brissac Loire Aubance",
+    "lonlat": [
+      -0.448372,
+      47.353585
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://brissac.net/plan-et-acces/ · Producer address (1, rue Jeanne Say 49320 Brissac Loire Aubance), checked 2026-12-26. BAN housenumber 49050_0932_00001 (Licence Ouverte), 1 Rue Jeanne Say 49320 Brissac Loire Aubance. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358280,7 +358334,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "380 Chemin de la Paroisse 42370 Renaison",
+    "lonlat": [
+      3.90891,
+      46.056101
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedelaparoisse.fr/ · Producer address (380 chemin de la Paroisse 42370 Renaison), checked 2026-12-26. BAN housenumber 42182_0138_00380 (Licence Ouverte), 380 Chemin de la Paroisse 42370 Renaison. Not a verified entrance.",
     "wines": []
   },
   {
@@ -358930,7 +358990,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "30 Rue de la mairie 85310 Rives de l'Yon",
+    "lonlat": [
+      -1.369227,
+      46.583579
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=92747631700015 · SIRENE registered address (CHAILLE SOUS LES ORMEAUX 30 RUE DE LA MAIRIE 85310 RIVES DE L'YON), checked 2026-12-26. BAN housenumber 85213_0160_00030 (Licence Ouverte), 30 Rue de la mairie 85310 Rives de l'Yon. Not a verified entrance.",
     "wines": []
   },
   {
@@ -359570,7 +359636,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "44 Impasse du Moulin Giron 49530 Orée d'Anjou",
+    "lonlat": [
+      -1.174091,
+      47.342129
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://domainedumoulingiron.com/contact/ · Producer address (44 Impasse du Moulin Giron 49530 Orée d’Anjou), checked 2026-12-26. BAN housenumber 49126_0395_00044 (Licence Ouverte), 44 Impasse du Moulin Giron 49530 Orée d'Anjou. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-408047-coteaux-d-ancenis-malvoisie-9be2a8508",
@@ -360969,7 +361041,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "2 la renouere 44430 Le Landreau",
+    "lonlat": [
+      -1.29259,
+      47.196418
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainejeanlucviaud.fr/ · Producer address (2, La Renouère 44430 Le Landreau), checked 2026-12-26. BAN housenumber 44079_8d7ubb_00002 (Licence Ouverte), 2 la renouere 44430 Le Landreau. Not a verified entrance.",
     "wines": [
       {
         "id": "rvf-405532-gros-plant-f8ae6745b",
@@ -363277,7 +363355,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "269 Route de la Place du Lac 42370 Saint-Alban-les-Eaux",
+    "lonlat": [
+      3.940125,
+      46.003717
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.vincent-giraudon.com/ · Producer address (269 Rte de la Place du Lac, 42370 Saint-Alban-les-Eaux), checked 2026-12-26. BAN housenumber 42198_0150_00269 (Licence Ouverte), 269 Route de la Place du Lac 42370 Saint-Alban-les-Eaux. Not a verified entrance.",
     "wines": []
   },
   {
@@ -365068,7 +365152,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-20",
-    "lonlat": null,
+    "address": "482 Chemin de Saquier 06200 Nice",
+    "lonlat": [
+      7.212659,
+      43.750084
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.chateaudebellet.com/ · Producer address (482 Chemin de Saquier 06200 Nice), checked 2026-12-26. BAN housenumber 06088_6104_00482 (Licence Ouverte), 482 Chemin de Saquier 06200 Nice. Not a verified entrance.",
     "wines": []
   },
   {
@@ -366479,7 +366569,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-12",
-    "lonlat": null,
+    "address": "516 Chemin de Crémat 06200 Nice",
+    "lonlat": [
+      7.211085,
+      43.730179
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.clos-st-vincent.fr/ · Producer address (516 Chemin de Crémat 06200 Nice), checked 2026-12-26. BAN housenumber 06088_dqlu6a_00516 (Licence Ouverte), 516 Chemin de Crémat 06200 Nice. Not a verified entrance.",
     "wines": []
   },
   {
@@ -367592,7 +367688,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "4669 Route Departementale 560 83860 Nans-les-Pins",
+    "lonlat": [
+      5.789794,
+      43.392473
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.triennes.com/conditions-generales-de-vente/ · Producer address (Le Logis de Nans, 4669 RD 560, 83860 Nans-les-Pins), checked 2026-12-26. BAN housenumber 83087_6til1l_04669 (Licence Ouverte), 4669 Route Departementale 560 83860 Nans-les-Pins. Not a verified entrance.",
     "wines": []
   },
   {
@@ -376934,7 +377036,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "149 Chemin de Lacroux 81150 Cestayrols",
+    "lonlat": [
+      1.995683,
+      43.966373
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://chateaulacroux.fr/ · Producer address (149 chemin de Lacroux 81150 CESTAYROLS), checked 2026-12-26. BAN housenumber 81067_pqwagg_00149 (Licence Ouverte), 149 Chemin de Lacroux 81150 Cestayrols. Not a verified entrance.",
     "wines": [
       {
         "id": "fr-lacroux-maurival-blanc-sec",
@@ -377700,7 +377808,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "35 Chemin de la Raze 24230 Saint-Vivien",
+    "lonlat": [
+      0.09057,
+      44.887396
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.tuquetmonceau.com/contact/ · Producer address (35 chemin de la Raze 24230 Saint Vivien), checked 2026-12-26. BAN housenumber 24514_ab45o1_00035 (Licence Ouverte), 35 Chemin de la Raze 24230 Saint-Vivien. Not a verified entrance.",
     "wines": []
   },
   {
@@ -378864,7 +378978,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "582 Route de Lapeyrière 81310 Lisle-sur-Tarn",
+    "lonlat": [
+      1.752598,
+      43.894592
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.long-pech.fr/content/2-mentions-legales · Producer address (582 route de Lapeyrière 81310 Lisle-sur-Tarn), checked 2026-12-26. BAN housenumber 81145_0458_00582 (Licence Ouverte), 582 Route de Lapeyrière 81310 Lisle-sur-Tarn. Not a verified entrance.",
     "wines": []
   },
   {
@@ -378879,7 +378999,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1577 Route de La Surrède 32250 Fourcès",
+    "lonlat": [
+      0.225452,
+      44.011039
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.domainedemagnaut.com/conditions-generales-de-vente · Producer address (1577 route de la Surrede 32250 Fourcès), checked 2026-12-26. BAN housenumber 32133_hxqaqn_01577 (Licence Ouverte), 1577 Route de La Surrède 32250 Fourcès. Not a verified entrance.",
     "wines": []
   },
   {
@@ -379008,7 +379134,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "690 Route de Sion 32110 Nogaro",
+    "lonlat": [
+      -0.013287,
+      43.762231
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://recherche-entreprises.api.gouv.fr/search?q=99178139400010 · SIRENE registered address (690 ROUTE DE SION 32110 NOGARO), checked 2026-12-26. BAN housenumber 32296_0778_00690 (Licence Ouverte), 690 Route de Sion 32110 Nogaro. Not a verified entrance.",
     "wines": []
   },
   {
@@ -380521,7 +380653,13 @@
     ],
     "source_type": "secondary",
     "accessed": "2026-11-11",
-    "lonlat": null,
+    "address": "1335 Route de Bias 47440 Casseneuil",
+    "lonlat": [
+      0.628285,
+      44.432108
+    ],
+    "coord_src": "ban-housenumber",
+    "coord_evidence": "https://www.lougaillot.com/contact-us/ · Producer address (1335 route de Bias 47440 CASSENEUIL), checked 2026-12-26. BAN housenumber 47049_v694t2_01335 (Licence Ouverte), 1335 Route de Bias 47440 Casseneuil. Not a verified entrance.",
     "wines": []
   },
   {
