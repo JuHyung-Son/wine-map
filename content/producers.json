@@ -175546,15 +175546,22 @@
     "name": "TERRE DI NUNA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Sant’Alfio",
     "site": "https://thewinesofetna.com/producers/terre-di-nuna/",
     "sources": [
       "https://thewinesofetna.com/producers/terre-di-nuna/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2242"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2242",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "SP 59 III, Fornazzo, 95010 Sant’Alfio (CT)",
+    "lonlat": [
+      15.112759,
+      37.743259
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “Terre di Nuna” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 70). Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -175620,15 +175627,22 @@
     "name": "ORO D’ETNA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Zafferana Etnea",
     "site": "https://orodetna.it/",
     "sources": [
       "https://thewinesofetna.com/producers/oro-detna/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2238"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2238",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Contrada Piano dell’Acqua, 95019 Zafferana Etnea (CT)",
+    "lonlat": [
+      15.095017,
+      37.701851
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “Oro dell'Etna” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 29). The pin is Il Parco, not the honey shop at Via S. Giacomo 135. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -176288,15 +176302,22 @@
     "name": "DISTILLERIA GIOVI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Randazzo",
     "site": "http://www.distilleriagiovi.it/",
     "sources": [
       "https://thewinesofetna.com/producers/distilleria-giovi/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2202"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2202",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "95036 Randazzo (CT)",
+    "lonlat": [
+      14.9844428,
+      37.850168
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “DISTILLERIA GIOVI” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 84). Etna cellar, not the distillery in Valdina. About 1.6 km outside the approximate DOC outline. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": [
       {
         "id": "etna-wine-distilleria-giovi-akraton-etna-rosso",
@@ -176970,15 +176991,22 @@
     "name": "SANTA MARIA LA NAVE",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Trecastagni",
     "site": "https://www.santamarialanave.com/",
     "sources": [
       "https://thewinesofetna.com/producers/santa-maria-la-nave/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2138"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2138",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Trecastagni (CT)",
+    "lonlat": [
+      15.0794391,
+      37.6577212
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “Soc. Agr. Santa Maria La Nave di Sonia Spadaro – Società Semplice” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 48). Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -177062,15 +177090,22 @@
     "name": "NERI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Linguaglossa",
     "site": "https://www.nerietna.com/agricoltura-dell-etna/",
     "sources": [
       "https://thewinesofetna.com/producers/neri/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2135"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2135",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Contrada Arrigo, 95015 Linguaglossa (CT)",
+    "lonlat": [
+      15.12662,
+      37.826822
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “NERI” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 85). The pin is Villa Neri, which https://www.neriagricola.com/ lists as the producer’s own resort. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -177136,15 +177171,22 @@
     "name": "TENUTE ORESTIADI",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Piedimonte Etneo",
     "site": "http://www.tenuteorestiadi.it/etna-la-gelsomina/",
     "sources": [
       "https://thewinesofetna.com/producers/tenute-orestiadi/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2122"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2122",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "La Gelsomina, Presa, 95017 Piedimonte Etneo (CT)",
+    "lonlat": [
+      15.1539811,
+      37.7928386
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “LA GELSOMINA DI COLOMBO MARIA ADALGISA” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 15). La Gelsomina, the producer’s Etna estate; the entry uses a tenuteorestiadi.it address. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -177252,15 +177294,22 @@
     "name": "ANTICHI VINI DI SICILIA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Piedimonte Etneo",
     "site": "http://www.antichivinidisicilia.it/",
     "sources": [
       "https://thewinesofetna.com/producers/antichi-vini-di-sicilia/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/2115"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/2115",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Presa, 95017 Piedimonte Etneo (CT)",
+    "lonlat": [
+      15.1469262,
+      37.7967709
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “VINI LIZZIO” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 43). Listed as Vini Lizzio with the producer’s antichivinidisicilia.it site. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": [
       {
         "id": "etna-wine-antichi-vini-di-sicilia-kyathos-etna-bianco-anfora",
@@ -177698,15 +177747,22 @@
     "name": "TERRAZZE DELL’ETNA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Randazzo",
     "site": "https://www.terrazzedelletna.it/",
     "sources": [
       "https://thewinesofetna.com/producers/terrazze-delletna/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1940"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1940",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Contrada Bocca d’Orzo, 95036 Randazzo (CT)",
+    "lonlat": [
+      14.9814325,
+      37.8652833
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “TERRAZZE DELL'ETNA” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 21). Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": [
       {
         "id": "etna-wine-terrazze-delletna-carusu",
@@ -178776,15 +178832,22 @@
     "name": "PALMENTO CARRANCO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://www.palmentocarranco.com/",
     "sources": [
       "https://thewinesofetna.com/producers/palmento-carranco/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1913"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1913",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Contrada Carranco, 95012 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.0756623,
+      37.8944814
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “PALMENTO CARRANCO” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 89). The pin is Villa dei Baroni, which https://www.palmentocarranco.com/ lists as the producer’s own wine resort. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -179029,15 +179092,22 @@
     "name": "FIRRIATO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://etna.firriato.it/",
     "sources": [
       "https://thewinesofetna.com/producers/firriato/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1899"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1899",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Verzella, 95012 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.0622074,
+      37.8817858
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “FIRRIATO- CAVANERA ETNEA RESORT E WINE EXPERIENCE” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 1). Cavanera Etnea, the producer’s Etna estate, not the Paceco head office. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": [
       {
         "id": "etna-wine-firriato-gaudensius-blanc-de-noir",
@@ -179356,15 +179426,22 @@
     "name": "COTTANERA",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Castiglione di Sicilia",
     "site": "https://www.cottanera.it/",
     "sources": [
       "https://thewinesofetna.com/producers/cottanera/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1889"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1889",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Strada Provinciale 89, Contrada Iannazzo, 95030 Castiglione di Sicilia (CT)",
+    "lonlat": [
+      15.029575,
+      37.886166
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “COTTANERA” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 5). Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": []
   },
   {
@@ -179809,15 +179886,22 @@
     "name": "MADAUDO",
     "region": "etna",
     "kind": "winery",
-    "village": "",
+    "village": "Randazzo",
     "site": "http://www.camporewine.it/",
     "sources": [
       "https://thewinesofetna.com/producers/madaudo/",
-      "https://thewinesofetna.com/wp-json/wp/v2/producers/1878"
+      "https://thewinesofetna.com/wp-json/wp/v2/producers/1878",
+      "https://maps.etnadoc.vorya.it/"
     ],
     "source_type": "official",
-    "accessed": "2026-10-22",
-    "lonlat": null,
+    "accessed": "2026-12-26",
+    "address": "Contrada San Lorenzo, 95036 Randazzo (CT)",
+    "lonlat": [
+      14.9678525,
+      37.8774822
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://maps.etnadoc.vorya.it/ · Point published for “CAMPORE'” in the winery map of the Consorzio per la Tutela dei vini Etna DOC (entry 33). Listed as Camporè, the producer’s Etna estate. Checked 2026-12-26. Producer location, not a vineyard or Contrada boundary.",
     "wines": [
       {
         "id": "etna-wine-madaudo-campore-etna-rosso",
@@ -384475,6 +384559,1744 @@
     ],
     "coord_src": "osm",
     "coord_evidence": "https://www.openstreetmap.org/?mlat=-34.937485&mlon=117.302386#map=19/-34.937485/117.302386 · © OpenStreetMap contributors (ODbL) · Singlefile Wines Cellar Door, Denmark",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-tenuta-san-guido",
+    "name": "Tenuta San Guido",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Bolgheri",
+    "site": "https://www.tenutasanguido.com",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/tenuta-san-guido/",
+      "https://www.tenutasanguido.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Le Capanne 27, 57022 Bolgheri (LI)",
+    "lonlat": [
+      10.6000566,
+      43.2322887
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/777353915 is 137 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-ornellaia",
+    "name": "Ornellaia",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Bolgheri",
+    "site": "https://www.ornellaia.com/",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/ornellaia-masseto/",
+      "https://www.ornellaia.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Ornellaia 191, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.6116508,
+      43.2115188
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/604976939 is 38 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-ca-marcanda",
+    "name": "Ca' Marcanda",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Castagneto Carducci",
+    "site": "https://www.gaja.com/",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/ca-marcanda/",
+      "https://www.gaja.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Santa Teresa 272, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.6176528,
+      43.1936278
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/723930626 is 72 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-le-macchiole",
+    "name": "Le Macchiole",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Bolgheri",
+    "site": "https://www.lemacchiole.it/",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/le-macchiole/",
+      "https://www.lemacchiole.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Bolgherese 189/A, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.6117048,
+      43.2078087
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/7796124485 is 2 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-chiappini",
+    "name": "Chiappini",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Bolgheri",
+    "site": "https://www.giovannichiappini.it",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/chiappini/",
+      "https://www.giovannichiappini.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Bolgherese, Località Felciaino 189/B, 57022 Bolgheri (LI)",
+    "lonlat": [
+      10.6118703,
+      43.2095785
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/7875000626 is 86 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-fornacelle",
+    "name": "Fornacelle",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Castagneto Carducci",
+    "site": "https://www.bolgheridoc.com/consorziati/fornacelle/",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/fornacelle/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Fornacelle 232/A, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.5949137,
+      43.1766867
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/723929720 is 125 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-fattoria-casa-di-terra",
+    "name": "Fattoria Casa di Terra",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Castagneto Carducci",
+    "site": "https://www.fattoriacasaditerra.com",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/fattoria-casa-di-terra-podere-roseto/",
+      "https://www.fattoriacasaditerra.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Le Ferruggini 162/A, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.5825581,
+      43.2184242
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6910770947 is 45 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-mulini-di-segalari",
+    "name": "Mulini di Segalari",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Castagneto Carducci",
+    "site": "https://www.mulinidisegalari.it",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/mulini-di-segalari/",
+      "https://www.mulinidisegalari.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Felciaino 115/A, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.626826,
+      43.173276
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/12403494301 is 127 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-bolgheri-terre-del-marchesato",
+    "name": "Terre del Marchesato",
+    "region": "bolgheri",
+    "kind": "winery",
+    "village": "Bolgheri",
+    "site": "https://www.terredelmarchesato.com",
+    "sources": [
+      "https://www.bolgheridoc.com/consorziati/terre-del-marchesato/",
+      "https://www.terredelmarchesato.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Sant’Uberto 164, 57022 Castagneto Carducci (LI)",
+    "lonlat": [
+      10.5814214,
+      43.2148472
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.bolgheridoc.com/mappa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/14415574083 is 45 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-altesino",
+    "name": "Altesino",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://www.altesino.it",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1393/altesino",
+      "https://www.altesino.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Altesino 54, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.489913,
+      43.102393
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1393/altesino · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/195437085 is 30 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-lisini",
+    "name": "Lisini",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Sant’Angelo in Colle",
+    "site": "https://lisini.com/",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1501/lisini",
+      "https://lisini.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Podere Casanova, Sant’Angelo in Colle, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.47318,
+      42.99878
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1501/lisini · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/relation/17376226 is 27 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-caparzo",
+    "name": "Caparzo",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://www.caparzo.com/",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1417/caparzo",
+      "https://www.caparzo.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Strada Provinciale del Brunello km 1,700, Località Caparzo, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.502028,
+      43.095906
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1417/caparzo · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/595159495 is 27 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-argiano",
+    "name": "Argiano",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Sant’Angelo in Colle",
+    "site": "https://www.argiano.net",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1394/argiano",
+      "https://www.argiano.net"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Sant’Angelo in Colle, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.423046,
+      42.991459
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1394/argiano · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/relation/17376879 is 39 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-castiglion-del-bosco",
+    "name": "Castiglion del Bosco",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://wine.castigliondelbosco.com/",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1427/castiglion-del-bosco",
+      "https://wine.castigliondelbosco.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Castiglion del Bosco, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.4172095,
+      43.080888
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1427/castiglion-del-bosco · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/1025057219 is 65 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-ciacci-piccolomini-daragona",
+    "name": "Ciacci Piccolomini d’Aragona",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Castelnuovo dell’Abate",
+    "site": "https://ciaccipiccolomini.it/",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1430/ciacci-piccolomini-d-aragona",
+      "https://ciaccipiccolomini.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Molinello, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.51113,
+      42.989651
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1430/ciacci-piccolomini-d-aragona · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/13470063183 is 76 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-col-dorcia",
+    "name": "Col d’Orcia",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://www.coldorcia.it",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1432/col-d-orcia",
+      "https://www.coldorcia.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Giuncheti, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.437795,
+      42.967302
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1432/col-d-orcia · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/7796193787 is 195 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-fuligni",
+    "name": "Fuligni",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "http://www.fuligni.it",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1457/fuligni",
+      "http://www.fuligni.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Cottimelli, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.505256,
+      43.057144
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1457/fuligni · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6854692995 is 8 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-val-di-suga",
+    "name": "Val di Suga",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://www.valdisuga.it/",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1568/val-di-suga",
+      "https://www.valdisuga.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Val di Cava, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.49663,
+      43.0732
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1568/val-di-suga · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/1363879758 is 22 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montalcino-biondi-santi",
+    "name": "Biondi-Santi",
+    "region": "montalcino",
+    "kind": "winery",
+    "village": "Montalcino",
+    "site": "https://www.biondisanti.it",
+    "sources": [
+      "https://www.consorziobrunellodimontalcino.it/it/1403/biondi-santi-tenuta-greppo",
+      "https://www.biondisanti.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Villa Greppo 183, 53024 Montalcino (SI)",
+    "lonlat": [
+      11.503069,
+      43.044697
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.consorziobrunellodimontalcino.it/it/1403/biondi-santi-tenuta-greppo · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/4456372490 is 53 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-avignonesi",
+    "name": "Avignonesi",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Valiano",
+    "site": "https://www.avignonesi.it/",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/avignonesi/",
+      "https://www.avignonesi.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Colonica 1, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.9333088,
+      43.17355
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/4398880105 is 4 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-boscarelli",
+    "name": "Boscarelli",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.poderiboscarelli.com",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/boscarelli/",
+      "https://www.poderiboscarelli.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via di Montenero 24, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.8502569,
+      43.1057706
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/11786444848 is 24 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-poliziano",
+    "name": "Poliziano",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano Stazione",
+    "site": "https://www.carlettipoliziano.com/",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/poliziano/",
+      "https://www.carlettipoliziano.com/",
+      "https://www.openstreetmap.org/node/760488098"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Fontago 1, 53045 Montepulciano Stazione (SI)",
+    "lonlat": [
+      11.8435713,
+      43.1349818
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/760488098 · OSM object named “Poliziano”, with the house number of the published address. ODbL. The consortium point is 577 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-contucci",
+    "name": "Contucci",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.contucci.it/",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/contucci/",
+      "https://www.contucci.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via del Teatro 1, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.7814638,
+      43.0924645
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/5502082597 is 18 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-tenuta-valdipiatta",
+    "name": "Tenuta Valdipiatta",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.valdipiatta.it",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/tenuta-valdipiatta/",
+      "https://www.valdipiatta.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Ciarliana 25/A, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.8152672,
+      43.1128315
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/9161325364 is 113 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-vecchia-cantina-di-montepulciano",
+    "name": "Vecchia Cantina di Montepulciano",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.vecchiacantinadimontepulciano.com",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/vecchia-cantina-di-montepulciano-soc-agr-cooperativa/",
+      "https://www.vecchiacantinadimontepulciano.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Provinciale 7, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.792466,
+      43.1120214
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/277549862 is 33 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-de-ricci",
+    "name": "De’ Ricci",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.dericci.it",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/de-ricci/",
+      "https://www.dericci.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Ricci, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.7807201,
+      43.0935741
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/9741454917 is 12 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-la-braccesca",
+    "name": "La Braccesca",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Valiano",
+    "site": "https://www.labraccesca.it",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/la-braccesca/",
+      "https://www.labraccesca.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Stella di Valiano 10, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.9549525,
+      43.1660687
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/5771912105 is 97 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-icario",
+    "name": "Icario",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.icario.it",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/icario/",
+      "https://www.icario.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via delle Pietrose 2, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.7841387,
+      43.1102785
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/760488096 is 113 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-montepulciano-dei",
+    "name": "Dei",
+    "region": "montepulciano",
+    "kind": "winery",
+    "village": "Montepulciano",
+    "site": "https://www.cantinedei.com",
+    "sources": [
+      "https://aziendeconsorziovinonobile.it/scheda/dei/",
+      "https://www.cantinedei.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via di Martiena 35, 53045 Montepulciano (SI)",
+    "lonlat": [
+      11.8075294,
+      43.0927905
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://aziendeconsorziovinonobile.it/?view=map · Point published by the consortium for this member. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-giuseppe-quintarelli",
+    "name": "Giuseppe Quintarelli",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Negrar di Valpolicella",
+    "site": "https://consorziovalpolicella.it/cantine?vista=mappa",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Cerè 1, Negrar di Valpolicella (VR)",
+    "lonlat": [
+      10.9468249,
+      45.5192564
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://consorziovalpolicella.it/cantine?vista=mappa · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6555349985 is 7 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-tommaso-bussola",
+    "name": "Tommaso Bussola",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Negrar di Valpolicella",
+    "site": "https://www.bussolavini.com/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine/bussola-tommaso-ssa-di-bussola-paolo-giuseppe",
+      "https://www.bussolavini.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Molino Turri 30, 37024 Negrar di Valpolicella (VR)",
+    "lonlat": [
+      10.9544278,
+      45.5321135
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://consorziovalpolicella.it/cantine?vista=mappa · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6555350085 is 0 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-le-ragose",
+    "name": "Le Ragose",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Negrar di Valpolicella",
+    "site": "https://www.leragose.com/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://www.leragose.com/",
+      "https://www.openstreetmap.org/node/6555350086"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Le Ragose, 37024 Negrar di Valpolicella (VR)",
+    "lonlat": [
+      10.9591384,
+      45.5022868
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6555350086 · OSM object named “Azienda Agricola Le Ragose”. ODbL. The consortium point is 220 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-le-salette",
+    "name": "Le Salette",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Fumane",
+    "site": "https://www.lesalette.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine/le-salette-di-scamperle-franco-e-figli-soc-agr-ss",
+      "https://www.lesalette.it/",
+      "https://www.openstreetmap.org/node/6563099304"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Pio Brugnoli 11/C, 37022 Fumane (VR)",
+    "lonlat": [
+      10.8839338,
+      45.5432441
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6563099304 · OSM object named “Azienda Agricola Le Salette”, with the house number of the published address. ODbL. The consortium point is 197 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-roccolo-grassi",
+    "name": "Roccolo Grassi",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Mezzane di Sotto",
+    "site": "https://www.roccolograssi.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://www.roccolograssi.it/",
+      "https://www.openstreetmap.org/node/6555294585"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via San Giovanni di Dio, 37030 Mezzane di Sotto (VR)",
+    "lonlat": [
+      11.1297389,
+      45.4767455
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6555294585 · OSM object named “Azienda Agricola Roccolo Grassi”. ODbL. The consortium point is 634 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-zyme",
+    "name": "Zýmē",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "San Pietro in Cariano",
+    "site": "https://www.zyme.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine/az-agricola-zyme-di-celestino-gaspari-soc-agr",
+      "https://www.zyme.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Cà del Pipa 1, 37029 San Pietro in Cariano (VR)",
+    "lonlat": [
+      10.9010158,
+      45.5169822
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://consorziovalpolicella.it/cantine?vista=mappa · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6582704485 is 0 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-monte-dallora",
+    "name": "Monte Dall’Ora",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "San Pietro in Cariano",
+    "site": "https://montedallora.com/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://montedallora.com/",
+      "https://www.openstreetmap.org/node/6563206185"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Monte Dall’Ora 5, 37029 San Pietro in Cariano (VR)",
+    "lonlat": [
+      10.9028564,
+      45.5066645
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6563206185 · OSM object named “Monte Dall'Ora Azienda Agricola”, with the house number of the published address. ODbL. The consortium point is 744 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-marion",
+    "name": "Marion",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "San Martino Buon Albergo",
+    "site": "https://www.marionvini.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://www.marionvini.it/",
+      "https://www.openstreetmap.org/node/6563080488"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Borgo 2, Marcellise, 37036 San Martino Buon Albergo (VR)",
+    "lonlat": [
+      11.111523,
+      45.4586782
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/6563080488 · OSM object named “Marion Azienda Agricola”, with the house number of the published address. ODbL. The consortium point is 287 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-corte-rugolin",
+    "name": "Corte Rugolin",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "Marano di Valpolicella",
+    "site": "https://www.corterugolin.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://www.corterugolin.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Località Rugolin 1, 37020 Marano di Valpolicella (VR)",
+    "lonlat": [
+      10.9075597,
+      45.5223218
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://consorziovalpolicella.it/cantine?vista=mappa · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/7072162437 is 0 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-valpolicella-manara",
+    "name": "Manara",
+    "region": "valpolicella",
+    "kind": "winery",
+    "village": "San Pietro in Cariano",
+    "site": "https://www.manaravini.it/",
+    "sources": [
+      "https://consorziovalpolicella.it/cantine?vista=mappa",
+      "https://www.manaravini.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Don Cesare Biasi 53, 37029 San Pietro in Cariano (VR)",
+    "lonlat": [
+      10.9136242,
+      45.5166552
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://consorziovalpolicella.it/cantine?vista=mappa · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/5320742921 is 0 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-pieropan",
+    "name": "Pieropan",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Soave",
+    "site": "https://pieropan.it/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/pieropan-2/",
+      "https://pieropan.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Giulio Camuzzoni 3, 37038 Soave (VR)",
+    "lonlat": [
+      11.248592,
+      45.422301
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/8488224660 is 5 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-suavia",
+    "name": "Suavia",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Fittà",
+    "site": "https://www.suavia.it/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/suavia-2/",
+      "https://www.suavia.it/",
+      "https://www.openstreetmap.org/node/4398508364"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Centro 14, Fittà, 37038 Soave (VR)",
+    "lonlat": [
+      11.2547601,
+      45.4527333
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/4398508364 · OSM object named “Suavia”. ODbL. The consortium point is 139 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-ca-rugate",
+    "name": "Ca’ Rugate",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Montecchia di Crosara",
+    "site": "https://www.carugate.it",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/ca-rugate-2/",
+      "https://www.carugate.it",
+      "https://www.openstreetmap.org/node/13272115052"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Pergola 36, 37030 Montecchia di Crosara (VR)",
+    "lonlat": [
+      11.3001598,
+      45.4575573
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/13272115052 · OSM object named “Ca' Rugate - Azienda Agricola”, with the house number of the published address. ODbL. The consortium point is 1009 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-cantina-del-castello",
+    "name": "Cantina del Castello",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Soave",
+    "site": "https://www.cantinacastello.it/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/cantina-del-castello-2/",
+      "https://www.cantinacastello.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Vicolo Corte Pittora 5, 37038 Soave (VR)",
+    "lonlat": [
+      11.249017,
+      45.421108
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/11668837623 is 11 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-la-cappuccina",
+    "name": "La Cappuccina",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Monteforte d’Alpone",
+    "site": "https://www.lacappuccina.it",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/la-capuccina-2/",
+      "https://www.lacappuccina.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via San Brizio 125, Costalunga, 37032 Monteforte d’Alpone (VR)",
+    "lonlat": [
+      11.301503,
+      45.449993
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/13272115056 is 12 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-monte-tondo",
+    "name": "Monte Tondo",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Soave",
+    "site": "https://www.montetondo.it/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/montetondo-2/",
+      "https://www.montetondo.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via San Lorenzo 89, 37038 Soave (VR)",
+    "lonlat": [
+      11.25782,
+      45.40945
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/4703972576 is 84 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-i-stefanini",
+    "name": "I Stefanini",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Monteforte d’Alpone",
+    "site": "https://www.istefanini.it/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/i-stefanini-2/",
+      "https://www.istefanini.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Crosara 21, Costalunga, 37032 Monteforte d’Alpone (VR)",
+    "lonlat": [
+      11.298519,
+      45.450624
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/13272441956 is 4 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-le-battistelle",
+    "name": "Le Battistelle",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Monteforte d’Alpone",
+    "site": "https://www.lebattistelle.it",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/le-battistelle-2/",
+      "https://www.lebattistelle.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Sambuco 110, Brognoligo, 37032 Monteforte d’Alpone (VR)",
+    "lonlat": [
+      11.280445,
+      45.450693
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.ilsoave.com/produttori-soave/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/13272441957 is 41 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-balestri-valda",
+    "name": "Balestri Valda",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Soave",
+    "site": "https://www.vinibalestrivalda.com/",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/balestri-valda/",
+      "https://www.vinibalestrivalda.com/",
+      "https://www.openstreetmap.org/node/4408352709"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Monti 44, 37038 Soave (VR)",
+    "lonlat": [
+      11.2387747,
+      45.4506469
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/4408352709 · OSM object named “Balestri Valda”. ODbL. The consortium point is 1835 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-soave-sandro-de-bruno",
+    "name": "Sandro De Bruno",
+    "region": "soave",
+    "kind": "winery",
+    "village": "Montecchia di Crosara",
+    "site": "https://sandrodebruno.it",
+    "sources": [
+      "https://www.ilsoave.com/produttori-soave/listing/sandro-de-bruno-2/",
+      "https://sandrodebruno.it",
+      "https://www.openstreetmap.org/node/13272137677"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Santa Margherita 26, 37030 Montecchia di Crosara (VR)",
+    "lonlat": [
+      11.3139456,
+      45.4554639
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/13272137677 · OSM object named “Sandro De Bruno - Azienda Agricola”, with the house number of the published address. ODbL. The consortium point is 158 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-adami",
+    "name": "Adami",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Vidor",
+    "site": "https://www.adamiprosecco.it/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/adami/",
+      "https://www.adamiprosecco.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Rovede 27, 31020 Colbertaldo di Vidor (TV)",
+    "lonlat": [
+      12.034043,
+      45.87807
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/adami/ · Point published by the consortium for this member. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-andreola",
+    "name": "Andreola",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Farra di Soligo",
+    "site": "https://www.andreola.eu/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/andreola/",
+      "https://www.andreola.eu/",
+      "https://www.openstreetmap.org/way/1110517862"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Cavre 19, 31010 Farra di Soligo (TV)",
+    "lonlat": [
+      12.0770766,
+      45.890445
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/1110517862 · OSM object named “AZIENDA AGRICOLA ANDREOLA DI STEFANO POLA”, with the house number of the published address. ODbL. The consortium point is 390 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-bortolomiol",
+    "name": "Bortolomiol",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Valdobbiadene",
+    "site": "https://www.bortolomiol.com/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/bortolomiol/",
+      "https://www.bortolomiol.com/",
+      "https://www.openstreetmap.org/node/11880999069"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Garibaldi 142, 31049 Valdobbiadene (TV)",
+    "lonlat": [
+      11.9960601,
+      45.8997853
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/11880999069 · OSM object named “Bortolomiol”, with the house number of the published address. ODbL. The consortium point is 411 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-col-vetoraz",
+    "name": "Col Vetoraz",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Valdobbiadene",
+    "site": "https://www.colvetoraz.it/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/col-vetoraz/",
+      "https://www.colvetoraz.it/",
+      "https://www.openstreetmap.org/node/303116724"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Strada delle Treziese 1, 31049 Valdobbiadene (TV)",
+    "lonlat": [
+      12.0323187,
+      45.9019474
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/303116724 · OSM object named “Cantina Col Vetoraz”, with the house number of the published address. ODbL. The consortium point is 263 m away and was not used. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-carpene-malvolti",
+    "name": "Carpenè Malvolti",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Conegliano",
+    "site": "https://www.carpene-malvolti.com",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/carpene-malvolti/",
+      "https://www.carpene-malvolti.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Antonio Carpenè 1, 31015 Conegliano (TV)",
+    "lonlat": [
+      12.3032717,
+      45.8908744
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/carpene-malvolti/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/98124831 is 5 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-mionetto",
+    "name": "Mionetto",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Valdobbiadene",
+    "site": "https://www.mionetto.com",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/mionetto/",
+      "https://www.mionetto.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Colderove 2, 31049 Valdobbiadene (TV)",
+    "lonlat": [
+      11.9893635,
+      45.8969049
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/mionetto/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/3868646846 is 40 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-sorelle-bronca",
+    "name": "Sorelle Bronca",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Vidor",
+    "site": "https://www.sorellebronca.com/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/sorelle-bronca/",
+      "https://www.sorellebronca.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Martiri 20, 31020 Colbertaldo di Vidor (TV)",
+    "lonlat": [
+      12.0444,
+      45.87791
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/sorelle-bronca/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/12258014269 is 12 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-bellenda",
+    "name": "Bellenda",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Vittorio Veneto",
+    "site": "https://www.bellenda.it/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/bellenda/",
+      "https://www.bellenda.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Gaetano Giardino 90, 31029 Vittorio Veneto (TV)",
+    "lonlat": [
+      12.290298,
+      45.95291
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/bellenda/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/4653374822 is 76 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-conegliano-valdobbiadene-marsuret",
+    "name": "Marsuret",
+    "region": "conegliano-valdobbiadene",
+    "kind": "winery",
+    "village": "Valdobbiadene",
+    "site": "https://www.marsuret.it/",
+    "sources": [
+      "https://www.prosecco.it/it/scheda-cantina/marsuret/",
+      "https://www.marsuret.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Barch 17, Guia, 31049 Valdobbiadene (TV)",
+    "lonlat": [
+      12.0635262,
+      45.9072554
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://www.prosecco.it/it/scheda-cantina/marsuret/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/12258000230 is 113 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-guido-berlucchi",
+    "name": "Guido Berlucchi",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Corte Franca",
+    "site": "https://www.berlucchi.it",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/berlucchi-guido/",
+      "https://www.berlucchi.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Piazza Duranti 4, 25040 Corte Franca (BS)",
+    "lonlat": [
+      10.0130602,
+      45.6208578
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/berlucchi-guido/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/4581022565 is 8 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-barone-pizzini",
+    "name": "Barone Pizzini",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Provaglio d’Iseo",
+    "site": "https://baronepizzini.it/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/barone-pizzini/",
+      "https://baronepizzini.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via San Carlo 14, 25050 Provaglio d’Iseo (BS)",
+    "lonlat": [
+      10.0205429,
+      45.6336177
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/barone-pizzini/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/9248709570 is 2 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-bersi-serlini",
+    "name": "Bersi Serlini",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Provaglio d’Iseo",
+    "site": "https://www.bersiserlini.it",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/bersi-serlini/",
+      "https://www.bersiserlini.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Cereto 7, 25050 Provaglio d’Iseo (BS)",
+    "lonlat": [
+      10.0223605,
+      45.6368141
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/bersi-serlini/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/7660325987 is 23 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-cavalleri",
+    "name": "Cavalleri",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Erbusco",
+    "site": "https://www.cavalleri.it/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/cavalleri/",
+      "https://www.cavalleri.it/",
+      "https://www.openstreetmap.org/node/9450431622"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Provinciale 96, 25030 Erbusco (BS)",
+    "lonlat": [
+      9.9633859,
+      45.6070907
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/9450431622 · OSM object named “Cavalleri”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-ferghettina",
+    "name": "Ferghettina",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Adro",
+    "site": "https://www.ferghettina.it",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/ferghettina/",
+      "https://www.ferghettina.it"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Saline 11, 25030 Adro (BS)",
+    "lonlat": [
+      9.9778314,
+      45.621576
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/ferghettina/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/5159276992 is 21 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-mosnel",
+    "name": "Mosnel",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Passirano",
+    "site": "https://www.mosnel.com/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/mosnel/",
+      "https://www.mosnel.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Giuseppe Cesare Abba 38, 25050 Passirano (BS)",
+    "lonlat": [
+      10.069788,
+      45.615569
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/mosnel/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/node/6484140778 is 25 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-monte-rossa",
+    "name": "Monte Rossa",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Cazzago San Martino",
+    "site": "https://www.monterossa.com/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/monte-rossa/",
+      "https://www.monterossa.com/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via per Ospitaletto 131, 25046 Cazzago San Martino (BS)",
+    "lonlat": [
+      10.0589425,
+      45.5725508
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/monte-rossa/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/1453132517 is 101 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-mirabella",
+    "name": "Mirabella",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Rodengo Saiano",
+    "site": "https://www.mirabellafranciacorta.it/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/mirabella/",
+      "https://www.mirabellafranciacorta.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Cantarane 2, 25050 Rodengo Saiano (BS)",
+    "lonlat": [
+      10.1143577,
+      45.6052366
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/mirabella/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/relation/15744547 is 159 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-ca-del-bosco",
+    "name": "Ca’ del Bosco",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Erbusco",
+    "site": "https://www.cadelbosco.com",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/ca-del-bosco/",
+      "https://www.cadelbosco.com"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Albano Zanella 13, 25030 Erbusco (BS)",
+    "lonlat": [
+      9.9882674,
+      45.5944223
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/ca-del-bosco/ · Point published by the consortium for this member. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-franciacorta-bellavista",
+    "name": "Bellavista",
+    "region": "franciacorta",
+    "kind": "winery",
+    "village": "Erbusco",
+    "site": "https://www.bellavistawine.it/",
+    "sources": [
+      "https://franciacorta.wine/it/cantine/bellavista/",
+      "https://www.bellavistawine.it/"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Bellavista 5, 25030 Erbusco (BS)",
+    "lonlat": [
+      9.9770009,
+      45.6128939
+    ],
+    "coord_src": "official-directory",
+    "coord_evidence": "https://franciacorta.wine/it/cantine/bellavista/ · Point published by the consortium for this member. OSM object https://www.openstreetmap.org/way/156927423 is 73 m away. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-alois-lageder",
+    "name": "Alois Lageder",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Magrè sulla Strada del Vino",
+    "site": "https://aloislageder.eu",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/tenuta-alois-lageder",
+      "https://aloislageder.eu",
+      "https://www.openstreetmap.org/node/8792057497"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Vicolo dei Conti 9, 39040 Magrè (BZ)",
+    "lonlat": [
+      11.20982,
+      46.2881334
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/8792057497 · OSM object named “Alois Lageder”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-elena-walch",
+    "name": "Elena Walch",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Termeno sulla Strada del Vino",
+    "site": "https://www.elenawalch.com/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/elena-walch",
+      "https://www.elenawalch.com/",
+      "https://www.openstreetmap.org/node/7858045368"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Andreas Hofer 1, 39040 Termeno (BZ)",
+    "lonlat": [
+      11.2386495,
+      46.338633
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/node/7858045368 · OSM object named “Elena Walch”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-j-hofstatter",
+    "name": "J. Hofstätter",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Termeno sulla Strada del Vino",
+    "site": "https://www.hofstatter.com",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/tenuta-j-hofstatter",
+      "https://www.hofstatter.com",
+      "https://www.openstreetmap.org/way/373368552"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Piazza Municipio 7, 39040 Termeno (BZ)",
+    "lonlat": [
+      11.2395772,
+      46.3417144
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/373368552 · OSM object named “Hofstätter GmbH”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-kellerei-terlan",
+    "name": "Kellerei Terlan",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Terlano",
+    "site": "https://www.cantina-terlano.com/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/cantina-terlano",
+      "https://www.cantina-terlano.com/",
+      "https://www.openstreetmap.org/way/51676862"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Silberleiten 7, 39018 Terlano (BZ)",
+    "lonlat": [
+      11.2516606,
+      46.5307172
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/51676862 · OSM object named “Kellerei Terlan - Cantina Terlano”, with the house number of the published address. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-kellerei-tramin",
+    "name": "Kellerei Tramin",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Termeno sulla Strada del Vino",
+    "site": "https://www.cantinatramin.it",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/cantina-tramin",
+      "https://www.cantinatramin.it",
+      "https://www.openstreetmap.org/way/237948092"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Strada del Vino 144, 39040 Termeno (BZ)",
+    "lonlat": [
+      11.2515585,
+      46.3452364
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/237948092 · OSM object named “Kellerei Tramin - Cantina”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-colterenzio",
+    "name": "Colterenzio",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Appiano sulla Strada del Vino",
+    "site": "https://www.colterenzio.it/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/cantina-colterenzio",
+      "https://www.colterenzio.it/",
+      "https://www.openstreetmap.org/way/107422606"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Strada del Vino 8, Cornaiano, 39057 Appiano (BZ)",
+    "lonlat": [
+      11.2885786,
+      46.4637835
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/107422606 · OSM object named “Kellerei Schreckbichl - Cantina Colterenzio”. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-kellerei-st-michael-eppan",
+    "name": "Kellerei St. Michael-Eppan",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Appiano sulla Strada del Vino",
+    "site": "https://www.stmichael.it/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/cantina-produttori-san-michele-appiano",
+      "https://www.stmichael.it/",
+      "https://www.openstreetmap.org/way/106495499"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Circonvallazione 17-19, 39057 Appiano (BZ)",
+    "lonlat": [
+      11.2687199,
+      46.4523261
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/106495499 · OSM object named “Kellerei St. Michael-Eppan - Cantina Produttori”, with the house number of the published address. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-manincor",
+    "name": "Manincor",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Caldaro sulla Strada del Vino",
+    "site": "https://www.manincor.com/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/manincor",
+      "https://www.manincor.com/",
+      "https://www.openstreetmap.org/way/165769540"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "San Giuseppe al Lago 4, 39052 Caldaro (BZ)",
+    "lonlat": [
+      11.2555673,
+      46.3912659
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/165769540 · OSM object named “Weingut Manincor”, with the house number of the published address. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-tiefenbrunner",
+    "name": "Tiefenbrunner",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Cortaccia sulla Strada del Vino",
+    "site": "https://www.tiefenbrunner.com/",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/tenuta-tiefenbrunner-schlosskellerei-turmhof",
+      "https://www.tiefenbrunner.com/",
+      "https://www.openstreetmap.org/way/374341966"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Castello 4, 39040 Cortaccia (BZ)",
+    "lonlat": [
+      11.2130006,
+      46.3009563
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/374341966 · OSM object named “Tiefenbrunner”, with the house number of the published address. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
+    "wines": []
+  },
+  {
+    "id": "it-alto-adige-franz-haas",
+    "name": "Franz Haas",
+    "region": "alto-adige",
+    "kind": "winery",
+    "village": "Montagna",
+    "site": "https://www.franz-haas.com",
+    "sources": [
+      "https://www.vinialtoadige.com/it/viticoltori/franz-haas",
+      "https://www.franz-haas.com",
+      "https://www.openstreetmap.org/way/109938127"
+    ],
+    "source_type": "official",
+    "accessed": "2026-12-26",
+    "address": "Via Villa 6, 39040 Montagna (BZ)",
+    "lonlat": [
+      11.2880962,
+      46.3220065
+    ],
+    "coord_src": "osm",
+    "coord_evidence": "https://www.openstreetmap.org/way/109938127 · OSM object named “Franz Haas”, with the house number of the published address. ODbL. Checked 2026-12-26. Producer location, not a vineyard or ownership boundary.",
     "wines": []
   }
 ]
