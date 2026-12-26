@@ -4,10 +4,10 @@ import { SunlightControl } from "./components/SunlightControl";
 import { useWeather, type Weather } from "./components/useWeather";
 import { WeatherPill } from "./components/WeatherPill";
 import { useRegionRain } from "./components/useRegionRain";
-import { RainFx, WeatherHaze } from "./components/WeatherFx";
+import { CloudFx, RainFx, WeatherHaze } from "./components/WeatherFx";
 import { WindFlow, type WindStatus } from "./components/WindFlow";
 import { weatherEffect } from "./map/weather";
-import { rainCells } from "./map/regionRain";
+import { rainCells, type RainField } from "./map/regionRain";
 import { windInstant, type GroundWind } from "./map/windField";
 import { DEFAULT_SUNLIGHT, playSun, readSunlightParam, isSeasonDate, resolveSun, SUN_TICK_MS, solarInstant, solarPosition, writeSunlightParam, type SunlightState } from "./map/sunlight";
 import { BUNDLED_FOCUS_UNITS, loadedFocusUnits, readDeepLink, resolveFocus } from "./deeplink";
@@ -150,6 +150,7 @@ function useLazyIndex<T>(fetchIndex: () => Promise<T>) {
 
 const emptyProducers: ProducerBrief[] = [];
 const NO_WEATHER: Weather = { status: "none" };
+const NO_RAIN: RainField = [];
 const itemError = "항목을 열 수 없습니다. 링크를 확인하거나 잠시 후 다시 시도해 주세요.";
 
 export function App({incomingScene, portfolio}: {
@@ -296,7 +297,9 @@ export function App({incomingScene, portfolio}: {
   // Season presets have no year, so nothing that needs an actual moment.
   const sunInstant = sunlight.on && shownWeather && !isSeasonDate(sunView.date) ? solarInstant(sunView.date, sunView.minutes, sunCenter.lng) : null;
   const rainAreas = useMemo(() => rainCells(avas?.entries.filter(ava => ava.region === "us-ava").map(ava => ava.bbox)), [avas]);
-  const { rain, ready: rainReady } = useRegionRain({ map: annotationMap, cells: rainAreas, date: sunView.date, instant: shownWeather?.rain ? sunInstant : null, live, weather, center: sunCenter });
+  const { rain: falling, sky, ready: rainReady } = useRegionRain({ map: annotationMap, cells: rainAreas, date: sunView.date, instant: shownWeather?.rain || shownWeather?.clouds ? sunInstant : null, live, weather, center: sunCenter });
+  const rain = shownWeather?.rain ? falling : NO_RAIN;
+  const sun = solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes);
   const groundWind = useRef<GroundWind>(undefined);
   const [windStatus, setWindStatus] = useState<WindStatus>("loading");
   const waiting = (status: string) => status === "loading" || status === "error"; // errors are retried
@@ -1714,9 +1717,10 @@ export function App({incomingScene, portfolio}: {
       <div className="weather-overlay">
       {weather.status === "ready" && shownWeather?.clouds && !webglFallback && (
         <WeatherHaze basemap={basemap} effect={weatherEffect(weather.sample)} pitch={sunCamera.pitch}
-          night={solarPosition(sunCenter.lat, sunCenter.lng, sunView.date, sunView.minutes).elevation <= 0} />
+          night={sun.elevation <= 0} />
       )}
       {sunInstant !== null && annotationMap && !webglFallback && <>
+        {shownWeather?.clouds && <CloudFx map={annotationMap} sky={sky} wind={groundWind} azimuth={sun.azimuth} elevation={sun.elevation} basemap={basemap} level={fxLevel} />}
         <RainFx map={annotationMap} rain={rain} wind={groundWind} level={fxLevel} />
         {shownWeather?.wind && <WindFlow map={annotationMap} instant={windInstant(sunView.date, sunInstant)} level={fxLevel} rain={rain} wind={groundWind} onStatus={setWindStatus} />}
       </>}

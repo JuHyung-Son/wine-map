@@ -28,7 +28,7 @@ const settle = async page => {
   await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
   await page.waitForTimeout(1500);
 };
-/** Share of the pixels in a box around a place that change between frames, without the streamlines on their own canvas. */
+/** Share of the pixels in a box around a place that change between frames, without the drifting clouds and the streamlines on their own canvas. */
 const motion = (page, place, size = 90) => page.evaluate(async ({ place, size }) => {
   const map = window.__map, canvas = map.getCanvas(), { x, y } = map.project(place), scale = canvas.width / canvas.clientWidth;
   const read = () => new Promise(resolve => {
@@ -39,9 +39,11 @@ const motion = (page, place, size = 90) => page.evaluate(async ({ place, size })
     });
     map.triggerRepaint();
   });
+  map.setLayerZoomRange("weather-clouds", 23, 24);
   const before = await read();
   await new Promise(resolve => setTimeout(resolve, 250));
   const after = await read();
+  map.setLayerZoomRange("weather-clouds", 0, 24);
   let changed = 0;
   for (let i = 0; i < before.length; i += 4) if (Math.abs(before[i] - after[i]) + Math.abs(before[i + 2] - after[i + 2]) > 24) changed++;
   return changed / (size * size);
@@ -107,7 +109,7 @@ for (const [name, region, camera] of [
       await page.waitForFunction(() => window.__basemap() === "atlas", null, { timeout: 20000 });
     }
     await settle(page);
-    assert.ok(await page.evaluate(() => !!window.__map.getLayer("weather-rain") && !!window.__map.getTerrain()), `${name} ${basemap}: layer and terrain`);
+    assert.ok(await page.evaluate(() => !!window.__map.getLayer("weather-rain") && !!window.__map.getLayer("weather-clouds") && !!window.__map.getTerrain()), `${name} ${basemap}: layer and terrain`);
     assert.equal(await page.evaluate(() => window.__map.getCanvas().getContext("webgl2").getError()), 0);
     await page.screenshot({ path: `${out}/04-${name}-${basemap}.png` });
   }

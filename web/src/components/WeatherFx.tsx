@@ -1,7 +1,8 @@
-import type { Map as MLMap } from "maplibre-gl";
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { RAIN_LAYER_ID, rainLayer } from "../map/rainLayer";
-import type { RainField } from "../map/regionRain";
+import type { CustomLayerInterface, Map as MLMap } from "maplibre-gl";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { cloudLayer } from "../map/cloudLayer";
+import { rainLayer } from "../map/rainLayer";
+import type { CellWeather, RainField } from "../map/regionRain";
 import type { Basemap } from "../map/style";
 import { hazeAlpha, type FxEffect } from "../map/weather";
 import type { GroundWind } from "../map/windField";
@@ -26,10 +27,10 @@ function useReducedMotion(): boolean {
   return reduced;
 }
 
-/** Keeps the rain layer on the map, also after a basemap switch rebuilt the style. */
-export function attachRain(map: MLMap, layer: ReturnType<typeof rainLayer>): () => void {
+/** Keeps a weather layer on the map, also after a basemap switch rebuilt the style. `below` names the layer to put it under. */
+export function attachLayer(map: MLMap, layer: CustomLayerInterface, below?: () => string | undefined): () => void {
   let removed = false;
-  const sync = () => { if (map.getLayer("aoc-fill") && !map.getLayer(RAIN_LAYER_ID)) map.addLayer(layer); };
+  const sync = () => { if (map.getLayer("aoc-fill") && !map.getLayer(layer.id)) map.addLayer(layer, below?.()); };
   const onRemove = () => { removed = true; };
   sync();
   map.on("styledata", sync);
@@ -37,7 +38,7 @@ export function attachRain(map: MLMap, layer: ReturnType<typeof rainLayer>): () 
   return () => {
     map.off("styledata", sync);
     map.off("remove", onRemove);
-    if (!removed && map.getLayer(RAIN_LAYER_ID)) map.removeLayer(RAIN_LAYER_ID);
+    if (!removed && map.getLayer(layer.id)) map.removeLayer(layer.id);
   };
 }
 
@@ -48,10 +49,38 @@ export function RainFx({ map, rain, wind, level }: Props) {
   useEffect(() => {
     if (reduced) return;
     const own = layer.current = rainLayer(() => wind.current ?? undefined);
-    const detach = attachRain(map, own);
+    const detach = attachLayer(map, own);
     return () => { layer.current = null; detach(); };
   }, [map, wind, reduced]);
   useEffect(() => { layer.current?.update(rain, level); }, [map, reduced, rain, level]);
+  return null;
+}
+
+/** The first of the labels and pins on top of the map, so that clouds never hide them. */
+function firstLabel(map: MLMap): string | undefined {
+  const order = map.getLayersOrder();
+  let first = order.length;
+  while (first > 0 && ["symbol", "circle", "custom"].includes(map.getLayer(order[first - 1])!.type)) first--;
+  return order[first];
+}
+
+interface CloudProps {
+  map: MLMap;
+  sky: CellWeather[];
+  wind: RefObject<GroundWind | undefined>;
+  azimuth: number;
+  elevation: number;
+  basemap: Basemap;
+  level: "on" | "lite";
+}
+
+/** Clouds over the wine regions and their shadows, in 3D on satellite imagery. Reduced motion holds them still. */
+export function CloudFx({ map, sky, wind, azimuth, elevation, basemap, level }: CloudProps) {
+  const still = useReducedMotion();
+  const layer = useMemo(() => cloudLayer(() => wind.current ?? undefined), [wind]);
+  useEffect(() => attachLayer(map, layer, () => firstLabel(map)), [map, layer]);
+  useEffect(() => { layer.update({ field: sky, sun: { azimuth, elevation }, basemap, level, still }); },
+    [layer, sky, azimuth, elevation, basemap, level, still]);
   return null;
 }
 

@@ -1,6 +1,6 @@
 import type { Map as MLMap } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cellURL, rainField, visibleCells, type RainCell, type RainField } from "../map/regionRain";
+import { cellURL, cellWeather, rainOf, visibleCells, type CellWeather, type RainCell, type RainField } from "../map/regionRain";
 import type { IsoDate, SunDay } from "../map/sunlight";
 import { fetchWeather, weatherEffect, type FxEffect, type WeatherHours } from "../map/weather";
 import { groundView, utcDate, viewBounds, windInstant } from "../map/windField";
@@ -9,7 +9,7 @@ import type { Weather } from "./useWeather";
 const DEBOUNCE = 300, RETRY = 20_000, LIVE_REFRESH = 15 * 60_000;
 /** Region days kept, so that going back to a view or a date asks for nothing. */
 const KEPT = 200;
-const DRY: RainField = [];
+const DRY: RainField = [], NO_SKY: CellWeather[] = [];
 
 interface Options {
   map: MLMap | null;
@@ -23,8 +23,8 @@ interface Options {
   center: { lat: number; lng: number };
 }
 
-/** Where it rains over the wine regions in view, and whether all of them are known. Each region is its own small request, which browser and server cache. */
-export function useRegionRain({ map, cells, date, instant, live, weather, center }: Options): { rain: RainField; ready: boolean } {
+/** Where it rains over the wine regions in view, their whole weather for the clouds, and whether all of them are known. Each region is its own small request, which browser and server cache. */
+export function useRegionRain({ map, cells, date, instant, live, weather, center }: Options): { rain: RainField; sky: CellWeather[]; ready: boolean } {
   const on = map !== null && instant !== null;
   const [visible, setVisible] = useState<RainCell[]>([]);
   const [loaded, setLoaded] = useState<ReadonlyMap<string, WeatherHours>>(new Map());
@@ -73,11 +73,14 @@ export function useRegionRain({ map, cells, date, instant, live, weather, center
 
   // The sample is a new object on every render; the field must only change with its values.
   const effect = weather.status === "ready" ? JSON.stringify(weatherEffect(weather.sample)) : null;
-  const rain = useMemo(() => {
-    if (!on || !day) return DRY;
+  const sky = useMemo(() => {
+    if (!on || !day) return NO_SKY;
     const here = effect ? { ...center, effect: JSON.parse(effect) as FxEffect } : undefined;
-    const field = rainField(visible, cell => loaded.get(cellURL(cell, day)), instant, here);
-    return field.length ? field : DRY;
+    return cellWeather(visible, cell => loaded.get(cellURL(cell, day)), instant, here);
   }, [on, day, instant, visible, loaded, effect, center]);
-  return { rain, ready: !on || !day || visible.every(cell => loaded.has(cellURL(cell, day))) };
+  const rain = useMemo(() => {
+    const field = rainOf(sky);
+    return field.length ? field : DRY;
+  }, [sky]);
+  return { rain, sky, ready: !on || !day || visible.every(cell => loaded.has(cellURL(cell, day))) };
 }

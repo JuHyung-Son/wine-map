@@ -5,7 +5,7 @@ import { groundView, type GroundWind } from "./windField";
 
 export const RAIN_LAYER_ID = "weather-rain";
 /** Every step of the rain draws the whole map again. The 4 ms slack keeps display jitter from turning 30 fps into 20. */
-const FRAME_MS = 1000 / 30 - 4;
+export const FRAME_MS = 1000 / 30 - 4;
 /** land xyz, sky xyz, phase, strength, snow, streak, size, slope xy. */
 const FLOATS = 13;
 /** Pixels between the points of the elevation grid. Drops land on its points. */
@@ -125,9 +125,9 @@ void main() {
   }
 }`;
 
-function link(gl: WebGL2RenderingContext): WebGLProgram {
+export function link(gl: WebGL2RenderingContext, name: string, vertex: string, fragment: string): WebGLProgram {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
     const shader = gl.createShader(type)!;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -135,7 +135,7 @@ function link(gl: WebGL2RenderingContext): WebGLProgram {
     gl.deleteShader(shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error("rain: " + gl.getProgramInfoLog(program));
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(name + ": " + gl.getProgramInfoLog(program));
   return program;
 }
 
@@ -196,7 +196,7 @@ export function rainLayer(windNow: () => GroundWind | undefined): CustomLayerInt
     onAdd(added, gl) {
       map = added;
       grid = elevationGrid(map);
-      program = link(gl);
+      program = link(gl, "rain", VERTEX, FRAGMENT);
       const at = (name: string) => gl.getUniformLocation(program, "u_" + name);
       uniforms = { matrix: at("matrix"), viewport: at("viewport"), pixel: at("pixel"), distance: at("distance"), close: at("close"),
         width: at("width"), ripple: at("ripple"), flake: at("flake") };
